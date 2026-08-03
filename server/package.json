@@ -1,0 +1,22 @@
+{
+  "name": "toolkit-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "predev": "npx -y kill-port 5000 5001 5002 5003 5004 2>nul || exit 0",
+    "dev": "node --watch index.js",
+    "migrate:mysql": "node db/mysql/migrate.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.22.3",
+    "nodemailer": "^6.9.16",
+    "openai": "^6.24.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.33.1"
+  }
+}
