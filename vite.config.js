@@ -13,11 +13,6 @@ export default defineConfig({
   optimizeDeps: {
     include: ['pdf-lib', 'docx', 'tesseract.js'],
     exclude: ['pdfjs-dist'],
-    esbuildOptions: {
-      loader: {
-        '.js': 'jsx',
-      },
-    },
   },
   server: {
     fs: {
