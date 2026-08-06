@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
-import { apiUrl } from '../lib/api';
 
+const API_BASE_URL = '';
 
 const EssayHelper = () => {
   const [text, setText] = useState('');
@@ -21,16 +21,14 @@ const EssayHelper = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free AI Essay Writing Tool — Generate, Outline & Draft Essays Instantly';
+    document.title = 'AI Essay Generator – Write High-Quality Essays in Minutes';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description =
-      'Write essays faster with our free AI Essay Writing Tool. Generate outlines, drafts, and thesis statements for argumentative, research, and analytical essays — no signup required.';
     if (metaDescription) {
-      metaDescription.setAttribute('content', description);
+      metaDescription.setAttribute('content', 'Generate well-structured, plagiarism-free essays with AI Essay Generator. Create academic, persuasive, narrative, and research essays quickly with AI-powered writing assistance.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = description;
+      meta.content = 'Generate well-structured, plagiarism-free essays with AI Essay Generator. Create academic, persuasive, narrative, and research essays quickly with AI-powered writing assistance.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -69,7 +67,7 @@ const EssayHelper = () => {
     setResult(null);
 
     try {
-      const res = await fetch(apiUrl('//ai/essay-helper'), {
+      const res = await fetch(`${API_BASE_URL}/api/ai/essay-helper`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text, mode })
@@ -102,10 +100,10 @@ const EssayHelper = () => {
       <div className="bg-gradient-to-r from-[#ec4899] to-[#8b5cf6] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
         <div className="text-5xl sm:text-6xl mb-4">✍️</div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3">
-          AI Essay Writing Tool
+          Free AI Essay Writing Tool — Generate, Outline &amp; Draft Essays Instantly
         </h1>
-        <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
-          Generate, Outline &amp; Draft Essays Instantly
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+          Turn messy ideas into polished essays, thesis outlines, and research drafts in seconds.
         </p>
       </div>
 
@@ -212,11 +210,8 @@ const EssayHelper = () => {
         {/* Content Sections */}
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free AI Essay Writing Tool — Generate, Outline &amp; Draft Essays Instantly
-            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Struggling with writer&apos;s block, strict deadlines, or structuring a compelling thesis statement? The free AI Essay Writing Tool helps students, researchers, and writers generate well-researched, structured, and engaging academic essays in seconds. Powered by advanced natural language models, this free browser-based AI essay writer transforms messy ideas into polished essays, thesis outlines, and research drafts.
+              Struggling with writer's block, strict deadlines, or structuring a compelling thesis statement? The free AI Essay Writing Tool helps students, researchers, and writers generate well-researched, structured, and engaging academic essays in seconds. Powered by advanced natural language models, this free browser-based AI essay writer transforms messy ideas into polished essays, thesis outlines, and research drafts.
             </p>
           </section>
 
@@ -233,134 +228,116 @@ const EssayHelper = () => {
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Key Features of Our Free AI Essay Creator
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li><strong>Instant Essay &amp; Paper Generation:</strong> Create comprehensive drafts for persuasive, argumentative, narrative, and analytical essays in seconds with our powerful AI Essay Generator.</li>
-              <li><strong>Smart Essay Outline Generator:</strong> Instantly build clear H2 and H3 thesis structures, topic sentences, and logical paragraph transitions using an intelligent essay writer AI.</li>
-              <li><strong>Academic Style &amp; Citation Support:</strong> Refine academic tone, simplify complex arguments, and generate ideas backed by credible sources with a reliable AI Essay Assistant.</li>
-              <li><strong>Plagiarism-Conscious Drafts:</strong> Use our AI Essay Maker as a starting companion to generate 100% original inspiration, structured notes, and writing templates.</li>
-              <li><strong>100% Free &amp; No Sign-Up Needed:</strong> Experience full AI Essay Writing Tool features directly in your browser without credit cards or hidden paywalls.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the AI Essay Generator
-            </h2>
-            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>
-                <strong>Enter Your Topic or Prompt:</strong> Type your essay question, research topic, or thesis statement into the essay generator AI.
-              </li>
-              <li>
-                <strong>Customize Tone &amp; Format:</strong> Choose your required word count, academic level, essay style (e.g., Argumentative, Research, Analytical), and preferred tone in the AI Essay Tool.
-              </li>
-              <li>
-                <strong>Generate, Edit &amp; Export:</strong> Let your AI writing assistant craft a structured draft. Refine the text, add your personal observations, and export your completed essay.
-              </li>
-            </ol>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Benefits from a Free AI Writing Assistant?
-            </h2>
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. High School &amp; College Students</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Juggling multiple classes and tight assignment deadlines can be exhausting. Using an AI essay writer speeds up brainstorming, formats thesis statements, and reduces academic stress.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. Academics &amp; Researchers</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Drafting literature reviews or research papers requires structured arguments. An AI essay assistant acts as a brainstorming co-pilot, organizing complex ideas into clear, readable sections.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Non-Native English Speakers</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Writing essays in a second language can make conveying complex arguments difficult. Working with an AI essay creator improves sentence variety, grammar accuracy, and vocabulary flow.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { title: 'Instant Essay & Paper Generation', desc: 'Create comprehensive drafts for persuasive, argumentative, narrative, and analytical essays in seconds with our powerful AI Essay Generator.' },
+                { title: 'Smart Essay Outline Generator', desc: 'Instantly build clear H2 and H3 thesis structures, topic sentences, and logical paragraph transitions using an intelligent essay writer AI.' },
+                { title: 'Academic Style & Citation Support', desc: 'Refine academic tone, simplify complex arguments, and generate ideas backed by credible sources with a reliable AI Essay Assistant.' },
+                { title: 'Plagiarism-Conscious Drafts', desc: 'Use our AI Essay Maker as a starting companion to generate 100% original inspiration, structured notes, and writing templates.' },
+                { title: '100% Free & No Sign-Up Needed', desc: 'Experience full AI Essay Writing Tool features directly in your browser without credit cards or hidden paywalls.' }
+              ].map((f, i) => (
+                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
+              How to Use the AI Essay Generator
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {[
+                { step: '1', title: 'Enter Your Topic or Prompt', desc: 'Type your essay question, research topic, or thesis statement into the essay generator AI.' },
+                { step: '2', title: 'Customize Tone & Format', desc: 'Choose your required word count, academic level, essay style (e.g., Argumentative, Research, Analytical), and preferred tone in the AI Essay Tool.' },
+                { step: '3', title: 'Generate, Edit & Export', desc: 'Let your AI writing assistant craft a structured draft. Refine the text, add your personal observations, and export your completed essay.' }
+              ].map((s, i) => (
+                <div key={i} className="relative group">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
+                    {s.step}
+                  </div>
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
+                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from a Free AI Writing Assistant?
+            </h2>
+            <div className="space-y-6">
+              {[
+                { title: '1. High School & College Students', desc: 'Juggling multiple classes and tight assignment deadlines can be exhausting. Using an AI essay writer speeds up brainstorming, formats thesis statements, and reduces academic stress.' },
+                { title: '2. Academics & Researchers', desc: 'Drafting literature reviews or research papers requires structured arguments. An AI essay assistant acts as a brainstorming co-pilot, organizing complex ideas into clear, readable sections.' },
+                { title: '3. Non-Native English Speakers', desc: 'Writing essays in a second language can make conveying complex arguments difficult. Working with an AI essay creator improves sentence variety, grammar accuracy, and vocabulary flow.' }
+              ].map((item, i) => (
+                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Manual Essay Writing vs. AI Essay Writing
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm sm:text-base">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Feature</th>
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Manual Essay Writing</th>
-                    <th className="py-3 font-bold text-[var(--fg)]">Writing with an AI Essay Maker</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Manual Essay Writing</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Writing with an AI Essay Maker</th>
                   </tr>
                 </thead>
-                <tbody className="text-[var(--muted)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Drafting Speed</td>
-                    <td className="py-3 pr-4">3–5 hours per 1,000 words</td>
-                    <td className="py-3">Full outline &amp; draft in seconds via AI Essay Generator</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Writer&apos;s Block</td>
-                    <td className="py-3 pr-4">High risk of staring at blank pages</td>
-                    <td className="py-3">Instant prompt ideas using an AI writing assistant</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Structure &amp; Flow</td>
-                    <td className="py-3 pr-4">Requires manual outlining</td>
-                    <td className="py-3">Automated structure with essay writer AI</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Academic Tone</td>
-                    <td className="py-3 pr-4">Hard to maintain consistency</td>
-                    <td className="py-3">Customizable tones built into the AI essay creator</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Cost &amp; Effort</td>
-                    <td className="py-3 pr-4">High time investment</td>
-                    <td className="py-3">100% free online AI Essay Assistant</td>
-                  </tr>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Drafting Speed', '3–5 hours per 1,000 words', 'Full outline & draft in seconds via AI Essay Generator'],
+                    ["Writer's Block", 'High risk of staring at blank pages', 'Instant prompt ideas using an AI writing assistant'],
+                    ['Structure & Flow', 'Requires manual outlining', 'Automated structure with essay writer AI'],
+                    ['Academic Tone', 'Hard to maintain consistency', 'Customizable tones built into the AI essay creator'],
+                    ['Cost & Effort', 'High time investment', '100% free online AI Essay Assistant']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Is this AI Essay Writing Tool completely free?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! Our online AI Essay Generator is 100% free to use. You can create essay outlines, draft papers, and refine arguments without subscription fees.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can an AI essay writer replace my own writing?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  No. An essay generator AI is designed to inspire ideas, eliminate writer&apos;s block, and structure your papers. You should always review, edit, and add your own personal insights before submitting academic work.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">What types of essays can I create with this AI essay creator?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The AI Essay Maker supports all major format types, including Argumentative, Narrative, Descriptive, Analytical, Expository, and Research Essays.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How does an AI Essay Assistant work?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Simply paste your topic into the AI Essay Tool. The algorithm analyzes the prompt&apos;s intent and uses an advanced essay writer AI to generate a logical structure featuring an introduction, thesis statement, body paragraphs, and a conclusion.
-                </p>
-              </div>
+              {[
+                { q: 'Is this AI Essay Writing Tool completely free?', a: 'Yes! Our online AI Essay Generator is 100% free to use. You can create essay outlines, draft papers, and refine arguments without subscription fees.' },
+                { q: 'Can an AI essay writer replace my own writing?', a: 'No. An essay generator AI is designed to inspire ideas, eliminate writer\'s block, and structure your papers. You should always review, edit, and add your own personal insights before submitting academic work.' },
+                { q: 'What types of essays can I create with this AI essay creator?', a: 'The AI Essay Maker supports all major format types, including Argumentative, Narrative, Descriptive, Analytical, Expository, and Research Essays.' },
+                { q: 'How does an AI Essay Assistant work?', a: 'Simply paste your topic into the AI Essay Tool. The algorithm analyzes the prompt\'s intent and uses an advanced essay writer AI to generate a logical structure featuring an introduction, thesis statement, body paragraphs, and a conclusion.' }
+              ].map((faq, i) => (
+                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
+                    <span className="text-[#ec4899]">Q:</span> {faq.q}
+                  </h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
+                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

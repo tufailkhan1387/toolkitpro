@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
-import { apiUrl } from '../lib/api';
 
+const API_BASE_URL = '';
 
 const ScienceLab = () => {
   const [experiment, setExperiment] = useState('');
@@ -20,16 +20,14 @@ const ScienceLab = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free AI Science Lab — Interactive Virtual Experiments & Science Helper';
+    document.title = 'AI Science Lab – Virtual Science Experiments & Learning Tool';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description =
-      'Use our free AI Science Lab to simulate virtual experiments, analyze lab data, and write lab reports. Safe interactive STEM learning for chemistry, biology, and physics — no signup required.';
     if (metaDescription) {
-      metaDescription.setAttribute('content', description);
+      metaDescription.setAttribute('content', 'Explore, simulate, and learn with AI Science Lab. Conduct virtual science experiments, understand scientific concepts, and enhance STEM learning with AI-powered guidance.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = description;
+      meta.content = 'Explore, simulate, and learn with AI Science Lab. Conduct virtual science experiments, understand scientific concepts, and enhance STEM learning with AI-powered guidance.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -68,7 +66,7 @@ const ScienceLab = () => {
     setResult(null);
 
     try {
-      const res = await fetch(apiUrl('//ai/science-lab'), {
+      const res = await fetch(`${API_BASE_URL}/api/ai/science-lab`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ experiment, type })
@@ -94,10 +92,10 @@ const ScienceLab = () => {
       <div className="bg-gradient-to-r from-[#ec4899] to-[#8b5cf6] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
         <div className="text-5xl sm:text-6xl mb-4">🔬</div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3">
-          AI Science Lab
+          Free AI Science Lab — Interactive Virtual Experiments &amp; Science Helper
         </h1>
-        <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
-          Interactive Virtual Experiments &amp; Science Helper
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+          Simulate experiments, analyze lab data, and understand scientific principles — free and browser-based.
         </p>
       </div>
 
@@ -216,9 +214,6 @@ const ScienceLab = () => {
         {/* Content Sections */}
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free AI Science Lab — Interactive Virtual Experiments &amp; Science Helper
-            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
               Struggling with complex lab write-ups, hypothesis generation, or visualizing scientific experiments? The free AI Science Lab is an interactive virtual lab simulator designed to help students, educators, and researchers simulate AI lab experiments, analyze lab data, and understand scientific principles in seconds. Powered by natural language processing and advanced simulation models, this free tool brings hands-on STEM learning directly to your desktop.
             </p>
@@ -237,134 +232,116 @@ const ScienceLab = () => {
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Key Features of Our Free AI Science Lab
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li><strong>Interactive AI Lab Experiments:</strong> Test hypotheses, adjust variables, and simulate complex outcomes across chemistry, physics, and biology with an intuitive virtual lab simulator.</li>
-              <li><strong>Automated Lab Report &amp; Data Helper:</strong> Work alongside a digital AI lab assistant to generate structured data tables, procedural checklists, guided analysis questions, and conclusion scaffolds.</li>
-              <li><strong>Complex Concept &amp; Formula Simplifier:</strong> Translate dense lab manuals, safety standards, and scientific jargon into plain, easy-to-understand explanations.</li>
-              <li><strong>Dedicated Virtual Lab for Students:</strong> Engage learners with safe, interactive digital experiments designed to make STEM accessible for all grade levels.</li>
-              <li><strong>100% Free &amp; Browser-Based:</strong> Perform virtual experiments and generate support materials with no credit cards, subscriptions, or software downloads required.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the AI Science Lab
-            </h2>
-            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>
-                <strong>Select Your Subject or Experiment:</strong> Choose your focus area—chemistry, biology, physics, or earth science inside the virtual lab for students.
-              </li>
-              <li>
-                <strong>Input Data or Hypotheses:</strong> Enter your lab parameters, raw data, or specific questions into the AI lab assistant interface.
-              </li>
-              <li>
-                <strong>Run Simulations &amp; Export:</strong> Launch your interactive AI lab experiments, receive real-time analysis, and export publication-ready lab report summaries to review and share.
-              </li>
-            </ol>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Benefits from a Free AI Science Tool?
-            </h2>
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. K-12 and College Students</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Preparing for practicals or writing post-lab reports can be overwhelming. Using a virtual lab simulator helps students digest complex methodologies, understand unexpected experimental errors, and structure clear lab conclusions effortlessly.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. Science Educators and Instructors</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Creating safe, engaging activities takes hours. Teachers can easily deploy a virtual lab for students to quickly draft lab guides, safety checklists, and differentiated worksheets tailored to different grade levels.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Remote and Homeschool Learners</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Without access to expensive physical equipment, remote learners can run safe AI lab experiments online and build real STEM confidence through an interactive AI lab assistant.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { title: 'Interactive AI Lab Experiments', desc: 'Test hypotheses, adjust variables, and simulate complex outcomes across chemistry, physics, and biology with an intuitive virtual lab simulator.' },
+                { title: 'Automated Lab Report & Data Helper', desc: 'Work alongside a digital AI lab assistant to generate structured data tables, procedural checklists, guided analysis questions, and conclusion scaffolds.' },
+                { title: 'Complex Concept & Formula Simplifier', desc: 'Translate dense lab manuals, safety standards, and scientific jargon into plain, easy-to-understand explanations.' },
+                { title: 'Dedicated Virtual Lab for Students', desc: 'Engage learners with safe, interactive digital experiments designed to make STEM accessible for all grade levels.' },
+                { title: '100% Free & Browser-Based', desc: 'Perform virtual experiments and generate support materials with no credit cards, subscriptions, or software downloads required.' }
+              ].map((f, i) => (
+                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
+              How to Use the AI Science Lab
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {[
+                { step: '1', title: 'Select Your Subject or Experiment', desc: 'Choose your focus area—chemistry, biology, physics, or earth science inside the virtual lab for students.' },
+                { step: '2', title: 'Input Data or Hypotheses', desc: 'Enter your lab parameters, raw data, or specific questions into the AI lab assistant interface.' },
+                { step: '3', title: 'Run Simulations & Export', desc: 'Launch your interactive AI lab experiments, receive real-time analysis, and export publication-ready lab report summaries to review and share.' }
+              ].map((s, i) => (
+                <div key={i} className="relative group">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
+                    {s.step}
+                  </div>
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
+                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from a Free AI Science Tool?
+            </h2>
+            <div className="space-y-6">
+              {[
+                { title: '1. K-12 and College Students', desc: 'Preparing for practicals or writing post-lab reports can be overwhelming. Using a virtual lab simulator helps students digest complex methodologies, understand unexpected experimental errors, and structure clear lab conclusions effortlessly.' },
+                { title: '2. Science Educators and Instructors', desc: 'Creating safe, engaging activities takes hours. Teachers can easily deploy a virtual lab for students to quickly draft lab guides, safety checklists, and differentiated worksheets tailored to different grade levels.' },
+                { title: '3. Remote and Homeschool Learners', desc: 'Without access to expensive physical equipment, remote learners can run safe AI lab experiments online and build real STEM confidence through an interactive AI lab assistant.' }
+              ].map((item, i) => (
+                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Traditional Science Labs vs. AI Virtual Science Labs
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm sm:text-base">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Feature</th>
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Traditional Science Lab</th>
-                    <th className="py-3 font-bold text-[var(--fg)]">AI Science Lab</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Traditional Science Lab</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">AI Science Lab</th>
                   </tr>
                 </thead>
-                <tbody className="text-[var(--muted)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Accessibility</td>
-                    <td className="py-3 pr-4">Restricted to physical locations &amp; equipment</td>
-                    <td className="py-3">100% online &amp; available 24/7</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Safety Risk</td>
-                    <td className="py-3 pr-4">High (chemical handling, hazardous tools)</td>
-                    <td className="py-3">Zero risk (safe digital environment)</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Data Analysis</td>
-                    <td className="py-3 pr-4">Manual calculations &amp; graphing</td>
-                    <td className="py-3">Automated error analysis via AI lab assistant</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Simulation Variety</td>
-                    <td className="py-3 pr-4">Limited by physical budget and space</td>
-                    <td className="py-3">Unlimited AI lab experiments &amp; scenarios</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Cost</td>
-                    <td className="py-3 pr-4">Expensive lab kit and equipment requirements</td>
-                    <td className="py-3">100% free virtual lab for students</td>
-                  </tr>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Accessibility', 'Restricted to physical locations & equipment', '100% online & available 24/7'],
+                    ['Safety Risk', 'High (chemical handling, hazardous tools)', 'Zero risk (safe digital environment)'],
+                    ['Data Analysis', 'Manual calculations & graphing', 'Automated error analysis via AI lab assistant'],
+                    ['Simulation Variety', 'Limited by physical budget and space', 'Unlimited AI lab experiments & scenarios'],
+                    ['Cost', 'Expensive lab kit and equipment requirements', '100% free virtual lab for students']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Is this AI Science Lab completely free to use?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes. Our online AI Science Lab is 100% free to use. You can simulate experiments, analyze lab data, and generate report guides using our virtual lab simulator without registering an account or paying subscription fees.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Which science subjects does the virtual lab for students support?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The tool covers core STEM disciplines, including Chemistry, Biology, Physics, Environmental Science, and General Science for middle school through college levels.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How does an AI lab assistant help with lab report writing?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The AI lab assistant extracts key observations, assists with mathematical error analysis, formats structured data tables, and helps you synthesize clear scientific conclusions grounded in your experiment data.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can I run interactive AI lab experiments without physical equipment?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! The virtual lab simulator allows you to test hypotheses, change variables, and view real-time results completely digitally without requiring physical tools or chemicals.
-                </p>
-              </div>
+              {[
+                { q: 'Is this AI Science Lab completely free to use?', a: 'Yes. Our online AI Science Lab is 100% free to use. You can simulate experiments, analyze lab data, and generate report guides using our virtual lab simulator without registering an account or paying subscription fees.' },
+                { q: 'Which science subjects does the virtual lab for students support?', a: 'The tool covers core STEM disciplines, including Chemistry, Biology, Physics, Environmental Science, and General Science for middle school through college levels.' },
+                { q: 'How does an AI lab assistant help with lab report writing?', a: 'The AI lab assistant extracts key observations, assists with mathematical error analysis, formats structured data tables, and helps you synthesize clear scientific conclusions grounded in your experiment data.' },
+                { q: 'Can I run interactive AI lab experiments without physical equipment?', a: 'Yes! The virtual lab simulator allows you to test hypotheses, change variables, and view real-time results completely digitally without requiring physical tools or chemicals.' }
+              ].map((faq, i) => (
+                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
+                    <span className="text-[#ec4899]">Q:</span> {faq.q}
+                  </h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
+                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

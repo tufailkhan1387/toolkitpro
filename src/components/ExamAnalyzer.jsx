@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
-import { apiUrl } from '../lib/api';
 
+const API_BASE_URL = '';
 
 const ExamAnalyzer = () => {
   const [file, setFile] = useState(null);
@@ -21,16 +21,14 @@ const ExamAnalyzer = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free AI Exam Analyzer — Grade, Review & Analyze Test Papers Instantly';
+    document.title = 'AI Exam Analyzer – Analyze Exam Performance with AI';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description =
-      'Grade and analyze test papers instantly with our free AI Exam Analyzer. Get student performance analysis, answer explanations, and learning insights — no signup required.';
     if (metaDescription) {
-      metaDescription.setAttribute('content', description);
+      metaDescription.setAttribute('content', 'Use AI Exam Analyzer to evaluate exam results, identify strengths and weaknesses, and receive personalized insights to improve your performance and study strategy.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = description;
+      meta.content = 'Use AI Exam Analyzer to evaluate exam results, identify strengths and weaknesses, and receive personalized insights to improve your performance and study strategy.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -78,7 +76,7 @@ const ExamAnalyzer = () => {
       formData.append('type', type);
       formData.append('subject', subject.trim() || 'General');
 
-      const res = await fetch(apiUrl('//ai/exam-analyzer'), {
+      const res = await fetch(`${API_BASE_URL}/api/ai/exam-analyzer`, {
         method: 'POST',
         body: formData
       });
@@ -103,10 +101,10 @@ const ExamAnalyzer = () => {
       <div className="bg-gradient-to-r from-[#ec4899] to-[#8b5cf6] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
         <div className="text-5xl sm:text-6xl mb-4">📊</div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3">
-          AI Exam Analyzer
+          Free AI Exam Analyzer — Grade, Review &amp; Analyze Test Papers Instantly
         </h1>
-        <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
-          Grade, Review &amp; Analyze Test Papers Instantly
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+          Scan exam sheets, grade answers, and get student performance insights in seconds.
         </p>
       </div>
 
@@ -235,11 +233,8 @@ const ExamAnalyzer = () => {
           <RelatedTools currentToolHref="/exam-analyzer" />
         </div>
         {/* Content Sections */}
-        <div className="mt-12 space-y-8">
+        <div className="mt-16 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free AI Exam Analyzer — Grade, Review &amp; Analyze Test Papers Instantly
-            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
               Struggling to figure out where you lost points on a mock test, or spending hours grading stacks of student papers? The free AI Exam Analyzer is an intelligent AI Education Tool designed to scan exam sheets, grade answers, and perform comprehensive Student Performance Analysis in seconds. Powered by natural language processing and computer vision, this browser-based exam analyzer helps students study smarter and allows teachers to automate test evaluation effortlessly.
             </p>
@@ -258,134 +253,116 @@ const ExamAnalyzer = () => {
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Key Features of Our Free AI Test Analyzer
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li><strong>Instant Test Sheet &amp; Answer Grading:</strong> Upload scanned test papers, photos, or digital answer sheets to get automated scoring across multiple-choice, short-answer, and essay questions.</li>
-              <li><strong>Data-Driven Student Performance Analysis:</strong> Pinpoint exact topics requiring review using automated score metrics, topic breakdowns, and targeted study recommendations.</li>
-              <li><strong>Advanced Learning Analytics:</strong> Track progress trends over time, monitor topic mastery, and utilize visual data reports to optimize revision schedules.</li>
-              <li><strong>Step-by-Step Answer Explanations:</strong> Receive clear, step-by-step solutions from your AI Study Assistant for every incorrect answer so you understand why a response was wrong.</li>
-              <li><strong>100% Free All-in-One AI Education Tool:</strong> Access an AI test analyzer online directly from your browser without credit cards, subscriptions, or hidden limits.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the AI Exam Helper
-            </h2>
-            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>
-                <strong>Upload Your Exam:</strong> Drop your PDF test paper, paste answer text, or snap a photo of your written exam sheet into the exam analyzer.
-              </li>
-              <li>
-                <strong>Set Grading Criteria:</strong> Provide an official answer key, rubric, or let the AI Education Tool evaluate responses based on standard curriculum guidelines.
-              </li>
-              <li>
-                <strong>Review Your Insights:</strong> Receive instant scores, detailed answer corrections, and customized Learning Analytics to guide your next study session.
-              </li>
-            </ol>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Benefits from an Online Exam Analyzer?
-            </h2>
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. Students &amp; Test-Takers</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Instead of just checking your final score, an AI Study Assistant breaks down why you got a question wrong. It acts as a targeted study coach, focusing your revision time on the specific topics driving most of your mistakes.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. Teachers &amp; Tutors</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Grading dozens of midterm or final papers manually takes up valuable instruction time. Using an exam analyzer automates test correction, simplifies Student Performance Analysis, and generates individual student feedback in minutes.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Standardized Test Candidates</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Prepping for high-stakes exams requires tracking progress across multiple practice tests. Harnessing Learning Analytics helps candidates monitor score growth, time management, and topic mastery over time.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { title: 'Instant Test Sheet & Answer Grading', desc: 'Upload scanned test papers, photos, or digital answer sheets to get automated scoring across multiple-choice, short-answer, and essay questions.' },
+                { title: 'Data-Driven Student Performance Analysis', desc: 'Pinpoint exact topics requiring review using automated score metrics, topic breakdowns, and targeted study recommendations.' },
+                { title: 'Advanced Learning Analytics', desc: 'Track progress trends over time, monitor topic mastery, and utilize visual data reports to optimize revision schedules.' },
+                { title: 'Step-by-Step Answer Explanations', desc: 'Receive clear, step-by-step solutions from your AI Study Assistant for every incorrect answer so you understand why a response was wrong.' },
+                { title: '100% Free All-in-One AI Education Tool', desc: 'Access an AI test analyzer online directly from your browser without credit cards, subscriptions, or hidden limits.' }
+              ].map((f, i) => (
+                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
+              How to Use the AI Exam Helper
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {[
+                { step: '1', title: 'Upload Your Exam', desc: 'Drop your PDF test paper, paste answer text, or snap a photo of your written exam sheet into the exam analyzer.' },
+                { step: '2', title: 'Set Grading Criteria', desc: 'Provide an official answer key, rubric, or let the AI Education Tool evaluate responses based on standard curriculum guidelines.' },
+                { step: '3', title: 'Review Your Insights', desc: 'Receive instant scores, detailed answer corrections, and customized Learning Analytics to guide your next study session.' }
+              ].map((s, i) => (
+                <div key={i} className="relative group">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
+                    {s.step}
+                  </div>
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
+                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from an Online Exam Analyzer?
+            </h2>
+            <div className="space-y-6">
+              {[
+                { title: '1. Students & Test-Takers', desc: 'Instead of just checking your final score, an AI Study Assistant breaks down why you got a question wrong. It acts as a targeted study coach, focusing your revision time on the specific topics driving most of your mistakes.' },
+                { title: '2. Teachers & Tutors', desc: 'Grading dozens of midterm or final papers manually takes up valuable instruction time. Using an exam analyzer automates test correction, simplifies Student Performance Analysis, and generates individual student feedback in minutes.' },
+                { title: '3. Standardized Test Candidates', desc: 'Prepping for high-stakes exams requires tracking progress across multiple practice tests. Harnessing Learning Analytics helps candidates monitor score growth, time management, and topic mastery over time.' }
+              ].map((item, i) => (
+                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Manual Test Review vs. AI Exam Analyzer
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm sm:text-base">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Feature</th>
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Manual Test Review</th>
-                    <th className="py-3 font-bold text-[var(--fg)]">Exam Analyzer with Learning Analytics</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Manual Test Review</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Exam Analyzer with Learning Analytics</th>
                   </tr>
                 </thead>
-                <tbody className="text-[var(--muted)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Grading Speed</td>
-                    <td className="py-3 pr-4">10–15 minutes per test paper</td>
-                    <td className="py-3">Instant analysis in seconds</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Feedback Quality</td>
-                    <td className="py-3 pr-4">Often limited to right/wrong marks</td>
-                    <td className="py-3">Detailed step-by-step explanations via AI Study Assistant</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Weakness Tracking</td>
-                    <td className="py-3 pr-4">Requires manual tallying and spreadsheets</td>
-                    <td className="py-3">Automated Student Performance Analysis reports</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Multi-Format Support</td>
-                    <td className="py-3 pr-4">Time-consuming for open-ended questions</td>
-                    <td className="py-3">Handles MCQs, essays, &amp; math problems</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Cost &amp; Convenience</td>
-                    <td className="py-3 pr-4">High manual time investment</td>
-                    <td className="py-3">100% free online AI Education Tool</td>
-                  </tr>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Grading Speed', '10–15 minutes per test paper', 'Instant analysis in seconds'],
+                    ['Feedback Quality', 'Often limited to right/wrong marks', 'Detailed step-by-step explanations via AI Study Assistant'],
+                    ['Weakness Tracking', 'Requires manual tallying and spreadsheets', 'Automated Student Performance Analysis reports'],
+                    ['Multi-Format Support', 'Time-consuming for open-ended questions', 'Handles MCQs, essays, & math problems'],
+                    ['Cost & Convenience', 'High manual time investment', '100% free online AI Education Tool']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Is this AI Exam Analyzer completely free to use?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! Our AI Education Tool is 100% free. You can scan test sheets, review explanations, and generate Student Performance Analysis reports without paying subscription fees.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How do Learning Analytics help improve test scores?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Learning Analytics process your test history to highlight specific cognitive skills and topic areas where you consistently make mistakes, allowing your AI Study Assistant to deliver targeted review materials.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can the exam analyzer grade handwritten answer sheets?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes. The AI paper analyzer for exams utilizes optical character recognition (OCR) to read legibly written handwriting, uploaded photos, and digital PDFs.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How does the tool identify knowledge gaps?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The exam analyzer evaluates correct and incorrect responses across specific subjects to generate automated Student Performance Analysis charts that pinpoint exact weak spots.
-                </p>
-              </div>
+              {[
+                { q: 'Is this AI Exam Analyzer completely free to use?', a: 'Yes! Our AI Education Tool is 100% free. You can scan test sheets, review explanations, and generate Student Performance Analysis reports without paying subscription fees.' },
+                { q: 'How do Learning Analytics help improve test scores?', a: 'Learning Analytics process your test history to highlight specific cognitive skills and topic areas where you consistently make mistakes, allowing your AI Study Assistant to deliver targeted review materials.' },
+                { q: 'Can the exam analyzer grade handwritten answer sheets?', a: 'Yes. The AI paper analyzer for exams utilizes optical character recognition (OCR) to read legibly written handwriting, uploaded photos, and digital PDFs.' },
+                { q: 'How does the tool identify knowledge gaps?', a: 'The exam analyzer evaluates correct and incorrect responses across specific subjects to generate automated Student Performance Analysis charts that pinpoint exact weak spots.' }
+              ].map((faq, i) => (
+                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
+                    <span className="text-[#ec4899]">Q:</span> {faq.q}
+                  </h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
+                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>
