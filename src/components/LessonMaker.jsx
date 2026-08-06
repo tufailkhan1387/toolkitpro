@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
-import { apiUrl } from '../lib/api';
 
+const API_BASE_URL = '';
 
 const LessonMaker = () => {
   const [chapter, setChapter] = useState('');
@@ -21,16 +21,14 @@ const LessonMaker = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free AI Lesson and Notes Maker — Generate Lesson Plans & Study Notes Instantly';
+    document.title = 'AI Lesson Maker – Create Engaging Lesson Plans with AI';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description =
-      'Generate lesson plans and study notes instantly with our free AI Lesson and Notes Maker. Create teaching materials, lecture summaries, and study guides — no signup required.';
     if (metaDescription) {
-      metaDescription.setAttribute('content', description);
+      metaDescription.setAttribute('content', 'Create structured lesson plans in minutes with AI Lesson Maker. Generate engaging lessons, learning objectives, activities, and teaching materials for any subject or grade level.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = description;
+      meta.content = 'Create structured lesson plans in minutes with AI Lesson Maker. Generate engaging lessons, learning objectives, activities, and teaching materials for any subject or grade level.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -69,7 +67,7 @@ const LessonMaker = () => {
     setResult(null);
 
     try {
-      const res = await fetch(apiUrl('//ai/lesson-maker'), {
+      const res = await fetch(`${API_BASE_URL}/api/ai/lesson-maker`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chapter, level, subject: subject.trim() || 'General' })
@@ -95,10 +93,10 @@ const LessonMaker = () => {
       <div className="bg-gradient-to-r from-[#ec4899] to-[#8b5cf6] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
         <div className="text-5xl sm:text-6xl mb-4">📚</div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3">
-          AI Lesson and Notes Maker
+          Free AI Lesson and Notes Maker — Generate Lesson Plans &amp; Study Notes Instantly
         </h1>
-        <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
-          Generate Lesson Plans &amp; Study Notes Instantly
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+          Create standards-aligned lesson plans and organized lecture notes in seconds — free and browser-based.
         </p>
       </div>
 
@@ -237,9 +235,6 @@ const LessonMaker = () => {
         {/* Content Sections */}
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free AI Lesson and Notes Maker — Generate Lesson Plans &amp; Study Notes Instantly
-            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
               Struggling to manage daily class prep, curriculum alignment, or turning hours of raw lectures into structured study guides? The free AI Lesson and Notes Maker is an all-in-one digital AI Lesson Creator and learning companion. Designed for educators, tutors, and students, this browser-based AI Lesson Generator creates fully customized, standards-aligned lesson plans and organized lecture notes in seconds.
             </p>
@@ -258,134 +253,116 @@ const LessonMaker = () => {
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Key Features of Our Free AI Lesson Generator
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li><strong>Instant AI Lesson Plan Generator Free:</strong> Create detailed, standards-aligned lesson plans featuring clear objectives, timed activities, discussion prompts, and assessment ideas without subscription fees.</li>
-              <li><strong>Automated Lecture Notes Generator:</strong> Upload audio transcripts, PDFs, or raw text to generate formatted bulleted notes, key term glossaries, and executive summaries using a smart AI Lesson Creator.</li>
-              <li><strong>Differentiated Instruction Support:</strong> Customize lessons and notes for diverse learning styles, including ELL/ESL accommodations, advanced extensions, and simplified reading levels.</li>
-              <li><strong>Interactive Classroom Materials:</strong> Generate complementary student worksheets, discussion questions, homework assignments, and quiz prompts using a single Lesson Planning Tool.</li>
-              <li><strong>100% Free &amp; Export-Ready:</strong> Easily copy or export materials generated by your AI Lesson Maker directly to Google Docs, Microsoft Word, or PDF.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the AI Lesson Planner
-            </h2>
-            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>
-                <strong>Enter Your Topic or Upload Content:</strong> Type a subject, learning objective, or upload your lecture slides and reading materials into the AI Lesson Creator.
-              </li>
-              <li>
-                <strong>Select Output Parameters:</strong> Choose whether you need an AI Lesson Plan Generator workflow (with grade level, timing, and standards) or an AI notes maker summary.
-              </li>
-              <li>
-                <strong>Generate &amp; Customize:</strong> Let your AI Lesson Generator produce clean, formatted outputs immediately. Customize the text to fit your classroom or study needs and export.
-              </li>
-            </ol>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Benefits from an AI Lesson Planner &amp; Notes Maker?
-            </h2>
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. K-12 &amp; Higher Education Teachers</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Teachers spend hours every week on administrative prep work. Using an intuitive AI Lesson Maker streamlines curriculum mapping, speeds up unit planning, and delivers inspection-ready lesson frameworks in minutes.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. College &amp; University Students</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Keeping up with dense lectures and heavy textbook readings is challenging. Acting as a fast lecture notes generator, this AI Lesson Creator condenses hours of material into structured study notes, cheat sheets, and active recall summaries.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Tutors &amp; Homeschooling Parents</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Designing customized learning trajectories for individual students requires time and flexibility. Using an AI Lesson Plan Generator Free tool helps tutors and parents build tailored daily lesson guides and practice worksheets tailored to any skill level.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { title: 'Instant AI Lesson Plan Generator Free', desc: 'Create detailed, standards-aligned lesson plans featuring clear objectives, timed activities, discussion prompts, and assessment ideas without subscription fees.' },
+                { title: 'Automated Lecture Notes Generator', desc: 'Upload audio transcripts, PDFs, or raw text to generate formatted bulleted notes, key term glossaries, and executive summaries using a smart AI Lesson Creator.' },
+                { title: 'Differentiated Instruction Support', desc: 'Customize lessons and notes for diverse learning styles, including ELL/ESL accommodations, advanced extensions, and simplified reading levels.' },
+                { title: 'Interactive Classroom Materials', desc: 'Generate complementary student worksheets, discussion questions, homework assignments, and quiz prompts using a single Lesson Planning Tool.' },
+                { title: '100% Free & Export-Ready', desc: 'Easily copy or export materials generated by your AI Lesson Maker directly to Google Docs, Microsoft Word, or PDF.' }
+              ].map((f, i) => (
+                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
+              How to Use the AI Lesson Planner
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {[
+                { step: '1', title: 'Enter Your Topic or Upload Content', desc: 'Type a subject, learning objective, or upload your lecture slides and reading materials into the AI Lesson Creator.' },
+                { step: '2', title: 'Select Output Parameters', desc: 'Choose whether you need an AI Lesson Plan Generator workflow (with grade level, timing, and standards) or an AI notes maker summary.' },
+                { step: '3', title: 'Generate & Customize', desc: 'Let your AI Lesson Generator produce clean, formatted outputs immediately. Customize the text to fit your classroom or study needs and export.' }
+              ].map((s, i) => (
+                <div key={i} className="relative group">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
+                    {s.step}
+                  </div>
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
+                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from an AI Lesson Planner &amp; Notes Maker?
+            </h2>
+            <div className="space-y-6">
+              {[
+                { title: '1. K-12 & Higher Education Teachers', desc: 'Teachers spend hours every week on administrative prep work. Using an intuitive AI Lesson Maker streamlines curriculum mapping, speeds up unit planning, and delivers inspection-ready lesson frameworks in minutes.' },
+                { title: '2. College & University Students', desc: 'Keeping up with dense lectures and heavy textbook readings is challenging. Acting as a fast lecture notes generator, this AI Lesson Creator condenses hours of material into structured study notes, cheat sheets, and active recall summaries.' },
+                { title: '3. Tutors & Homeschooling Parents', desc: 'Designing customized learning trajectories for individual students requires time and flexibility. Using an AI Lesson Plan Generator Free tool helps tutors and parents build tailored daily lesson guides and practice worksheets tailored to any skill level.' }
+              ].map((item, i) => (
+                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Traditional Prep vs. AI Lesson Planner
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm sm:text-base">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Feature</th>
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Traditional Manual Preparation</th>
-                    <th className="py-3 font-bold text-[var(--fg)]">Planning with an AI Lesson Generator</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Traditional Manual Preparation</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Planning with an AI Lesson Generator</th>
                   </tr>
                 </thead>
-                <tbody className="text-[var(--muted)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Creation Time</td>
-                    <td className="py-3 pr-4">1–3 hours per lesson or lecture</td>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Complete plans and notes in seconds via AI Lesson Maker</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Customization</td>
-                    <td className="py-3 pr-4">Rewriting documents manually</td>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Instant adjustments using a digital Lesson Planning Tool</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Curriculum Alignment</td>
-                    <td className="py-3 pr-4">Manual search of standards codes</td>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Automated standards alignment with AI Lesson Planner</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Resource Bundling</td>
-                    <td className="py-3 pr-4">Separate work for plans, notes, &amp; quizzes</td>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Generates lessons, notes, and worksheets together</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Cost &amp; Efficiency</td>
-                    <td className="py-3 pr-4">High time and labor investment</td>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">100% free with AI Lesson Plan Generator Free</td>
-                  </tr>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Creation Time', '1–3 hours per lesson or lecture', 'Complete plans and notes in seconds via AI Lesson Maker'],
+                    ['Customization', 'Rewriting documents manually', 'Instant adjustments using a digital Lesson Planning Tool'],
+                    ['Curriculum Alignment', 'Manual search of standards codes', 'Automated standards alignment with AI Lesson Planner'],
+                    ['Resource Bundling', 'Separate work for plans, notes, & quizzes', 'Generates lessons, notes, and worksheets together'],
+                    ['Cost & Efficiency', 'High time and labor investment', '100% free with AI Lesson Plan Generator Free']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Is this AI Lesson Plan Generator Free to use?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! Our online AI Lesson Generator and Lesson Planning Tool is 100% free. You can create lesson frameworks, lecture summaries, and study guides without subscription costs or sign-up fees.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can I align plans built with the AI Lesson Planner to specific educational standards?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes. You can specify educational standards (such as Common Core, NGSS, or regional curricula) in your prompt, and the AI Lesson Maker will structure objectives and activities accordingly.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can I upload lecture PDFs or transcripts to make study notes?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! The AI Lesson Creator accepts text inputs, transcripts, and document uploads to extract central key points, vocabulary definitions, and executive summaries.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How does the AI Lesson Generator differentiate instructions for students?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The AI Lesson Plan Generator allows you to request specific modifications—such as scaffolded activities for struggling readers or extension tasks for advanced learners—directly inside the lesson creation panel.
-                </p>
-              </div>
+              {[
+                { q: 'Is this AI Lesson Plan Generator Free to use?', a: 'Yes! Our online AI Lesson Generator and Lesson Planning Tool is 100% free. You can create lesson frameworks, lecture summaries, and study guides without subscription costs or sign-up fees.' },
+                { q: 'Can I align plans built with the AI Lesson Planner to specific educational standards?', a: 'Yes. You can specify educational standards (such as Common Core, NGSS, or regional curricula) in your prompt, and the AI Lesson Maker will structure objectives and activities accordingly.' },
+                { q: 'Can I upload lecture PDFs or transcripts to make study notes?', a: 'Yes! The AI Lesson Creator accepts text inputs, transcripts, and document uploads to extract central key points, vocabulary definitions, and executive summaries.' },
+                { q: 'How does the AI Lesson Generator differentiate instructions for students?', a: 'The AI Lesson Plan Generator allows you to request specific modifications—such as scaffolded activities for struggling readers or extension tasks for advanced learners—directly inside the lesson creation panel.' }
+              ].map((faq, i) => (
+                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
+                    <span className="text-[#ec4899]">Q:</span> {faq.q}
+                  </h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
+                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

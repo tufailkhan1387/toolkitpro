@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
-import { apiUrl } from '../lib/api';
 
+const API_BASE_URL = '';
 
 const FlashcardBuilder = () => {
   const [content, setContent] = useState('');
@@ -15,16 +15,14 @@ const FlashcardBuilder = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free AI Flashcard Builder — Convert Notes & PDFs to AI Flashcards Instantly';
+    document.title = 'AI Flashcard Generator – Create Smart Study Flashcards';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description =
-      'Convert notes and PDFs into AI flashcards instantly with our free AI Flashcard Builder. Create study decks for exams, language learning, and medical prep — no signup required.';
     if (metaDescription) {
-      metaDescription.setAttribute('content', description);
+      metaDescription.setAttribute('content', 'Create AI-powered flashcards for faster learning and better retention. Generate study cards from any topic, notes, or text to prepare for exams and improve memorization.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = description;
+      meta.content = 'Create AI-powered flashcards for faster learning and better retention. Generate study cards from any topic, notes, or text to prepare for exams and improve memorization.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -73,12 +71,12 @@ const FlashcardBuilder = () => {
         formData.append('file', file);
         formData.append('count', count);
 
-        res = await fetch(apiUrl('//ai/flashcard-file'), {
+        res = await fetch(`${API_BASE_URL}/api/ai/flashcard-file`, {
           method: 'POST',
           body: formData
         });
       } else {
-        res = await fetch(apiUrl('//ai/flashcard'), {
+        res = await fetch(`${API_BASE_URL}/api/ai/flashcard`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ content, count: count || 0 })
@@ -120,10 +118,10 @@ const FlashcardBuilder = () => {
       <div className="bg-gradient-to-r from-[#ec4899] to-[#8b5cf6] text-white py-12 sm:py-16 px-4 sm:px-6 text-center">
         <div className="text-5xl sm:text-6xl mb-4">📇</div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3">
-          AI Flashcard Builder
+          Free AI Flashcard Builder — Convert Notes &amp; PDFs to AI Flashcards Instantly
         </h1>
-        <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
-          Convert Notes &amp; PDFs to AI Flashcards Instantly
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed">
+          Turn lecture notes, PDFs, and textbooks into interactive study flashcards in seconds.
         </p>
       </div>
 
@@ -245,9 +243,6 @@ const FlashcardBuilder = () => {
         {/* Content Sections */}
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free AI Flashcard Builder — Convert Notes &amp; PDFs to AI Flashcards Instantly
-            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
               Struggling to prepare for exams, memorize vocabulary, or retain dense study materials? The free AI Flashcard Builder transforms lecture notes, PDFs, articles, and textbooks into interactive AI Study Flashcards in seconds. Powered by natural language processing and active recall methodology, this browser-based AI Flashcard Generator helps students, medical candidates, and language learners study smarter, retain more, and pass tests faster.
             </p>
@@ -266,134 +261,116 @@ const FlashcardBuilder = () => {
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Key Features of Our Free AI Flashcard Generator
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li><strong>Instant PDF to Flashcards AI:</strong> Upload lecture slides, PDF textbooks, or Word documents and convert entire chapters into interactive AI Flashcards.</li>
-              <li><strong>Active Recall &amp; Spaced Repetition Ready:</strong> Generate AI Study Flashcards structured around proven cognitive science principles to boost long-term memory retention.</li>
-              <li><strong>Customizable Card Formats:</strong> Create standard Q&amp;A cards, multiple-choice options, fill-in-the-blanks (cloze tests), and key definition cards with a flexible Flashcard Maker AI.</li>
-              <li><strong>One-Click Anki &amp; Digital Export:</strong> Easily export your generated decks from the AI Flashcard Tool to popular study apps like Anki, Quizlet, or print them for off-screen review.</li>
-              <li><strong>100% Free &amp; Online:</strong> Enjoy an unrestricted AI Flashcard Generator Free of paid subscriptions, software downloads, or hidden limits.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the AI Flashcard Tool
-            </h2>
-            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>
-                <strong>Upload or Paste Your Content:</strong> Drop your lecture slides, PDF chapters, or raw text into the AI Flashcard Creator input field.
-              </li>
-              <li>
-                <strong>Set Your Parameters:</strong> Select your desired deck size, difficulty level, or specific card format (e.g., Q&amp;A, Multiple Choice, Cloze).
-              </li>
-              <li>
-                <strong>Generate &amp; Study:</strong> Let the AI Flashcard Generator extract essential facts instantly. Review your AI Flashcards online, test your knowledge, or export the cards to your favorite study app.
-              </li>
-            </ol>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Benefits from a Free Flashcard Maker AI?
-            </h2>
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. Medical &amp; STEM Students</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Medical school, biology, and engineering courses require memorizing thousands of complex terms, diagrams, and formulas. Generating AI Study Flashcards helps students quickly turn 100-page syllabi into manageable study decks.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. Language Learners</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Building foreign language vocabulary requires frequent review. Using an AI Flashcard Creator allows language learners to input native articles or vocabulary lists and instantly receive translated front-and-back study cards.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Teachers &amp; Test Prep Instructors</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Instructors can save hours of lesson preparation by converting lecture outlines or textbook chapters into shareable AI Flashcards for students preparing for midterms and standardized tests.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { title: 'Instant PDF to Flashcards AI', desc: 'Upload lecture slides, PDF textbooks, or Word documents and convert entire chapters into interactive AI Flashcards.' },
+                { title: 'Active Recall & Spaced Repetition Ready', desc: 'Generate AI Study Flashcards structured around proven cognitive science principles to boost long-term memory retention.' },
+                { title: 'Customizable Card Formats', desc: 'Create standard Q&A cards, multiple-choice options, fill-in-the-blanks (cloze tests), and key definition cards with a flexible Flashcard Maker AI.' },
+                { title: 'One-Click Anki & Digital Export', desc: 'Easily export your generated decks from the AI Flashcard Tool to popular study apps like Anki, Quizlet, or print them for off-screen review.' },
+                { title: '100% Free & Online', desc: 'Enjoy an unrestricted AI Flashcard Generator Free of paid subscriptions, software downloads, or hidden limits.' }
+              ].map((f, i) => (
+                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
+              How to Use the AI Flashcard Tool
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {[
+                { step: '1', title: 'Upload or Paste Your Content', desc: 'Drop your lecture slides, PDF chapters, or raw text into the AI Flashcard Creator input field.' },
+                { step: '2', title: 'Set Your Parameters', desc: 'Select your desired deck size, difficulty level, or specific card format (e.g., Q&A, Multiple Choice, Cloze).' },
+                { step: '3', title: 'Generate & Study', desc: 'Let the AI Flashcard Generator extract essential facts instantly. Review your AI Flashcards online, test your knowledge, or export the cards to your favorite study app.' }
+              ].map((s, i) => (
+                <div key={i} className="relative group">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
+                    {s.step}
+                  </div>
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
+                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from a Free Flashcard Maker AI?
+            </h2>
+            <div className="space-y-6">
+              {[
+                { title: '1. Medical & STEM Students', desc: 'Medical school, biology, and engineering courses require memorizing thousands of complex terms, diagrams, and formulas. Generating AI Study Flashcards helps students quickly turn 100-page syllabi into manageable study decks.' },
+                { title: '2. Language Learners', desc: 'Building foreign language vocabulary requires frequent review. Using an AI Flashcard Creator allows language learners to input native articles or vocabulary lists and instantly receive translated front-and-back study cards.' },
+                { title: '3. Teachers & Test Prep Instructors', desc: 'Instructors can save hours of lesson preparation by converting lecture outlines or textbook chapters into shareable AI Flashcards for students preparing for midterms and standardized tests.' }
+              ].map((item, i) => (
+                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
+                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
               Manual Flashcards vs. AI Flashcards
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm sm:text-base">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Feature</th>
-                    <th className="py-3 pr-4 font-bold text-[var(--fg)]">Manual Flashcards</th>
-                    <th className="py-3 font-bold text-[var(--fg)]">Study with an AI Flashcard Tool</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Manual Flashcards</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Study with an AI Flashcard Tool</th>
                   </tr>
                 </thead>
-                <tbody className="text-[var(--muted)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Creation Time</td>
-                    <td className="py-3 pr-4">2–3 hours per 50 cards</td>
-                    <td className="py-3">50+ AI Flashcards generated in seconds</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Document Processing</td>
-                    <td className="py-3 pr-4">Requires reading and typing line-by-line</td>
-                    <td className="py-3">Instant PDF, DOCX, and slide parsing</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Card Variety</td>
-                    <td className="py-3 pr-4">Mostly standard Q&amp;A</td>
-                    <td className="py-3">Q&amp;A, Cloze deletion, &amp; AI Study Flashcards</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Export Compatibility</td>
-                    <td className="py-3 pr-4">Paper only</td>
-                    <td className="py-3">Export to Anki, PDF, or study online</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-semibold text-[var(--fg)]">Cost &amp; Effort</td>
-                    <td className="py-3 pr-4">High manual labor</td>
-                    <td className="py-3">100% free via AI Flashcard Generator Free</td>
-                  </tr>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Creation Time', '2–3 hours per 50 cards', '50+ AI Flashcards generated in seconds'],
+                    ['Document Processing', 'Requires reading and typing line-by-line', 'Instant PDF, DOCX, and slide parsing'],
+                    ['Card Variety', 'Mostly standard Q&A', 'Q&A, Cloze deletion, & AI Study Flashcards'],
+                    ['Export Compatibility', 'Paper only', 'Export to Anki, PDF, or study online'],
+                    ['Cost & Effort', 'High manual labor', '100% free via AI Flashcard Generator Free']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Is this AI Flashcard Generator Free to use?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! Our AI Flashcard Generator Free tool allows you to upload text or files and build study decks without paying subscription fees or creating paid accounts.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can I convert PDFs and lecture slides directly into AI Flashcards?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes. Our Flashcard Maker AI engine supports drag-and-drop file uploads for PDFs, PowerPoint slides, Word documents, and text files.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Can I export my cards to Anki or Quizlet?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  Yes! Once your AI Flashcard Creator finishes parsing your material, you can export your AI Study Flashcards into standard file formats compatible with Anki and other popular study platforms.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">How does the AI Flashcard Tool decide what to include on a card?</h3>
-                <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-                  The algorithm analyzes your document using natural language processing to identify central concepts, crucial definitions, key formulas, and cause-and-effect relationships.
-                </p>
-              </div>
+              {[
+                { q: 'Is this AI Flashcard Generator Free to use?', a: 'Yes! Our AI Flashcard Generator Free tool allows you to upload text or files and build study decks without paying subscription fees or creating paid accounts.' },
+                { q: 'Can I convert PDFs and lecture slides directly into AI Flashcards?', a: 'Yes. Our Flashcard Maker AI engine supports drag-and-drop file uploads for PDFs, PowerPoint slides, Word documents, and text files.' },
+                { q: 'Can I export my cards to Anki or Quizlet?', a: 'Yes! Once your AI Flashcard Creator finishes parsing your material, you can export your AI Study Flashcards into standard file formats compatible with Anki and other popular study platforms.' },
+                { q: 'How does the AI Flashcard Tool decide what to include on a card?', a: 'The algorithm analyzes your document using natural language processing to identify central concepts, crucial definitions, key formulas, and cause-and-effect relationships.' }
+              ].map((faq, i) => (
+                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
+                    <span className="text-[#ec4899]">Q:</span> {faq.q}
+                  </h3>
+                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
+                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
         </div>
