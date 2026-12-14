@@ -1,10 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this AI Science Lab completely free to use?', a: 'Yes. Our online AI Science Lab is 100% free to use. You can simulate experiments, analyze lab data, and generate report guides using our virtual lab simulator without registering an account or paying subscription fees.' },
+  { q: 'Which science subjects does the virtual lab for students support?', a: 'The tool covers core STEM disciplines, including Chemistry, Biology, Physics, Environmental Science, and General Science for middle school through college levels.' },
+  { q: 'How does an AI lab assistant help with lab report writing?', a: 'The AI lab assistant extracts key observations, assists with mathematical error analysis, formats structured data tables, and helps you synthesize clear scientific conclusions grounded in your experiment data.' },
+  { q: 'Can I run interactive AI lab experiments without physical equipment?', a: 'Yes! The virtual lab simulator allows you to test hypotheses, change variables, and view real-time results completely digitally without requiring physical tools or chemicals.' }
+];
 
 const API_BASE_URL = '';
 
 const ScienceLab = () => {
+  const faqs = useToolFaqs('/science-lab', DEFAULT_FAQS);
   const [experiment, setExperiment] = useState('');
   const [type, setType] = useState('chemistry');
   const [isLoading, setIsLoading] = useState(false);
@@ -327,12 +337,7 @@ const ScienceLab = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is this AI Science Lab completely free to use?', a: 'Yes. Our online AI Science Lab is 100% free to use. You can simulate experiments, analyze lab data, and generate report guides using our virtual lab simulator without registering an account or paying subscription fees.' },
-                { q: 'Which science subjects does the virtual lab for students support?', a: 'The tool covers core STEM disciplines, including Chemistry, Biology, Physics, Environmental Science, and General Science for middle school through college levels.' },
-                { q: 'How does an AI lab assistant help with lab report writing?', a: 'The AI lab assistant extracts key observations, assists with mathematical error analysis, formats structured data tables, and helps you synthesize clear scientific conclusions grounded in your experiment data.' },
-                { q: 'Can I run interactive AI lab experiments without physical equipment?', a: 'Yes! The virtual lab simulator allows you to test hypotheses, change variables, and view real-time results completely digitally without requiring physical tools or chemicals.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
                   <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
                     <span className="text-[#ec4899]">Q:</span> {faq.q}

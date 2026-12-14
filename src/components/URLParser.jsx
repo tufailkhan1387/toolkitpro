@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What does a URL parser do?', a: 'It breaks down a URL into individual components like protocol, domain, path, and query parameters.' },
+  { q: 'Can it extract query parameters?', a: 'Yes, the tool clearly displays each parameter and its value.' },
+  { q: 'Is it useful for SEO?', a: 'Yes, it helps analyze URL structure and tracking parameters.' },
+  { q: 'Does it support complex URLs?', a: 'Yes, it can handle long and multi-parameter URLs efficiently.' }
+];
 
 const URLParser = () => {
+  const faqs = useToolFaqs('/url-parser', DEFAULT_FAQS);
   const [url, setUrl] = useState('');
   const [parsed, setParsed] = useState(null);
 
@@ -365,22 +375,12 @@ const URLParser = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">What does a URL parser do?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">It breaks down a URL into individual components like protocol, domain, path, and query parameters.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can it extract query parameters?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, the tool clearly displays each parameter and its value.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is it useful for SEO?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, it helps analyze URL structure and tracking parameters.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Does it support complex URLs?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, it can handle long and multi-parameter URLs efficiently.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

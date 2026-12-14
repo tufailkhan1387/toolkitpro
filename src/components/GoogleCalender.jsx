@@ -80,14 +80,14 @@ const GoogleCalender = () => {
   }, [persist]);
 
   useEffect(() => {
-    document.title = 'Free Online Calendar: Plan Events and Stay Organized';
+    document.title = 'AI Google Calendar: Smart Scheduling, Focus Protection & Instant Planning';
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Use a free online calendar to schedule tasks, track events, and stay organized every day. Simple, clear, and easy to manage.');
+      metaDescription.setAttribute('content', 'Discover how an AI Google Calendar assistant automates meeting coordination, protects focus time, resolves scheduling conflicts, and streamlines your daily workflow.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Use a free online calendar to schedule tasks, track events, and stay organized every day. Simple, clear, and easy to manage.';
+      meta.content = 'Discover how an AI Google Calendar assistant automates meeting coordination, protects focus time, resolves scheduling conflicts, and streamlines your daily workflow.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -849,291 +849,108 @@ const GoogleCalender = () => {
 
         {/* Content Sections */}
         <div className="mt-16 space-y-12">
-          {/* H1 / Intro */}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
-              Free Online Calendar – Plan, Organize, and Manage Your Schedule Easily
-            </h1>
-            <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed mb-4">
-              Managing daily tasks, meetings, and events becomes much easier with a reliable scheduling system. A free online calendar helps you organize your schedule, set reminders, and manage events efficiently in one place.
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
+              The Future of Time Management: How an AI Google Calendar Transforms Your Productivity
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Time is your most valuable asset, yet managing it often feels like a full-time job. Between back-and-forth email threads to find an open meeting slot, constant schedule changes, double bookings, and zero time left for actual heads-down work, maintaining a personal calendar planner quickly becomes an exhausting administrative burden.
             </p>
-            <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed mb-4">
-              Whether you are planning business meetings, tracking deadlines, or organizing personal activities, an online calendar planner works as a powerful schedule planner and event calendar that allows you to manage your time more effectively.
-            </p>
-            <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
-              If you are looking for a simple way to schedule and manage events online, this digital calendar provides a convenient and efficient solution for personal and professional planning.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              An AI Google Calendar changes the game. By integrating artificial intelligence, natural language processing, and smart time-blocking algorithms with Google Workspace, an AI calendar assistant transforms a static daily schedule planner into a dynamic, automated productivity command center.
             </p>
           </section>
 
-          {/* What is an Online Calendar Planner? */}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
-              What is an Online Calendar Planner?
+              What Is an AI Google Calendar?
             </h2>
-            <p className="text-base text-[var(--muted)] mb-4 leading-relaxed">
-              An online calendar planner is a digital scheduling tool that helps users create and manage events, appointments, tasks, and reminders. It works as a calendar planner, task calendar, and event planning calendar that keeps all your activities organized in one place.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              An AI Google Calendar is an intelligent scheduling tool that connects directly to your digital calendar to automate event creation, resolve conflicts, and optimize your work schedule.
             </p>
-            <h3 className="text-xl font-bold mb-3 text-[var(--fg)] mt-6">With a modern digital calendar, you can:</h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              {[
-                'Schedule meetings and events',
-                'Set reminders for important tasks',
-                'Manage daily and weekly plans',
-                'Track deadlines and appointments',
-                'Organize personal and professional schedules',
-                'Plan activities using a daily schedule planner'
-              ].map((item, index) => (
-                <li key={index} className="flex items-start gap-3 text-[var(--muted)] p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
-                  <span className="text-[var(--accent)] text-xl leading-none mt-1">•</span>
-                  {item}
-                </li>
-              ))}
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Instead of manually editing fields, dragging event blocks, or emailing back and forth to align schedules, an AI-powered calendar assistant acts as a smart meeting planner. It understands natural language commands, reads incoming emails or meeting requests, automatically blocks deep work time, and reschedules events on the fly when priorities shift.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
+              How It Works in 4 Simple Steps
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-6 font-medium">
+              [ Input or Command ] ➔ [ Smart Context Analysis ] ➔ [ Auto-Scheduling &amp; Optimization ] ➔ [ Sync &amp; Protect ]
+            </p>
+            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Natural Input:</strong> Simply speak, type a prompt into your schedule planner (e.g., "Schedule a 45-minute project review with Alex next week and block 2 hours of focus time tomorrow morning"), or forward an email thread/ticket.</li>
+              <li><strong>Context &amp; Availability Analysis:</strong> The AI scans your existing online calendar, checks attendee availability, respects set working hours, and factors in buffer times between calls.</li>
+              <li><strong>Automated Scheduling &amp; Conflict Resolution:</strong> The AI meeting schedule planner finds the optimal slot for all parties, automatically resolves overlapping commitments, and places time blocks on your schedule.</li>
+              <li><strong>Real-Time Sync &amp; Adaptation:</strong> Your online calendar planner updates across all mobile and desktop devices instantly. If plans change, the AI dynamically shifts lower-priority tasks on your task calendar to protect your core workflow.</li>
+            </ol>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
+              Key Features &amp; Capabilities
+            </h2>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Natural Language Event Creation:</strong> Type or dictate plain English commands like "Lunch with Sarah on Friday at 1 PM" to create fully populated event calendar entries in seconds.</li>
+              <li><strong>Dynamic Focus Time Protection:</strong> Automatically reserves distraction-free time blocks for deep work and auto-declines conflicting meeting requests during critical windows.</li>
+              <li><strong>Smart Back-and-Forth Coordination:</strong> Proposes intelligent meeting slots to internal and external partners using an automated online event planner without manual back-and-forth email exchanges.</li>
+              <li><strong>Automated Buffer &amp; Travel Time:</strong> Automatically schedules rest breaks, prep periods, and travel buffers before and after key meetings to eliminate context switching and fatigue.</li>
+              <li><strong>Cross-Calendar Sync:</strong> Connects your personal calendar and professional Google Calendars to prevent double-booking while preserving privacy.</li>
             </ul>
-            <p className="text-base text-[var(--muted)] leading-relaxed">
-              Using a personal calendar planner helps you stay organized, focused, and productive throughout the day.
-            </p>
           </section>
 
-          {/* Why Use an Online Event Planner or Calendar Tool? */}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)]">
-              Why Use an Online Event Planner or Calendar Tool?
+              Who Benefits from an AI Google Calendar?
             </h2>
-            <p className="text-base text-[var(--muted)] mb-6">
-              Using an online event planner or meeting schedule planner provides several benefits for both personal and professional use. It helps you:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-              {[
-                'Manage time more efficiently',
-                'Avoid missing important meetings',
-                'Track deadlines and appointments',
-                'Improve productivity and workflow',
-                'Organize tasks using a structured task calendar',
-                'Plan meetings using a meeting planner'
-              ].map((useCase, index) => (
-                <div key={index} className="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
-                  <p className="text-sm font-medium text-[var(--muted)]">{useCase}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-base text-[var(--muted)] mt-6 italic">
-              Instead of relying on memory or manual notes, a digital calendar keeps everything organized in one convenient location.
-            </p>
-          </section>
-
-          {/* How to Use the Online Calendar Tool */}
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)] text-center">
-              How to Use the Online Calendar Tool
-            </h2>
-            <p className="text-base text-[var(--muted)] mb-6 text-center">
-              Using an online calendar or schedule planner is simple and quick:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              {[
-                { step: '1', title: 'Open', desc: 'Open the calendar interface' },
-                { step: '2', title: 'Select', desc: 'Select the date and time for your event' },
-                { step: '3', title: 'Details', desc: 'Add event details such as title and description' },
-                { step: '4', title: 'Reminders', desc: 'Set reminders or notifications' },
-                { step: '5', title: 'Save', desc: 'Save the event to your event calendar' }
-              ].map((item, index) => (
-                <div key={index} className="flex flex-col items-center text-center p-4 bg-[var(--bg)] rounded-xl border border-[var(--border)] shadow-sm">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0d9488] to-[#059669] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-md">
-                    {item.step}
-                  </div>
-                  <h4 className="font-semibold text-[var(--fg)] mb-2 text-sm">{item.title}</h4>
-                  <p className="text-xs text-[var(--muted)]">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-base text-[var(--muted)] mt-6 text-center italic">
-              Once added, the event appears in your online calendar planner, and reminders notify you before the scheduled time.
-            </p>
-          </section>
-
-          {/* Key Features */}
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)]">
-              Key Features of the Online Calendar Planner
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              {[
-                { title: 'Event Scheduling', desc: 'Create and manage meetings, appointments, and tasks easily with a built in meeting planner and event calendar.' },
-                { title: 'Reminder Notifications', desc: 'Set alerts so you never miss an important event or deadline in your daily schedule planner.' },
-                { title: 'Daily and Monthly Views', desc: 'View your schedule in different formats to manage your schedule planner more effectively.' },
-                { title: 'Easy Event Management', desc: 'Edit, update, or remove events anytime within your online event planner.' },
-                { title: 'Accessible Anywhere', desc: 'Access your digital calendar from any device with internet access.' }
-              ].map((feature, index) => (
-                <div key={index} className="flex gap-4 p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[var(--accent)] transition-colors">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold">
-                    ✓
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-[var(--fg)] mb-2">{feature.title}</h4>
-                    <p className="text-sm text-[var(--muted)] leading-relaxed">{feature.desc}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">User Group</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Primary Benefit</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Executives & Managers', 'Automates heavy cross-team coordination, eliminates double-bookings, and functions as an automated meeting planner for high-level schedule allocation.'],
+                    ['Sales & Client Teams', 'Shortens booking cycles, automatically handles timezone conversions, and converts prospective calls into scheduled online calendar entries faster.'],
+                    ['Software Engineers & Creators', 'Defends uninterrupted focus blocks for deep work on their daily schedule planner and protects concentration from continuous meeting interruptions.'],
+                    ['Freelancers & Consultants', 'Syncs work and personal calendar planner setups, balances client project load, and ensures accurate time tracking without manual effort.']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base whitespace-nowrap">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-80 text-sm sm:text-base">{row[1]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-          {/* Who Should Use This Calendar Planner? */}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
-              Who Should Use This Calendar Planner?
+              Security &amp; Privacy First
             </h2>
-            <p className="text-base text-[var(--muted)] mb-4">
-              A personal calendar planner or online calendar planner is useful for many types of users, including:
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              When connecting artificial intelligence to your free online calendar or enterprise Google Workspace calendar, data privacy and security are critical considerations. Essential enterprise features include:
             </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[var(--muted)] mb-6">
-              {[
-                'Business professionals',
-                'Students and teachers',
-                'Project managers',
-                'Freelancers',
-                'Event planners',
-                'Teams organizing meetings with a meeting schedule planner',
-                'Anyone managing tasks with a task calendar'
-              ].map((user, index) => (
-                <li key={index} className="flex items-center gap-3 bg-[var(--bg)] border border-[var(--border)] p-3 rounded-xl">
-                  <span className="text-[var(--accent)] font-bold">»</span>
-                  {user}
-                </li>
-              ))}
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>OAuth 2.0 &amp; Google Workspace Compliance:</strong> Secure, token-based authentication that keeps your Google account credentials private.</li>
+              <li><strong>Zero-Data Retention for AI Training:</strong> Ensures your private meeting titles, descriptions, attendee lists, and event planning calendar entries are never used to train public LLM models.</li>
+              <li><strong>Human-in-the-Loop Controls:</strong> Flexible permission levels allowing you to review and approve AI scheduling suggestions before changes are written to your calendar planner grid.</li>
+              <li><strong>SOC 2 Type II &amp; ISO 27001 Certification:</strong> Strict data encryption standards in transit and at rest.</li>
             </ul>
-            <p className="text-base text-[var(--muted)]">
-              It helps individuals and teams stay organized while managing daily responsibilities efficiently.
-            </p>
           </section>
 
-          {/* Common Use Cases */}
-          <section className="bg-[var(--card-bg)] text-[var(--fg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6">
-              Common Use Cases for an Online Calendar
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              {[
-                'Scheduling meetings and appointments',
-                'Managing project deadlines',
-                'Planning events with an online event planner',
-                'Tracking personal activities with a daily schedule planner',
-                'Organizing work schedules with a meeting planner'
-              ].map((useCase, index) => (
-                <div key={index} className="bg-[var(--bg)] p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
-                  <p className="text-sm font-medium flex items-center gap-2">
-                    <span className="text-[var(--accent)]">•</span> {useCase}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="text-base text-[var(--muted)]">
-              This makes planning easier and improves time management for both work and personal life.
-            </p>
-          </section>
-
-          {/* Online Calendar vs Manual Planning */}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)] text-center">
-              Online Calendar vs Manual Planning
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-[var(--bg)] border border-[var(--error)] rounded-xl p-6">
-                <h3 className="text-xl font-bold text-[var(--error)] mb-4 flex items-center gap-2">
-                  <span>✕</span> Manual Planning
-                </h3>
-                <ul className="space-y-3">
-                  {['Easy to forget events', 'Difficult to manage schedules', 'Time consuming updates', 'Limited accessibility'].map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-[var(--muted)] text-sm">
-                      <span className="text-[var(--error)] mt-0.5">•</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-[var(--success-soft)] border border-[var(--success)] rounded-xl p-6">
-                <h3 className="text-xl font-bold text-[var(--success)] mb-4 flex items-center gap-2">
-                  <span>✓</span> Online Calendar Tool
-                </h3>
-                <ul className="space-y-3">
-                  {['Automatic reminders and alerts', 'Organized event tracking', 'Quick editing and schedule changes', 'Accessible on any device'].map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-[var(--success)] text-sm font-medium">
-                      <span className="text-[var(--success)] mt-0.5">•</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="text-base text-[var(--muted)] mt-6 text-center">
-              Using a digital calendar or online calendar planner makes scheduling far more reliable and efficient.
-            </p>
-          </section>
-
-          {/* Benefits of Using a Digital Calendar */}
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)]">
-              Benefits of Using a Digital Calendar
-            </h2>
-            <div className="flex flex-wrap gap-3 mb-6">
-              {[
-                'Better time management',
-                'Improved productivity',
-                'Easy event tracking',
-                'Reduced risk of missing deadlines',
-                'Organized daily planning with a daily schedule planner',
-                'Efficient meeting management using a meeting schedule planner'
-              ].map((benefit, index) => (
-                <span key={index} className="inline-block px-4 py-2 bg-[var(--accent-soft)] text-[var(--accent)] rounded-full text-sm font-medium border border-[var(--accent)]/20">
-                  {benefit}
-                </span>
-              ))}
-            </div>
-            <p className="text-base text-[var(--muted)]">
-              A well organized online calendar helps you stay focused and achieve your goals.
-            </p>
-          </section>
-
-          {/* FAQ Section */}
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-[var(--fg)]">
-              Frequently Asked Questions (FAQs)
-            </h2>
-            <div className="space-y-6">
-              {[
-                {
-                  q: 'Can I schedule multiple events?',
-                  a: 'Yes, you can create and manage multiple events within your online calendar planner.'
-                },
-                {
-                  q: 'Can I set reminders for events?',
-                  a: 'Yes, reminders can notify you before an event starts in your event calendar.'
-                },
-                {
-                  q: 'Is this calendar tool free to use?',
-                  a: 'Yes, the free online calendar tool is available for anyone to use.'
-                },
-                {
-                  q: 'Can I access it on different devices?',
-                  a: 'Yes, your digital calendar can be accessed from any device with internet access.'
-                }
-              ].map((faq, index) => (
-                <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
-                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
-                    <span className="text-[var(--accent)]">Q:</span> {faq.q}
-                  </h3>
-                  <p className="text-[var(--muted)] text-base flex items-start gap-2">
-                    <span className="font-bold">A:</span> {faq.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Conclusion / CTA */}
-          <section className="bg-gradient-to-br from-[var(--card-bg)] to-[var(--accent-soft)] border border-[var(--border)] rounded-xl p-8 sm:p-10 shadow-xl text-center">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[var(--fg)]">
-              Conclusion
+              Take Control of Your Workday
             </h2>
-            <p className="text-base sm:text-lg text-[var(--muted)] max-w-3xl mx-auto mb-8 leading-relaxed">
-              A free online calendar is a simple and effective solution for managing schedules, planning events, and organizing tasks. Whether you need a meeting planner, event calendar, or daily schedule planner, this online calendar planner helps you stay organized and productive.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              An AI Google Calendar isn't about packing more meetings into your day—it's about protecting your time so you can focus on what truly matters. By taking the friction out of planning, resolving conflicts instantly, and acting as a central digital calendar, an AI calendar assistant gives you back hours of administrative time every single week.
             </p>
           </section>
         </div>

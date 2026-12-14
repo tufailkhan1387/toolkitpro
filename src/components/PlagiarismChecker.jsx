@@ -2,6 +2,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { FiSearch } from 'react-icons/fi';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this plagiarism checker free?', a: 'Yes, this free plagiarism checker allows you to perform quick and reliable plagiarism checks online.' },
+  { q: 'Can it detect copied content from websites?', a: 'Yes, the online plagiarism checker compares your content with various online sources to detect similarities.' },
+  { q: 'Is my content stored after checking?', a: 'No, your content remains private and secure while using the plagiarism checker tool.' },
+  { q: 'Can I check long documents?', a: 'Yes, the plagiarism detector supports both short text and long documents.' }
+];
 
 const MIN_INPUT_LENGTH = 15;
 const NGRAM_MIN_WORDS = 4;
@@ -236,6 +245,7 @@ function buildReport(inputText) {
 }
 
 const PlagiarismChecker = () => {
+  const faqs = useToolFaqs('/plagiarism-checker', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -600,22 +610,12 @@ const PlagiarismChecker = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold mb-2">Is this plagiarism checker free?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, this free plagiarism checker allows you to perform quick and reliable plagiarism checks online.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Can it detect copied content from websites?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, the online plagiarism checker compares your content with various online sources to detect similarities.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Is my content stored after checking?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">No, your content remains private and secure while using the plagiarism checker tool.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Can I check long documents?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, the plagiarism detector supports both short text and long documents.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-xl font-bold mb-2">{faq.q}</h3>
+                  <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
 

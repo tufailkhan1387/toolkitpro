@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I compare two different versions of the same document?', a: 'Yes, this PDF compare tool is designed to detect differences between document versions accurately.' },
+  { q: 'Does it highlight text changes?', a: 'Yes, it clearly highlights modified and changed content.' },
+  { q: 'Is it free to use?', a: 'Yes, this online PDF comparison tool is completely free.' },
+  { q: 'Does it affect original files?', a: 'No, your original PDF files remain unchanged during the comparison process.' }
+];
 
 const ComparePDF = () => {
+  const faqs = useToolFaqs('/compare-pdf', DEFAULT_FAQS);
   const [firstPdf, setFirstPdf] = useState(null);
   const [secondPdf, setSecondPdf] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -850,12 +860,7 @@ const ComparePDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">Frequently Asked Questions (FAQs)</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I compare two different versions of the same document?', a: 'Yes, this PDF compare tool is designed to detect differences between document versions accurately.' },
-                { q: 'Does it highlight text changes?', a: 'Yes, it clearly highlights modified and changed content.' },
-                { q: 'Is it free to use?', a: 'Yes, this online PDF comparison tool is completely free.' },
-                { q: 'Does it affect original files?', a: 'No, your original PDF files remain unchanged during the comparison process.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

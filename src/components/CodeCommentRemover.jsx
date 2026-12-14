@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this tool free to use?', a: 'Yes, the Code Comment Remover is 100% free with no usage limits or sign-up required.' },
+  { q: 'Does it support nested comments?', a: 'Yes, the tool properly handles nested and multi-line comments across all supported languages.' },
+  { q: 'Will it break my code?', a: 'The tool only removes comment syntax. Your actual code logic, strings, and structure remain completely intact.' },
+  { q: 'Is my code safe?', a: 'Absolutely. All processing happens locally in your browser. Your code is never sent to any server or stored anywhere.' }
+];
 
 const CodeCommentRemover = () => {
+    const faqs = useToolFaqs('/code-comment-remover', DEFAULT_FAQS);
     const [code, setCode] = useState('');
     const [language, setLanguage] = useState('javascript');
     const [result, setResult] = useState('');
@@ -381,12 +391,7 @@ const CodeCommentRemover = () => {
                             Frequently Asked Questions (FAQs)
                         </h2>
                         <div className="space-y-8">
-                            {[
-                                { q: 'Is this tool free to use?', a: 'Yes, the Code Comment Remover is 100% free with no usage limits or sign-up required.' },
-                                { q: 'Does it support nested comments?', a: 'Yes, the tool properly handles nested and multi-line comments across all supported languages.' },
-                                { q: 'Will it break my code?', a: 'The tool only removes comment syntax. Your actual code logic, strings, and structure remain completely intact.' },
-                                { q: 'Is my code safe?', a: 'Absolutely. All processing happens locally in your browser. Your code is never sent to any server or stored anywhere.' }
-                            ].map((faq, i) => (
+                            {faqs.map((faq, i) => (
                                 <div key={i}>
                                     <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                                         <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

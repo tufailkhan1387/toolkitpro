@@ -2,6 +2,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { FiEdit2 } from 'react-icons/fi';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this grammar checker free to use?', a: 'Yes, this is a completely free grammar checker that works directly online.' },
+  { q: 'Can it detect spelling mistakes?', a: 'Yes, it works as an online spell checker that detects spelling errors and suggests correct words.' },
+  { q: 'Does it work for long text?', a: 'Yes, this grammar checker online free tool can analyze both short and long documents.' },
+  { q: 'Do I need to install any software?', a: 'No, this grammar tool works directly in your browser without installation.' }
+];
 
 // LanguageTool public API (free tier: 20 req/min, 20KB/request)
 const LANGUAGETOOL_API = 'https://api.languagetool.org/v2/check';
@@ -104,6 +113,7 @@ function generateSuggestions(text, errorCount) {
 }
 
 const GrammarSpellChecker = () => {
+  const faqs = useToolFaqs('/grammar-spell-checker', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -460,22 +470,12 @@ const GrammarSpellChecker = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold mb-2">Is this grammar checker free to use?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, this is a completely free grammar checker that works directly online.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Can it detect spelling mistakes?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, it works as an online spell checker that detects spelling errors and suggests correct words.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Does it work for long text?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">Yes, this grammar checker online free tool can analyze both short and long documents.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Do I need to install any software?</h3>
-                <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">No, this grammar tool works directly in your browser without installation.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-xl font-bold mb-2">{faq.q}</h3>
+                  <p className="text-base sm:text-xl leading-relaxed text-[var(--muted)]">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
 

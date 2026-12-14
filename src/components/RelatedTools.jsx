@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { flattenAllMenuItems } from '../data/menuItems';
+import { useSiteNavigation } from '../context/siteNavigation';
 
 // Menu data structure (same as Navbar and Home)
 const menuItems = [
@@ -362,7 +364,12 @@ const getToolDescription = (name, href) => {
 };
 
 const RelatedTools = ({ currentToolHref, currentCategory, currentSection }) => {
-  const allTools = getAllTools();
+  const { menus, hiddenHrefs, disabledHrefs } = useSiteNavigation();
+  // Leave out tools hidden or disabled in the admin panel and use their current names.
+  const liveNames = new Map(flattenAllMenuItems(menus).map((tool) => [tool.href, tool.name]));
+  const allTools = getAllTools()
+    .filter((tool) => !hiddenHrefs.has(tool.href) && !disabledHrefs.has(tool.href))
+    .map((tool) => (liveNames.has(tool.href) ? { ...tool, name: liveNames.get(tool.href) } : tool));
   const currentPath = currentToolHref || window.location.pathname;
 
   // Auto-detect category and section if not provided

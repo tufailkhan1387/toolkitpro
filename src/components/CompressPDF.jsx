@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Will compressing my PDF ruin the quality?', a: 'No. Our "Recommended" setting is designed to strike an expert balance where you save significant space without any human-perceptible loss in quality.' },
+  { q: 'Is there a limit on file size?', a: 'Toolkit Pro supports large documents efficiently. For massive files (over 50MB), we recommend using a desktop browser for the best performance.' },
+  { q: 'Is it safe to compress private tax docs?', a: 'Yes. All compression happens locally on your computer via your browser\'s RAM. Your files are never uploaded to our servers.' },
+  { q: 'Can I compress a PDF multiple times?', a: 'Yes, but for the best results, start with the original high-resolution file and use the "Extreme" setting if you need the smallest possible size.' }
+];
 
 const CompressPDF = () => {
+    const faqs = useToolFaqs('/compress-pdf', DEFAULT_FAQS);
     const [pdfFile, setPdfFile] = useState(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [compressedPdfUrl, setCompressedPdfUrl] = useState(null);
@@ -492,12 +502,7 @@ const CompressPDF = () => {
                     <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-12 shadow-lg px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
                         <h2 className="text-3xl sm:text-4xl font-black text-[var(--fg)] mb-12 text-center text-[#667eea] uppercase">Common Questions</h2>
                         <div className="max-w-[900px] mx-auto space-y-8">
-                            {[
-                                { q: 'Will compressing my PDF ruin the quality?', a: 'No. Our "Recommended" setting is designed to strike an expert balance where you save significant space without any human-perceptible loss in quality.' },
-                                { q: 'Is there a limit on file size?', a: 'Toolkit Pro supports large documents efficiently. For massive files (over 50MB), we recommend using a desktop browser for the best performance.' },
-                                { q: 'Is it safe to compress private tax docs?', a: 'Yes. All compression happens locally on your computer via your browser\'s RAM. Your files are never uploaded to our servers.' },
-                                { q: 'Can I compress a PDF multiple times?', a: 'Yes, but for the best results, start with the original high-resolution file and use the "Extreme" setting if you need the smallest possible size.' }
-                            ].map((faq, i) => (
+                            {faqs.map((faq, i) => (
                                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl hover:border-[#667eea] transition-all hover:shadow-xl group">
                                     <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#667eea] transition-colors leading-tight">
                                         <span className="text-[#667eea] opacity-50">Q:</span> {faq.q}

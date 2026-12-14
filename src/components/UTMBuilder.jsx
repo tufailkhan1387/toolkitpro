@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Do UTM parameters affect SEO?', a: 'No, UTM parameters are used for tracking purposes and do not directly impact search engine rankings.' },
+  { q: 'Can I use UTM links on social media?', a: 'Yes, UTM links are commonly used to track social media campaigns and paid advertisements.' },
+  { q: 'Do I need Google Analytics to use UTM links?', a: 'You need an analytics platform such as Google Analytics to properly track and analyze campaign data.' },
+  { q: 'Is this UTM builder free?', a: 'Yes, this UTM generator tool is completely free to use.' }
+];
 
 const UTMBuilder = () => {
+  const faqs = useToolFaqs('/utm-builder', DEFAULT_FAQS);
   const [baseUrl, setBaseUrl] = useState('');
   const [utmSource, setUtmSource] = useState('');
   const [utmMedium, setUtmMedium] = useState('');
@@ -453,12 +463,7 @@ const UTMBuilder = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Do UTM parameters affect SEO?', a: 'No, UTM parameters are used for tracking purposes and do not directly impact search engine rankings.' },
-                { q: 'Can I use UTM links on social media?', a: 'Yes, UTM links are commonly used to track social media campaigns and paid advertisements.' },
-                { q: 'Do I need Google Analytics to use UTM links?', a: 'You need an analytics platform such as Google Analytics to properly track and analyze campaign data.' },
-                { q: 'Is this UTM builder free?', a: 'Yes, this UTM generator tool is completely free to use.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl border-l-[6px] border-l-[var(--accent)] hover:shadow-lg transition-all">
                   <h3 className="text-lg font-black text-[var(--fg)] mb-3">{faq.q}</h3>
                   <p className="text-[var(--muted)] text-base leading-relaxed pl-4 border-l-2 border-[var(--border)]">{faq.a}</p>

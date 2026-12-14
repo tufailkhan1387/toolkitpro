@@ -1,8 +1,30 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'How often should I run an SEO analysis?',
+    a: 'It is recommended to use the SEO analyzer tool regularly, especially after publishing new content or making major website updates.'
+  },
+  {
+    q: 'Does this tool check technical SEO?',
+    a: 'Yes, this SEO checker tool evaluates both on-page and technical SEO elements.'
+  },
+  {
+    q: 'Can beginners use this SEO tool online?',
+    a: 'Yes, the website SEO analysis tool provides easy-to-understand reports suitable for beginners and professionals alike.'
+  },
+  {
+    q: 'Is this free SEO analyzer tool really free?',
+    a: 'Yes, it is completely free to use without any hidden costs.'
+  }
+];
 
 const SEOAnalyzer = () => {
+  const faqs = useToolFaqs('/seo-analyzer', DEFAULT_FAQS);
   const [title, setTitle] = useState('');
   const [desc, setDesc] = useState('');
   const [content, setContent] = useState('');
@@ -488,24 +510,7 @@ const SEOAnalyzer = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'How often should I run an SEO analysis?',
-                  a: 'It is recommended to use the SEO analyzer tool regularly, especially after publishing new content or making major website updates.'
-                },
-                {
-                  q: 'Does this tool check technical SEO?',
-                  a: 'Yes, this SEO checker tool evaluates both on-page and technical SEO elements.'
-                },
-                {
-                  q: 'Can beginners use this SEO tool online?',
-                  a: 'Yes, the website SEO analysis tool provides easy-to-understand reports suitable for beginners and professionals alike.'
-                },
-                {
-                  q: 'Is this free SEO analyzer tool really free?',
-                  a: 'Yes, it is completely free to use without any hidden costs.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

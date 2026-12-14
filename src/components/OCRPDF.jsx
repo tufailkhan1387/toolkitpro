@@ -3,8 +3,18 @@ import { Link } from 'react-router-dom';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { createWorker } from 'tesseract.js';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I edit the file after OCR conversion?', a: 'Yes, after using the OCR PDF tool, the converted file becomes fully editable.' },
+  { q: 'Does OCR work on scanned images?', a: 'Yes, the PDF OCR online tool recognizes text from scanned image-based PDFs.' },
+  { q: 'Is it free to use?', a: 'Yes, this OCR PDF converter is completely free.' },
+  { q: 'Does it maintain formatting?', a: 'It preserves layout and formatting as much as possible while performing PDF to text OCR conversion.' }
+];
 
 const OCRPDF = () => {
+  const faqs = useToolFaqs('/ocr-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('eng'); // Default to English
@@ -718,12 +728,7 @@ const OCRPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">Frequently Asked Questions (FAQs)</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I edit the file after OCR conversion?', a: 'Yes, after using the OCR PDF tool, the converted file becomes fully editable.' },
-                { q: 'Does OCR work on scanned images?', a: 'Yes, the PDF OCR online tool recognizes text from scanned image-based PDFs.' },
-                { q: 'Is it free to use?', a: 'Yes, this OCR PDF converter is completely free.' },
-                { q: 'Does it maintain formatting?', a: 'It preserves layout and formatting as much as possible while performing PDF to text OCR conversion.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

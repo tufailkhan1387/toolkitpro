@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel, ShadingType } from 'docx';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I edit the Word file after conversion?', a: 'Yes, once you convert PDF to Word, the downloaded file is fully editable in Microsoft Word or any compatible software.' },
+  { q: 'Does the tool maintain the original formatting?', a: 'Yes, our PDF to DOCX technology is designed to preserve layout, fonts, and document structure as accurately as possible.' },
+  { q: 'Is this PDF to Word converter really free?', a: 'Absolutely. This is a completely free PDF to Word converter online tool with no hidden charges or subscriptions.' },
+  { q: 'Can I convert large PDF documents?', a: 'Yes, you can upload and convert large PDF documents easily and download the editable Word file instantly.' }
+];
 
 const PDFToWord = () => {
+  const faqs = useToolFaqs('/pdf-to-word', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [useOCR, setUseOCR] = useState(false);
@@ -1128,12 +1138,7 @@ const PDFToWord = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I edit the Word file after conversion?', a: 'Yes, once you convert PDF to Word, the downloaded file is fully editable in Microsoft Word or any compatible software.' },
-                { q: 'Does the tool maintain the original formatting?', a: 'Yes, our PDF to DOCX technology is designed to preserve layout, fonts, and document structure as accurately as possible.' },
-                { q: 'Is this PDF to Word converter really free?', a: 'Absolutely. This is a completely free PDF to Word converter online tool with no hidden charges or subscriptions.' },
-                { q: 'Can I convert large PDF documents?', a: 'Yes, you can upload and convert large PDF documents easily and download the editable Word file instantly.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What does a URL encoder decoder do?', a: 'It converts special characters into percent-encoded format and decodes them back into readable text.' },
+  { q: 'Why do I need to encode URLs?', a: 'You need to encode query string values and special characters to prevent errors in browsers, servers, and APIs.' },
+  { q: 'Can I decode an already encoded URL?', a: 'Yes, this URL decoder online tool instantly converts encoded URLs back to normal format.' },
+  { q: 'Is it useful for API development?', a: 'Yes, percent encoding and decoding are essential for safely handling query parameters and request data in APIs.' }
+];
 
 const URLEncoder = () => {
+  const faqs = useToolFaqs('/url-encoder', DEFAULT_FAQS);
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
@@ -317,22 +327,12 @@ const URLEncoder = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">What does a URL encoder decoder do?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">It converts special characters into percent-encoded format and decodes them back into readable text.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Why do I need to encode URLs?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">You need to encode query string values and special characters to prevent errors in browsers, servers, and APIs.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I decode an already encoded URL?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, this URL decoder online tool instantly converts encoded URLs back to normal format.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is it useful for API development?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, percent encoding and decoding are essential for safely handling query parameters and request data in APIs.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

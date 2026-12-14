@@ -1,9 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
 
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I use this tool for Scrabble?', a: 'Yes, this word finder helps you find valid words from your available letters.' },
+  { q: 'Does it support long word combinations?', a: 'Yes, the letter unscrambler generates words of different lengths.' },
+  { q: 'Is it free to use?', a: 'Yes, this online word unscrambler is completely free.' },
+  { q: 'Do I need to install anything?', a: 'No, the tool works directly in your browser without installation.' }
+];
 
 const WordUnscrambler = () => {
+  const faqs = useToolFaqs('/word-unscrambler-online', DEFAULT_FAQS);
   const [letters, setLetters] = useState('');
   const [words, setWords] = useState([]);
   const [minLength, setMinLength] = useState(3);
@@ -416,12 +425,7 @@ const WordUnscrambler = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#667eea] pb-2 inline-block">Frequently Asked Questions</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Can I use this tool for Scrabble?', a: 'Yes, this word finder helps you find valid words from your available letters.' },
-                { q: 'Does it support long word combinations?', a: 'Yes, the letter unscrambler generates words of different lengths.' },
-                { q: 'Is it free to use?', a: 'Yes, this online word unscrambler is completely free.' },
-                { q: 'Do I need to install anything?', a: 'No, the tool works directly in your browser without installation.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#667eea] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

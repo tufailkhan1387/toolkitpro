@@ -2,8 +2,30 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Do I need the password to unlock a PDF file?',
+    a: 'Yes, if the file is strongly encrypted, you must enter the correct password to remove PDF password protection.'
+  },
+  {
+    q: 'Will unlocking affect the document quality?',
+    a: 'No, when you unlock PDF file documents, the content and formatting remain unchanged.'
+  },
+  {
+    q: 'Is this unlock PDF online free tool really free?',
+    a: 'Yes, it is completely free to use with no hidden charges.'
+  },
+  {
+    q: 'Is my file secure during processing?',
+    a: 'Yes, files are processed with security measures to protect your data.'
+  }
+];
 
 const UnlockPDF = () => {
+  const faqs = useToolFaqs('/unlock-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [password, setPassword] = useState('');
@@ -656,24 +678,7 @@ const UnlockPDF = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Do I need the password to unlock a PDF file?',
-                  a: 'Yes, if the file is strongly encrypted, you must enter the correct password to remove PDF password protection.'
-                },
-                {
-                  q: 'Will unlocking affect the document quality?',
-                  a: 'No, when you unlock PDF file documents, the content and formatting remain unchanged.'
-                },
-                {
-                  q: 'Is this unlock PDF online free tool really free?',
-                  a: 'Yes, it is completely free to use with no hidden charges.'
-                },
-                {
-                  q: 'Is my file secure during processing?',
-                  a: 'Yes, files are processed with security measures to protect your data.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { flattenMenuTools, getCategoryBySlug } from '../data/menuItems';
+import { useSiteNavigation } from '../context/siteNavigation';
 import { getToolIcon, getCategoryIcon } from '../utils/icons';
 
 const CARD_ICON_COLORS = [
@@ -117,7 +118,8 @@ const ToolCard = ({ item, index }) => {
 
 const CategoryTools = () => {
   const { category } = useParams();
-  const menu = getCategoryBySlug(category);
+  const { menus } = useSiteNavigation();
+  const menu = getCategoryBySlug(category, menus);
 
   const allTools = useMemo(() => (menu ? flattenMenuTools(menu) : []), [menu]);
   const accentColor = menu?.accentColor || '#14b8a6';
@@ -125,11 +127,16 @@ const CategoryTools = () => {
   useEffect(() => {
     if (!menu) return;
 
-    document.title = `${menu.label} - All Tools | ToolKit Pro`;
+    document.title = menu.metaTitle || `${menu.label} - All Tools | ToolKit Pro`;
     const metaDescription = document.querySelector('meta[name="description"]');
     const desc = menu.description || `Browse all ${menu.label} on ToolKit Pro.`;
     if (metaDescription) {
       metaDescription.setAttribute('content', desc);
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = desc;
+      document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');

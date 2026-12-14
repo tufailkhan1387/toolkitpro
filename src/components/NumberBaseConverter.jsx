@@ -1,8 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What is a number base?', a: 'A number base, also known as radix, determines how many unique digits are used to represent numbers. For example, binary uses 2 digits, 0 and 1, while decimal uses 10 digits from 0 to 9.' },
+  { q: 'Can I convert decimal to binary and binary to decimal?', a: 'Yes, this tool works as a decimal to binary converter and a binary to decimal converter, along with supporting other base conversions.' },
+  { q: 'Can I use it as a hex to decimal converter?', a: 'Yes, you can easily convert hexadecimal values to decimal and vice versa using this decimal to hex converter and hex to decimal converter feature.' },
+  { q: 'Is this base converter calculator accurate for large numbers?', a: 'Yes, the tool handles large numeric values efficiently and provides accurate results.' },
+  { q: 'Is this tool useful for programming?', a: 'Yes, developers frequently use base conversion online tools to switch between binary, decimal, octal, and hexadecimal during programming and debugging.' }
+];
 
 const NumberBaseConverter = () => {
+  const faqs = useToolFaqs('/number-base-converter', DEFAULT_FAQS);
   const [decimal, setDecimal] = useState('');
   const [binary, setBinary] = useState('');
   const [hex, setHex] = useState('');
@@ -387,26 +398,12 @@ const NumberBaseConverter = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">What is a number base?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">A number base, also known as radix, determines how many unique digits are used to represent numbers. For example, binary uses 2 digits, 0 and 1, while decimal uses 10 digits from 0 to 9.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I convert decimal to binary and binary to decimal?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, this tool works as a decimal to binary converter and a binary to decimal converter, along with supporting other base conversions.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I use it as a hex to decimal converter?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, you can easily convert hexadecimal values to decimal and vice versa using this decimal to hex converter and hex to decimal converter feature.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is this base converter calculator accurate for large numbers?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, the tool handles large numeric values efficiently and provides accurate results.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is this tool useful for programming?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, developers frequently use base conversion online tools to switch between binary, decimal, octal, and hexadecimal during programming and debugging.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

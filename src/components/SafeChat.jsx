@@ -2,9 +2,19 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
 import { apiUrl } from '../lib/api';
+import { useToolFaqs } from '../hooks/useToolFaqs';
 
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: "What is Kids' Safe Chat Mode?", a: "Kids' Safe Chat Mode is a child-friendly AI chat experience designed to provide simple, appropriate, and engaging conversations for younger users." },
+  { q: 'How does AI chat for kids work?', a: 'AI chat for kids allows children to interact with an AI assistant by asking questions, exploring educational topics, and having friendly conversations.' },
+  { q: "Is Kids' Safe Chat Mode safe for children?", a: "It is designed to provide a more age-appropriate chat experience. However, parents and caregivers should still supervise children's use of online AI tools." },
+  { q: 'Can children use this tool for learning?', a: 'Yes. Children can use it to explore school subjects, ask questions, understand concepts, and discover new ideas through interactive conversations.' },
+  { q: 'What makes this different from regular kids online chat?', a: "Kids' Safe Chat Mode is designed specifically around child-friendly AI interactions, with an emphasis on appropriate conversations, learning, and responsible use." }
+];
 
 const SafeChat = () => {
+  const faqs = useToolFaqs('/safe-chat', DEFAULT_FAQS);
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -19,9 +29,9 @@ const SafeChat = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = "Kids' Safe Chat Mode – Secure and Child-Friendly AI Chat Experience";
+    document.title = "Kids' Safe Chat Mode | Safe AI Chat for Kids";
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description = "Kids' Safe Chat Mode is a secure AI chat for kids provided with strict content filtering and age-appropriate responses. A protected environment for children to ask questions and learn.";
+    const description = "Explore Kids' Safe Chat Mode for friendly, age-appropriate AI conversations. Give children a safer AI chat experience for learning, questions, and creativity.";
     if (metaDescription) {
       metaDescription.setAttribute('content', description);
     } else {
@@ -149,52 +159,23 @@ const SafeChat = () => {
         {/* SEO Content Sections */}
         <div className="mt-16 space-y-10">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Kids' Safe Chat Mode – Secure and Child-Friendly AI Chat Experience
-            </h1>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Online communication is growing rapidly, and children are interacting with digital tools more than ever. Kids' Safe Chat Mode is a specially designed AI chat for kids that provides a safe, moderated, and child-friendly chat experience.
-            </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              This tool ensures that conversations remain age-appropriate, educational, and secure while encouraging curiosity and learning.
-            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Create a Safer and More Comfortable Chat Experience for Children
+            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              If you are looking for a safe AI chat or a protected kids online chat platform, this tool offers a secure digital space designed specifically for children.
+              Create a safer and more comfortable chat experience for children with Kids' Safe Chat Mode. This child-friendly tool provides AI chat for kids with simple, age-appropriate conversations focused on learning, creativity, and everyday questions.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              What is Kids' Safe Chat Mode?
+              Safe and Friendly Chat for Kids
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Kids' Safe Chat Mode is a secure AI chat for kids created to provide a protected kids online chat environment. It filters inappropriate content and ensures that responses are:
+              Kids' Safe Chat Mode offers a more suitable way for children to interact with AI. Instead of unrestricted conversations, it is designed to keep chats friendly, simple, and focused on appropriate topics.
             </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Age-appropriate</li>
-              <li>Educational</li>
-              <li>Safe and moderated</li>
-              <li>Simple and easy to understand</li>
-            </ul>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Unlike regular chat systems, this safe AI chat mode focuses entirely on child safety and positive learning interactions.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How Does Kids' Safe Chat Mode Work?
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Using this safe AI chat tool is simple:
-            </p>
-            <ol className="list-decimal list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>Activate Kids' Safe Chat Mode.</li>
-              <li>Start typing questions or topics.</li>
-              <li>Receive safe and simplified responses instantly.</li>
-            </ol>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-4">
-              The system automatically applies safety filters and child-friendly language to ensure a secure kids online chat experience.
+              Whether children are asking questions, exploring new ideas, or learning about school subjects, this safe AI chat can provide an engaging environment for younger users. It can also serve as a kids online chat experience built around learning and responsible AI use.
             </p>
           </section>
 
@@ -203,175 +184,63 @@ const SafeChat = () => {
               Key Features of Kids' Safe Chat Mode
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">1. Strict Content Filtering</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  The system blocks inappropriate language, unsafe topics, and harmful discussions to maintain a protected AI chat for kids environment.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">2. Child-Friendly Responses</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  All answers are written in simple language suitable for children, making it a reliable safe AI chat solution.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">3. Educational Focus</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  The chat encourages learning by providing informative and helpful responses within a secure kids online chat space.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">4. Safe Digital Environment</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Designed to reduce exposure to unsafe online content and create a trusted AI chat for kids platform.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">5. Encourages Curiosity</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Children can ask questions freely in a supportive and moderated safe AI chat environment.
-                </p>
-              </div>
+              {[
+                { title: 'Child-Friendly Conversations', desc: 'Make AI interactions easier for children with friendly and age-appropriate responses.' },
+                { title: 'Safe AI Chat Experience', desc: 'Keep conversations focused on suitable topics while helping children explore ideas and ask questions.' },
+                { title: 'Learning-Friendly Chat', desc: 'Children can use AI chat for kids to explore educational subjects and learn through interactive conversations.' },
+                { title: 'Simple and Easy to Use', desc: 'A straightforward interface makes it easy for young users to start conversations and explore topics.' },
+                { title: 'Creative Exploration', desc: 'Encourage children to discover ideas, ask questions, and use AI as a tool for creativity and learning.' }
+              ].map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-xl font-bold text-[var(--fg)] mb-2">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Why is a Safe Chat Mode Important for Kids?
+              Why Use Kids' Safe Chat Mode?
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Children are naturally curious and often explore online platforms without understanding potential risks. A protected kids online chat environment helps:
+              AI can support children's learning and curiosity when the experience is designed appropriately for younger users. Kids' Safe Chat Mode provides a more controlled environment where children can explore topics through friendly conversations.
             </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Protect children from inappropriate content</li>
-              <li>Provide reliable and safe answers</li>
-              <li>Support digital learning</li>
-              <li>Reduce parental concerns</li>
-              <li>Build responsible online habits</li>
-            </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed italic">
-              A structured AI chat for kids ensures that learning and communication remain safe and positive.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Benefits of Kids' Safe Chat Mode
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-3 pb-2 px-4 py-2 bg-[var(--bg)] border-b border-[var(--border)] rounded-t-lg">For Children</h3>
-                <ul className="space-y-2 text-[var(--fg)] text-base sm:text-sm lg:text-base leading-relaxed px-4">
-                  <li>• Safe place to ask questions</li>
-                  <li>• Easy-to-understand explanations</li>
-                  <li>• Encourages independent learning</li>
-                  <li>• Builds digital confidence</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-3 pb-2 px-4 py-2 bg-[var(--bg)] border-b border-[var(--border)] rounded-t-lg">For Parents</h3>
-                <ul className="space-y-2 text-[var(--fg)] text-base sm:text-sm lg:text-base leading-relaxed px-4">
-                  <li>• Peace of mind</li>
-                  <li>• Reduced online safety concerns</li>
-                  <li>• Trusted and secure tool for kids</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-3 pb-2 px-4 py-2 bg-[var(--bg)] border-b border-[var(--border)] rounded-t-lg">For Teachers</h3>
-                <ul className="space-y-2 text-[var(--fg)] text-base sm:text-sm lg:text-base leading-relaxed px-4">
-                  <li>• Classroom-safe AI chat support</li>
-                  <li>• Encourages interactive learning</li>
-                  <li>• Controlled digital environment</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg overflow-hidden">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Kids' Safe Chat Mode vs Regular Chat Systems
-            </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 px-4 text-[var(--fg)] font-bold bg-[var(--bg)]">Regular Chat Systems</th>
-                    <th className="py-3 px-4 text-[var(--fg)] font-bold bg-[var(--bg)]">Kids' Safe Chat Mode</th>
-                  </tr>
-                </thead>
-                <tbody className="text-[var(--fg)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">General audience</td>
-                    <td className="py-3 px-4">Designed specifically as an AI chat for kids</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Limited safety filtering</td>
-                    <td className="py-3 px-4">Strict content moderation</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Complex responses</td>
-                    <td className="py-3 px-4">Simple explanations</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Mixed content</td>
-                    <td className="py-3 px-4">Child-appropriate content only</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Standard chat features</td>
-                    <td className="py-3 px-4">Protected kids online chat environment</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-6 italic">
-              This makes Kids' Safe Chat Mode a reliable and secure AI chat solution for children.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Parents, teachers, and caregivers can introduce safe AI chat as part of responsible technology use while encouraging children to learn, ask questions, and think creatively.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Can Use Kids' Safe Chat Mode?
+              A Better Chat Experience for Young Learners
             </h2>
-            <ul className="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Elementary school students</li>
-              <li>Middle school students</li>
-              <li>Parents supervising online learning</li>
-              <li>Teachers using digital tools in class</li>
-            </ul>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              It is designed to provide a secure AI chat for kids and a fully moderated kids online chat experience for young learners.
+              Give children a more suitable way to explore AI with Kids' Safe Chat Mode. From educational questions to creative conversations, this AI chat for kids makes interacting with AI more approachable and engaging.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Start a Safer AI Conversation
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Explore a child-friendly chat experience designed around simple, useful, and age-appropriate conversations. Kids can learn, ask questions, and discover new ideas in a more suitable AI environment.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8">
-              Frequently Asked Questions (FAQs)
+              Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is Kids' Safe Chat Mode secure?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, it uses strict filtering and child-friendly guidelines to ensure a protected safe AI chat environment.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can children use it for homework help?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, this AI chat for kids can assist with homework questions in a safe and simple way.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is it suitable for all age groups?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">It is specially designed for children and young students who need a secure kids online chat platform.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Does it allow unsafe conversations?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">No, the system filters and blocks inappropriate content to maintain a safe AI-powered chat experience.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed text-center font-medium">
-              Kids' Safe Chat Mode provides a secure, moderated, and child-friendly AI chat for kids designed to protect children while encouraging learning. By combining strict content filtering with educational responses, it creates a trusted safe AI chat and reliable kids online chat environment for young users.
-            </p>
           </section>
         </div>
       </div>

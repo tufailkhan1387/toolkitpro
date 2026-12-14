@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Reverse Text generator free?', a: 'Yes, our generator is 100% free with no limits on the length of text or number of flips.' },
+  { q: 'What can I reverse with this tool?', a: 'You can reverse individual characters, change the order of words, or flip the sequence of lines in a list.' },
+  { q: 'Can I use this for social media bios?', a: 'Absolutely! It is widely used for creating unique looking text for platform profiles and captions.' },
+  { q: 'Is my text secure with this online tool?', a: 'Yes. All transformations are performed locally in your browser session. Your text is never sent to any server.' }
+];
 
 const ReverseText = () => {
+  const faqs = useToolFaqs('/reverse-text', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [result, setResult] = useState('');
 
@@ -247,12 +257,7 @@ const ReverseText = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this Reverse Text generator free?', a: 'Yes, our generator is 100% free with no limits on the length of text or number of flips.' },
-                { q: 'What can I reverse with this tool?', a: 'You can reverse individual characters, change the order of words, or flip the sequence of lines in a list.' },
-                { q: 'Can I use this for social media bios?', a: 'Absolutely! It is widely used for creating unique looking text for platform profiles and captions.' },
-                { q: 'Is my text secure with this online tool?', a: 'Yes. All transformations are performed locally in your browser session. Your text is never sent to any server.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

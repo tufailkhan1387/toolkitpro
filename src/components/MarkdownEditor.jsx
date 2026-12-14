@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Does this markdown editor with preview support all Markdown syntax?', a: 'Yes, it supports standard Markdown formatting including headings, lists, links, images, and code blocks.' },
+  { q: 'Can I use it for GitHub documentation?', a: 'Yes, this markdown text editor online is perfect for creating GitHub-compatible Markdown files.' },
+  { q: 'Is this the best markdown editor online for beginners?', a: 'Yes, it is simple, user-friendly, and designed for both beginners and professionals.' },
+  { q: 'Does it require installation?', a: 'No, this markdown editor online works directly in your browser.' }
+];
 
 const MarkdownEditor = () => {
+  const faqs = useToolFaqs('/markdown-editor', DEFAULT_FAQS);
   const [markdown, setMarkdown] = useState('');
   const [viewMode, setViewMode] = useState('preview'); // 'preview' or 'html'
 
@@ -405,12 +415,7 @@ const MarkdownEditor = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#8b5cf6] pb-2 inline-block">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Does this markdown editor with preview support all Markdown syntax?', a: 'Yes, it supports standard Markdown formatting including headings, lists, links, images, and code blocks.' },
-                { q: 'Can I use it for GitHub documentation?', a: 'Yes, this markdown text editor online is perfect for creating GitHub-compatible Markdown files.' },
-                { q: 'Is this the best markdown editor online for beginners?', a: 'Yes, it is simple, user-friendly, and designed for both beginners and professionals.' },
-                { q: 'Does it require installation?', a: 'No, this markdown editor online works directly in your browser.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#8b5cf6] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

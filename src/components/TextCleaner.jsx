@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Text Cleaner tool free to use?', a: 'Yes, our tool is 100% free with no limits on how much text you can clean at once.' },
+  { q: 'Can it remove all spaces or just extra ones?', a: 'By default, it removes "extra" spaces (double or more), but you can combine options for specialized cleanup.' },
+  { q: 'Will it change my actual words?', a: 'No, the text cleaner only affects whitespace (spaces, tabs, breaks) and does not modify your alphanumeric content.' },
+  { q: 'Is my text safe during cleaning?', a: 'Absolutely. All processing is done locally in your browser session. Your content is never stored on our servers.' }
+];
 
 const TextCleaner = () => {
+  const faqs = useToolFaqs('/text-cleaner', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [trimSpaces, setTrimSpaces] = useState(true);
   const [removeBreaks, setRemoveBreaks] = useState(false);
@@ -260,12 +270,7 @@ const TextCleaner = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this Text Cleaner tool free to use?', a: 'Yes, our tool is 100% free with no limits on how much text you can clean at once.' },
-                { q: 'Can it remove all spaces or just extra ones?', a: 'By default, it removes "extra" spaces (double or more), but you can combine options for specialized cleanup.' },
-                { q: 'Will it change my actual words?', a: 'No, the text cleaner only affects whitespace (spaces, tabs, breaks) and does not modify your alphanumeric content.' },
-                { q: 'Is my text safe during cleaning?', a: 'Absolutely. All processing is done locally in your browser session. Your content is never stored on our servers.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

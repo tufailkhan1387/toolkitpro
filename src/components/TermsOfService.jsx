@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Are Terms of Service legally required?', a: 'While not always mandatory by law, they are highly recommended to legally protect your website and business.' },
+  { q: 'Can I edit the generated Terms of Service?', a: 'Yes, the generated content can be fully customized according to your business needs.' },
+  { q: 'Does this replace legal advice?', a: 'This tool provides a structured template. For complex legal situations, professional legal consultation is recommended.' },
+  { q: 'Is this tool free?', a: 'Yes, this is a completely free terms of service generator available online.' }
+];
 
 const TermsOfService = () => {
+  const faqs = useToolFaqs('/terms-of-service', DEFAULT_FAQS);
   const [siteName, setSiteName] = useState('');
   const [siteUrl, setSiteUrl] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -449,12 +459,7 @@ Website: ${siteUrlVal}
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-4">
-              {[
-                { q: 'Are Terms of Service legally required?', a: 'While not always mandatory by law, they are highly recommended to legally protect your website and business.' },
-                { q: 'Can I edit the generated Terms of Service?', a: 'Yes, the generated content can be fully customized according to your business needs.' },
-                { q: 'Does this replace legal advice?', a: 'This tool provides a structured template. For complex legal situations, professional legal consultation is recommended.' },
-                { q: 'Is this tool free?', a: 'Yes, this is a completely free terms of service generator available online.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-2xl hover:border-[var(--accent)] transition-colors group">
                   <h3 className="font-black text-lg mb-3 tracking-tight group-hover:text-[var(--accent)] transition-colors flex items-center gap-3">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

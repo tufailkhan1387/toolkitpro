@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I rearrange PDF pages online free?', a: 'Yes, you can easily rearrange PDF pages online free using the drag-and-drop feature.' },
+  { q: 'Can I merge multiple PDFs?', a: 'Yes, the tool allows you to combine several files into one organized document.' },
+  { q: 'Does organizing affect document quality?', a: 'No, organizing PDF pages does not affect formatting, text, or image quality.' },
+  { q: 'Is this organize PDF free tool really free?', a: 'Yes, the tool is completely free to use with no hidden charges.' }
+];
 
 const OrganizePDF = () => {
+  const faqs = useToolFaqs('/organize-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -693,12 +703,7 @@ const OrganizePDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter text-[#667eea]">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I rearrange PDF pages online free?', a: 'Yes, you can easily rearrange PDF pages online free using the drag-and-drop feature.' },
-                { q: 'Can I merge multiple PDFs?', a: 'Yes, the tool allows you to combine several files into one organized document.' },
-                { q: 'Does organizing affect document quality?', a: 'No, organizing PDF pages does not affect formatting, text, or image quality.' },
-                { q: 'Is this organize PDF free tool really free?', a: 'Yes, the tool is completely free to use with no hidden charges.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-extrabold text-[var(--fg)] mb-3 flex gap-4 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this color converter free to use?', a: 'Yes, our online color converter is 100% free with no limits on how many colors you can convert.' },
+  { q: 'Which color formats are supported?', a: 'We currently support HEX, RGB, and HSL, which are the most common formats for web and digital design.' },
+  { q: 'Can I copy the values easily?', a: 'Yes, just click the clipboard icon next to any value to copy it instantly to your device.' },
+  { q: 'Is my data private?', a: 'Absolutely. All conversion logic runs locally in your browser. No color data is sent to our servers.' }
+];
 
 const ColorConverter = () => {
+  const faqs = useToolFaqs('/color-converter', DEFAULT_FAQS);
   const [hex, setHex] = useState('');
   const [rgb, setRgb] = useState('');
   const [hsl, setHsl] = useState('');
@@ -312,12 +322,7 @@ const ColorConverter = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this color converter free to use?', a: 'Yes, our online color converter is 100% free with no limits on how many colors you can convert.' },
-                { q: 'Which color formats are supported?', a: 'We currently support HEX, RGB, and HSL, which are the most common formats for web and digital design.' },
-                { q: 'Can I copy the values easily?', a: 'Yes, just click the clipboard icon next to any value to copy it instantly to your device.' },
-                { q: 'Is my data private?', a: 'Absolutely. All conversion logic runs locally in your browser. No color data is sent to our servers.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

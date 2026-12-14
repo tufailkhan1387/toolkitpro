@@ -2,8 +2,30 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Can I start page numbering from page 3?',
+    a: 'Yes, you can select any page to begin page numbering PDF.'
+  },
+  {
+    q: 'Can I customize the font style and position?',
+    a: 'Yes, this insert page number in PDF tool allows full customization of size and placement.'
+  },
+  {
+    q: 'Will adding page numbers affect my content?',
+    a: 'No, the original formatting and layout remain unchanged.'
+  },
+  {
+    q: 'Is adding page numbers to PDF free tool really free?',
+    a: 'Yes, you can add page numbers to PDF free without hidden charges.'
+  }
+];
 
 const AddPageNumbers = () => {
+  const faqs = useToolFaqs('/add-page-numbers', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -1045,24 +1067,7 @@ const AddPageNumbers = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Can I start page numbering from page 3?',
-                  a: 'Yes, you can select any page to begin page numbering PDF.'
-                },
-                {
-                  q: 'Can I customize the font style and position?',
-                  a: 'Yes, this insert page number in PDF tool allows full customization of size and placement.'
-                },
-                {
-                  q: 'Will adding page numbers affect my content?',
-                  a: 'No, the original formatting and layout remain unchanged.'
-                },
-                {
-                  q: 'Is adding page numbers to PDF free tool really free?',
-                  a: 'Yes, you can add page numbers to PDF free without hidden charges.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

@@ -2,9 +2,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
 import { apiUrl } from '../lib/api';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this tool suitable for legal professionals?', a: 'Yes. Legal professionals can use this AI contract analyzer to quickly review contracts and identify important sections before detailed analysis.' },
+  { q: 'Can I analyze long contracts?', a: 'Yes. The contract analysis tool can process contracts of any length and extract important insights automatically.' },
+  { q: 'Is the AI contract review tool free to use?', a: 'Yes. This contract AI tool is completely free and accessible online.' },
+  { q: 'Do I need to install software?', a: 'No. The contract analysis software works directly in your web browser without installation.' }
+];
 
 
 const ContractAnalyzer = () => {
+    const faqs = useToolFaqs('/contract-analyzer', DEFAULT_FAQS);
     const [step, setStep] = useState(1); // 1: Upload, 2: Information, 3: Processing, 4: Results
     const [file, setFile] = useState(null);
     const [userName, setUserName] = useState('');
@@ -594,30 +604,12 @@ const ContractAnalyzer = () => {
                     <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
                         <h2 className="text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions (FAQs)</h2>
                         <div className="space-y-6">
-                            <div>
-                                <h3 className="text-xl font-bold mb-2">Is this tool suitable for legal professionals?</h3>
-                                <p className="text-base sm:text-lg leading-relaxed text-[var(--muted)]">
-                                    Yes. Legal professionals can use this AI contract analyzer to quickly review contracts and identify important sections before detailed analysis.
-                                </p>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold mb-2">Can I analyze long contracts?</h3>
-                                <p className="text-base sm:text-lg leading-relaxed text-[var(--muted)]">
-                                    Yes. The contract analysis tool can process contracts of any length and extract important insights automatically.
-                                </p>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold mb-2">Is the AI contract review tool free to use?</h3>
-                                <p className="text-base sm:text-lg leading-relaxed text-[var(--muted)]">
-                                    Yes. This contract AI tool is completely free and accessible online.
-                                </p>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold mb-2">Do I need to install software?</h3>
-                                <p className="text-base sm:text-lg leading-relaxed text-[var(--muted)]">
-                                    No. The contract analysis software works directly in your web browser without installation.
-                                </p>
-                            </div>
+                            {faqs.map((faq) => (
+                              <div key={faq.q}>
+                                <h3 className="text-xl font-bold mb-2">{faq.q}</h3>
+                                <p className="text-base sm:text-lg leading-relaxed text-[var(--muted)]">{faq.a}</p>
+                              </div>
+                            ))}
                         </div>
                     </section>
 

@@ -9,6 +9,7 @@ import {
   getMoreNavbarItems,
   MORE_DROPDOWN_TOOL_LIMIT
 } from '../data/menuItems';
+import { useSiteNavigation } from '../context/siteNavigation';
 
 const BOOKMARKS_KEY = 'tt_tool_bookmarks';
 
@@ -295,9 +296,10 @@ const Navbar = () => {
   const bookmarksRef = useRef(null);
   const searchInputRef = useRef(null);
 
-  const allMenuItems = useMemo(() => flattenAllMenuItems(), []);
-  const mainNavItems = useMemo(() => getMainNavbarItems(), []);
-  const moreNavItems = useMemo(() => getMoreNavbarItems(), []);
+  const { menus } = useSiteNavigation();
+  const allMenuItems = useMemo(() => flattenAllMenuItems(menus), [menus]);
+  const mainNavItems = useMemo(() => getMainNavbarItems(menus), [menus]);
+  const moreNavItems = useMemo(() => getMoreNavbarItems(menus), [menus]);
   const currentTool = useMemo(
     () => allMenuItems.find((item) => item.href === location.pathname),
     [allMenuItems, location.pathname]

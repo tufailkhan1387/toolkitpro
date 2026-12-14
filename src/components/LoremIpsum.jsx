@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I generate a specific word count?', a: 'Yes, just switch the "Type" to "Words" and input your desired number.' },
+  { q: 'Is it free for commercial use?', a: 'Absolutely. Use it for client mockups, presentations, and any professional project.' },
+  { q: 'Is this the best placeholder text?', a: 'We offer three styles to ensure your mockup looks as realistic as possible.' },
+  { q: 'Does it require registration?', a: 'No, it is a fully browser-based tool with no sign-up required.' }
+];
 
 const LoremIpsum = () => {
+  const faqs = useToolFaqs('/lorem-ipsum', DEFAULT_FAQS);
   const [count, setCount] = useState(5);
   const [type, setType] = useState('paragraphs');
   const [style, setStyle] = useState('classic');
@@ -271,12 +281,7 @@ const LoremIpsum = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl p-8 sm:p-12 shadow-lg">
             <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                { q: 'Can I generate a specific word count?', a: 'Yes, just switch the "Type" to "Words" and input your desired number.' },
-                { q: 'Is it free for commercial use?', a: 'Absolutely. Use it for client mockups, presentations, and any professional project.' },
-                { q: 'Is this the best placeholder text?', a: 'We offer three styles to ensure your mockup looks as realistic as possible.' },
-                { q: 'Does it require registration?', a: 'No, it is a fully browser-based tool with no sign-up required.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] rounded-2xl border border-[var(--border)]">
                   <h4 className="font-bold text-[#f59e0b] mb-2">Q: {faq.q}</h4>
                   <p className="opacity-70 text-sm leading-relaxed">{faq.a}</p>

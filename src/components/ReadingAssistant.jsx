@@ -1,10 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this AI Reading Assistant completely free to use?', a: 'Yes. Our free AI Reading Assistant is 100% free to use. You can summarize articles, simplify text, and analyze documents without registering an account or paying subscription fees.' },
+  { q: 'Can I upload PDFs and research papers directly to the AI reading tool?', a: 'Yes. You can drag and drop PDF files directly into the reader. The AI text reader processes the entire document and allows you to generate summaries or ask specific questions about the content.' },
+  { q: 'How does an AI reading helper improve reading speed?', a: 'The tool uses natural language processing to extract primary assertions, key arguments, and central conclusions, allowing you to absorb essential facts without reading filler content word-for-word.' },
+  { q: 'Is my uploaded data private and secure when using this AI reading companion?', a: 'Yes. Your uploaded files and text are processed securely and are never stored permanently or shared with third parties.' }
+];
 
 const API_BASE_URL = '';
 
 const ReadingAssistant = () => {
+  const faqs = useToolFaqs('/reading-assistant', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [level, setLevel] = useState('middle');
   const [file, setFile] = useState(null);
@@ -356,12 +366,7 @@ const ReadingAssistant = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is this AI Reading Assistant completely free to use?', a: 'Yes. Our free AI Reading Assistant is 100% free to use. You can summarize articles, simplify text, and analyze documents without registering an account or paying subscription fees.' },
-                { q: 'Can I upload PDFs and research papers directly to the AI reading tool?', a: 'Yes. You can drag and drop PDF files directly into the reader. The AI text reader processes the entire document and allows you to generate summaries or ask specific questions about the content.' },
-                { q: 'How does an AI reading helper improve reading speed?', a: 'The tool uses natural language processing to extract primary assertions, key arguments, and central conclusions, allowing you to absorb essential facts without reading filler content word-for-word.' },
-                { q: 'Is my uploaded data private and secure when using this AI reading companion?', a: 'Yes. Your uploaded files and text are processed securely and are never stored permanently or shared with third parties.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
                   <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
                     <span className="text-[#ec4899]">Q:</span> {faq.q}

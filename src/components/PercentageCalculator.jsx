@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I calculate percent increase and percent decrease?', a: 'Yes, the tool works as both a percent increase calculator and percent decrease calculator.' },
+  { q: 'Is the calculator accurate?', a: 'Yes, it uses standard percentage formula calculations to ensure precise results.' },
+  { q: 'Is it free to use?', a: 'Yes, the percentage calculator is completely free.' },
+  { q: 'Do I need to install any software?', a: 'No, the tool works directly in your browser without installation.' }
+];
 
 const PercentageCalculator = () => {
+  const faqs = useToolFaqs('/percentage-calculator', DEFAULT_FAQS);
   const [type, setType] = useState('of');
   const [x, setX] = useState('');
   const [y, setY] = useState('');
@@ -444,12 +454,7 @@ const PercentageCalculator = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#667eea] pb-2 inline-block">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Can I calculate percent increase and percent decrease?', a: 'Yes, the tool works as both a percent increase calculator and percent decrease calculator.' },
-                { q: 'Is the calculator accurate?', a: 'Yes, it uses standard percentage formula calculations to ensure precise results.' },
-                { q: 'Is it free to use?', a: 'Yes, the percentage calculator is completely free.' },
-                { q: 'Do I need to install any software?', a: 'No, the tool works directly in your browser without installation.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm hover:shadow-md transition-shadow">
                   <h4 className="font-bold text-lg text-[#667eea] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

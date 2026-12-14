@@ -1,8 +1,30 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Why are slugs important for SEO?',
+    a: 'Slugs help search engines understand your content topic and improve ranking potential through proper URL optimization.'
+  },
+  {
+    q: 'Should I include keywords in the slug?',
+    a: 'Yes, including primary keywords improves search visibility and strengthens SEO friendly URLs.'
+  },
+  {
+    q: 'Should slugs be short or long?',
+    a: 'Short and descriptive slugs perform better in search results.'
+  },
+  {
+    q: 'Is this SEO slug generator free?',
+    a: 'Yes, this clean URL generator is completely free to use.'
+  }
+];
 
 const SlugGenerator = () => {
+  const faqs = useToolFaqs('/slug-generator', DEFAULT_FAQS);
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
 
@@ -385,24 +407,7 @@ const SlugGenerator = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Why are slugs important for SEO?',
-                  a: 'Slugs help search engines understand your content topic and improve ranking potential through proper URL optimization.'
-                },
-                {
-                  q: 'Should I include keywords in the slug?',
-                  a: 'Yes, including primary keywords improves search visibility and strengthens SEO friendly URLs.'
-                },
-                {
-                  q: 'Should slugs be short or long?',
-                  a: 'Short and descriptive slugs perform better in search results.'
-                },
-                {
-                  q: 'Is this SEO slug generator free?',
-                  a: 'Yes, this clean URL generator is completely free to use.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

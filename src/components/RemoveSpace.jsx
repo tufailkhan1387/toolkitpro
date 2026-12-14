@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Does the tool remove all spaces?', a: 'By default, it removes only "extra" spaces (multiple spaces collapsed into one), but you can select the "Remove All Whitespace" option if you need to strip everything.' },
+  { q: 'Can it delete blank lines between paragraphs?', a: 'Yes, the "Delete Blank Lines" feature specifically targets and removes empty lines to condense your text.' },
+  { q: 'Is there a limit to how much text I can clean?', a: 'No, our Remove Space tool is completely free and can handle long documents and large data blocks efficiently.' },
+  { q: 'Is my text safe during formatting?', a: 'Absolutely. All processing happens locally in your browser. Your data is never uploaded to any server or stored anywhere.' }
+];
 
 const RemoveSpace = () => {
+  const faqs = useToolFaqs('/remove-space', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [result, setResult] = useState('');
   const [stats, setStats] = useState({ original: 0, after: 0, removed: 0 });
@@ -286,12 +296,7 @@ const RemoveSpace = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Does the tool remove all spaces?', a: 'By default, it removes only "extra" spaces (multiple spaces collapsed into one), but you can select the "Remove All Whitespace" option if you need to strip everything.' },
-                { q: 'Can it delete blank lines between paragraphs?', a: 'Yes, the "Delete Blank Lines" feature specifically targets and removes empty lines to condense your text.' },
-                { q: 'Is there a limit to how much text I can clean?', a: 'No, our Remove Space tool is completely free and can handle long documents and large data blocks efficiently.' },
-                { q: 'Is my text safe during formatting?', a: 'Absolutely. All processing happens locally in your browser. Your data is never uploaded to any server or stored anywhere.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

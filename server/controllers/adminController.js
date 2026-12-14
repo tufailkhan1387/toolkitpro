@@ -9,6 +9,8 @@ import {
   verifyPassword,
 } from '../utils/referralSecurity.js';
 import { buildReferralUrl } from '../utils/appUrl.js';
+import { getRotationStatus } from '../services/openaiKeyRotationService.js';
+import { logAdminAction } from '../services/auditLog.js';
 
 const VALID_STATUSES = new Set(['active', 'inactive']);
 
@@ -71,7 +73,7 @@ export async function adminLogin(req, res) {
 
     const pool = getMysqlPool();
     const [rows] = await pool.execute(
-      'SELECT id, name, email, password_hash, status FROM admins WHERE email = ? LIMIT 1',
+      'SELECT id, name, email, password_hash, role, status FROM admins WHERE email = ? LIMIT 1',
       [email]
     );
     const admin = rows[0];
@@ -80,10 +82,11 @@ export async function adminLogin(req, res) {
     }
 
     const token = createToken({ id: admin.id, email: admin.email, name: admin.name, role: 'admin' });
+    await logAdminAction(req, { action: 'auth.login', entityType: 'admin', entityId: admin.id, admin });
     return res.json({
       success: true,
       token,
-      admin: { id: admin.id, name: admin.name, email: admin.email, status: admin.status },
+      admin: { id: admin.id, name: admin.name, email: admin.email, admin_role: admin.role, status: admin.status },
     });
   } catch (err) {
     console.error('adminLogin', err);
@@ -194,6 +197,13 @@ export async function createReferral(req, res) {
       [result.insertId]
     );
 
+    await logAdminAction(req, {
+      action: 'referral.create',
+      entityType: 'referral',
+      entityId: result.insertId,
+      details: { email, code, status },
+    });
+
     return res.status(201).json({ success: true, referral: referralResponse(rows[0]) });
   } catch (err) {
     if (err?.errno === 1062) {
@@ -285,6 +295,13 @@ export async function updateReferral(req, res) {
       return res.status(404).json({ success: false, error: 'Referral not found' });
     }
 
+    await logAdminAction(req, {
+      action: 'referral.update',
+      entityType: 'referral',
+      entityId: id,
+      details: { email, code, status, password_reset: Boolean(password) },
+    });
+
     return getReferral(req, res);
   } catch (err) {
     if (err?.errno === 1062) {
@@ -298,10 +315,18 @@ export async function updateReferral(req, res) {
 export async function deleteReferral(req, res) {
   try {
     const pool = getMysqlPool();
-    const [result] = await pool.execute('DELETE FROM referrals WHERE id = ?', [Number(req.params.id)]);
+    const id = Number(req.params.id);
+    const [existing] = await pool.execute('SELECT email, code FROM referrals WHERE id = ?', [id]);
+    const [result] = await pool.execute('DELETE FROM referrals WHERE id = ?', [id]);
     if (result.affectedRows === 0) {
       return res.status(404).json({ success: false, error: 'Referral not found' });
     }
+    await logAdminAction(req, {
+      action: 'referral.delete',
+      entityType: 'referral',
+      entityId: id,
+      details: existing[0] ? { email: existing[0].email, code: existing[0].code } : null,
+    });
     return res.json({ success: true });
   } catch (err) {
     console.error('deleteReferral', err);
@@ -359,5 +384,24 @@ export async function listAdminLeads(req, res) {
   } catch (err) {
     console.error('listAdminLeads', err);
     return res.status(500).json({ success: false, error: 'Failed to load leads' });
+  }
+}
+
+export async function openaiKeyStatus(_req, res) {
+  try {
+    const status = getRotationStatus();
+    return res.json({
+      configured: status.configured,
+      rotationEnabled: status.rotationEnabled,
+      lastRotationAt: status.lastRotationAt,
+      activeKeyFingerprint: status.activeKeyFingerprint,
+      hasPrevious: status.hasPrevious,
+      previousKeyFingerprint: status.previousKeyFingerprint,
+      pendingEnvSync: status.pendingEnvSync,
+      automaticKeyCreationSupported: status.automaticKeyCreationSupported,
+    });
+  } catch (err) {
+    console.error('openaiKeyStatus', err?.message || err);
+    return res.status(500).json({ success: false, error: 'Failed to load OpenAI key status' });
   }
 }

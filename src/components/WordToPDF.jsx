@@ -2,8 +2,30 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Does converting Word to PDF affect formatting?',
+    a: 'No, the original layout, fonts, and images remain intact during the Word to PDF conversion.'
+  },
+  {
+    q: 'Can I convert large Word files?',
+    a: 'Yes, the tool supports standard document sizes for both doc to PDF and docx to PDF conversions.'
+  },
+  {
+    q: 'Is this online Word to PDF converter free?',
+    a: 'Yes, you can convert Word to PDF online free without any cost.'
+  },
+  {
+    q: 'Is my file secure during conversion?',
+    a: 'Yes, your Word document to PDF conversion is processed securely to protect your data.'
+  }
+];
 
 const WordToPDF = () => {
+  const faqs = useToolFaqs('/word-to-pdf', DEFAULT_FAQS);
   const [wordFile, setWordFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [convertedPdfUrl, setConvertedPdfUrl] = useState(null);
@@ -650,24 +672,7 @@ const WordToPDF = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Does converting Word to PDF affect formatting?',
-                  a: 'No, the original layout, fonts, and images remain intact during the Word to PDF conversion.'
-                },
-                {
-                  q: 'Can I convert large Word files?',
-                  a: 'Yes, the tool supports standard document sizes for both doc to PDF and docx to PDF conversions.'
-                },
-                {
-                  q: 'Is this online Word to PDF converter free?',
-                  a: 'Yes, you can convert Word to PDF online free without any cost.'
-                },
-                {
-                  q: 'Is my file secure during conversion?',
-                  a: 'Yes, your Word document to PDF conversion is processed securely to protect your data.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

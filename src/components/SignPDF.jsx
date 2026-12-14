@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I draw my signature manually?', a: 'Yes, our tool features a high-precision digital pad that works perfectly with mouse or touchscreens for realistic signatures.' },
+  { q: 'Can I upload a signature with a transparent background?', a: 'Yes, we fully support transparent PNG uploads, allowing your signature to look natural over the document text.' },
+  { q: 'Is it free to use for professional work?', a: 'Absolutely. You can sign PDF free without any subscriptions, watermarks, or hidden charges.' },
+  { q: 'Are my signed documents secure?', a: 'Yes, we use industrial-grade encryption for all processing. Your files are automatically cleared from our systems after your session.' }
+];
 
 const SignPDF = () => {
+  const faqs = useToolFaqs('/sign-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -997,12 +1007,7 @@ const SignPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-12 shadow-lg px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--fg)] mb-12 text-center text-[#667eea]">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-8">
-              {[
-                { q: 'Can I draw my signature manually?', a: 'Yes, our tool features a high-precision digital pad that works perfectly with mouse or touchscreens for realistic signatures.' },
-                { q: 'Can I upload a signature with a transparent background?', a: 'Yes, we fully support transparent PNG uploads, allowing your signature to look natural over the document text.' },
-                { q: 'Is it free to use for professional work?', a: 'Absolutely. You can sign PDF free without any subscriptions, watermarks, or hidden charges.' },
-                { q: 'Are my signed documents secure?', a: 'Yes, we use industrial-grade encryption for all processing. Your files are automatically cleared from our systems after your session.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl hover:border-[#667eea] transition-all hover:shadow-xl group">
                   <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#667eea] transition-colors leading-tight">
                     <span className="text-[#667eea] opacity-50">Q:</span> {faq.q}

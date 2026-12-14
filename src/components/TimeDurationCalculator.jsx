@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I calculate durations across months or years?', a: 'Yes, the time duration calculator calculates durations across any time period accurately.' },
+  { q: 'Is this tool free?', a: 'Yes, it is completely free to use.' },
+  { q: 'Does it require installation?', a: 'No, it works directly in your browser.' },
+  { q: 'Can I view results in different units?', a: 'Yes, the duration is displayed in days, hours, minutes, and seconds.' }
+];
 
 const TimeDurationCalculator = () => {
+  const faqs = useToolFaqs('/time-duration-calculator', DEFAULT_FAQS);
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
   const [result, setResult] = useState(null);
@@ -418,12 +428,7 @@ const TimeDurationCalculator = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#764ba2] pb-2 inline-block font-bold">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6 text-left">
-              {[
-                { q: 'Can I calculate durations across months or years?', a: 'Yes, the time duration calculator calculates durations across any time period accurately.' },
-                { q: 'Is this tool free?', a: 'Yes, it is completely free to use.' },
-                { q: 'Does it require installation?', a: 'No, it works directly in your browser.' },
-                { q: 'Can I view results in different units?', a: 'Yes, the duration is displayed in days, hours, minutes, and seconds.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm hover:shadow-md transition-shadow">
                   <h4 className="font-extrabold text-lg text-[#764ba2] mb-2 text-left">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg text-left">{item.a}</p>

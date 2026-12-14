@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   flattenAllMenuItems,
-  getCategoryToolsPath,
-  menuItems
+  getCategoryToolsPath
 } from '../data/menuItems';
+import { useSiteNavigation } from '../context/siteNavigation';
 import { getCategoryIcon } from '../utils/icons';
 
 const Home = () => {
@@ -14,26 +14,9 @@ const Home = () => {
   const searchRef = useRef(null);
   const navigate = useNavigate();
 
-  const allMenuItems = useMemo(() => flattenAllMenuItems(), []);
-
-  const homeCategories = useMemo(() => {
-    const order = [
-      'ai',
-      'ai-tools',
-      'kids-education',
-      'dev',
-      'text',
-      'pdf',
-      'image',
-      'seo',
-      'utility',
-      'website-legal',
-      'security'
-    ];
-    return order
-      .map((slug) => menuItems.find((m) => m.category === slug))
-      .filter(Boolean);
-  }, []);
+  // Categories come in display order (set in the admin panel, or menuItems.js as fallback).
+  const { menus: homeCategories } = useSiteNavigation();
+  const allMenuItems = useMemo(() => flattenAllMenuItems(homeCategories), [homeCategories]);
 
   // Handle search
   useEffect(() => {

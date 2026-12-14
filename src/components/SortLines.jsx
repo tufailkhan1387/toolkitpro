@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I sort lines alphabetically only?', a: 'Yes, the tool allows alphabetical sorting in both ascending (A-Z) and descending (Z-A) order.' },
+  { q: 'Does it preserve the original formatting?', a: 'Yes, your text structure and line spacing remain exactly as pasted while sorting.' },
+  { q: 'Can it remove duplicates while sorting?', a: 'Yes, you can enable the "Remove Duplicates" option to generate unique lines automatically.' },
+  { q: 'Is it suitable for large datasets?', a: 'Yes, the tool efficiently processes large text inputs, long lists, and data-heavy files.' }
+];
 
 const SortLines = () => {
+  const faqs = useToolFaqs('/sort-lines', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [result, setResult] = useState('');
   const [sortType, setSortType] = useState('asc'); // asc, desc, numeric, length, random
@@ -352,12 +362,7 @@ const SortLines = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Can I sort lines alphabetically only?', a: 'Yes, the tool allows alphabetical sorting in both ascending (A-Z) and descending (Z-A) order.' },
-                { q: 'Does it preserve the original formatting?', a: 'Yes, your text structure and line spacing remain exactly as pasted while sorting.' },
-                { q: 'Can it remove duplicates while sorting?', a: 'Yes, you can enable the "Remove Duplicates" option to generate unique lines automatically.' },
-                { q: 'Is it suitable for large datasets?', a: 'Yes, the tool efficiently processes large text inputs, long lists, and data-heavy files.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

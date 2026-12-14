@@ -15,14 +15,14 @@ const StoryCreator = () => {
 
   useEffect(() => {
     // Set meta tags
-    document.title = 'AI Story Creator: Write Creative Stories Fast';
+    document.title = 'AI Story Creator: Free Story Generator & AI Story Maker';
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'An AI story creator helps you write engaging stories, build characters, and shape plots easily for fun or learning.');
+      metaDescription.setAttribute('content', 'Transform simple prompts into captivating short stories, novel outlines, and rich character arcs with an AI Story Creator and story builder tool. Eliminate writer\'s block instantly.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'An AI story creator helps you write engaging stories, build characters, and shape plots easily for fun or learning.';
+      meta.content = 'Transform simple prompts into captivating short stories, novel outlines, and rich character arcs with an AI Story Creator and story builder tool. Eliminate writer\'s block instantly.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -221,105 +221,89 @@ const StoryCreator = () => {
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              AI Story Creator: A Fun Story Creator and AI Story Maker for Kids
+              Bring Your Ideas to Life: How an AI Story Creator Transforms Creative Writing
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Creating stories should be fun and exciting for kids. An AI Story Creator is a smart and friendly story creator designed to help children turn their ideas into colorful stories. As an easy-to-use ai story maker, it allows kids to enjoy storytelling without feeling stuck or confused.
+              Every great book, film, or narrative started with a single spark of an idea. However, turning a raw concept into a fully fleshed-out story with compelling characters, believable dialogue, and engaging plot lines is often where writers hit a wall. Writer’s block, pacing issues, and plot holes can slow your creative process to a crawl.
             </p>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              This creative story generator helps young minds imagine adventures, characters, and magical worlds using a safe and simple ai storytelling tool.
+              An AI story creator eliminates these roadblocks. By combining natural language processing (NLP), deep learning models, and narrative structure algorithms, an AI story maker serves as your 24/7 creative partner—helping you draft immersive short stories, build complex fictional worlds, and script captivating narratives in seconds.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              What Is an AI Story Creator for Kids?
+              What Is an AI Story Creator?
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              An ai story creator is a playful story builder that helps kids create stories by typing a few words or choosing a topic. The tool understands simple ideas and turns them into complete stories that are easy to read and fun to enjoy.
+              An ai story creator is an intelligent narrative generation tool designed to transform prompts, character outlines, and themes into fully structured stories. Functioning as a versatile story generator and story builder, it is trained on vast libraries of literature and storytelling frameworks. It understands key elements of narrative craft—such as character arcs, atmospheric world-building, dialogue balance, suspenseful pacing, and emotional payoff.
             </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              This story generator is perfect for:
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Whether you need a quick bedtime story for kids, a sci-fi world outline, or a complete chapter for your upcoming novel, this ai storytelling tool turns simple text prompts into polished prose tailored to your chosen genre and tone.
             </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Kids who love stories and imagination</li>
-              <li>Students practicing creative writing</li>
-              <li>Parents encouraging reading habits</li>
-              <li>Teachers supporting classroom storytelling</li>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              How It Works in 4 Simple Steps
+            </h2>
+            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Enter Your Concept or Prompt:</strong> Input a basic plot idea, character description, or theme into the story creator.</li>
+              <li><strong>Customize Story Settings:</strong> Select your target genre (Sci-Fi, Fantasy, Thriller, Romance, Children’s), narrative perspective (First Person, Third Person Omniscient), target audience, and desired tone.</li>
+              <li><strong>Generate &amp; Develop:</strong> Click generate to let the ai story maker draft your narrative, outline chapters, create dialogue, or introduce unexpected plot twists.</li>
+              <li><strong>Refine &amp; Polish:</strong> Expand scenes, rewrite paragraphs, adjust dialogue balance, or export your draft directly into your creative workspace.</li>
+            </ol>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Core Features of an AI Story Creator
+            </h2>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Multi-Genre Flexibility:</strong> Seamlessly adapts to any genre—from dark mystery and historical fiction to lighthearted fairy tales and epic fantasy.</li>
+              <li><strong>Deep Character &amp; World Building:</strong> Acts as a powerful story builder to generate detailed character backstories, motivations, personality flaws, and rich atmospheric settings.</li>
+              <li><strong>Plot Twist &amp; Outline Generators:</strong> Helps you structure three-act story arcs, resolve plot holes, and brainstorm surprising twists using an intuitive story generator.</li>
+              <li><strong>Custom Pacing &amp; Tone Control:</strong> Adjust the ratio of descriptive narration to active dialogue, ensuring your story hits the exact mood you desire.</li>
+              <li><strong>Dynamic Continuation:</strong> Stuck mid-sentence? This ai storytelling tool can analyze your existing draft and seamlessly continue writing in your unique voice.</li>
             </ul>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How the AI Story Maker Works for Children
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from an AI Story Creator?
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              The ai story maker is very simple and made for kids to use without help. Children can enter a story idea, character name, or theme, and the ai storytelling tool creates a full story in seconds.
-            </p>
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--fg)] mb-3 mt-4">
-              Simple Story Creation Steps
-            </h3>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Type a story idea or choose a topic</li>
-              <li>The story creator understands the idea</li>
-              <li>A fun story is created instantly</li>
-            </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              This friendly story builder makes storytelling easy and enjoyable.
-            </p>
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">User Group</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Primary Benefit</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['Authors & Novelists', 'Overcome writer’s block, draft entire chapters faster, and explore alternate plot branches using an ai story creator.'],
+                    ['Screenwriters & Playwrights', 'Generate dialogue ideas, build scene treatments, and test character dynamics with a smart story builder before scripting full scenes.'],
+                    ['Educators & Parents', 'Use an ai story maker to instantly create customized, educational children’s stories or fun creative writing prompts for students.'],
+                    ['Content Marketers & Brands', 'Craft relatable brand narratives, origin stories, and engaging fiction-style marketing campaigns using an ai storytelling tool.'],
+                    ['Hobbyists & Game Designers', 'Leverage a versatile story generator to design lore, quest dialogues, non-player character (NPC) backstories, and interactive choose-your-own-adventure narratives.']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base whitespace-nowrap">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-80 text-sm sm:text-base">{row[1]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Benefits of Using a Kids Story Generator
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Using an ai story creator helps children learn while having fun.
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li><strong>Encourages Creativity</strong> – The story generator helps kids imagine new adventures and exciting characters.</li>
-              <li><strong>Improves Reading and Writing</strong> – A playful story builder supports vocabulary growth and sentence building.</li>
-              <li><strong>Easy and Safe to Use</strong> – The ai story maker is simple enough for kids and does not require advanced skills.</li>
-              <li><strong>Many Story Types</strong> – From fairy tales to animal adventures, the ai storytelling tool supports many child-friendly story styles.</li>
-            </ul>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              AI Story Creator for Learning and Fun
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Kids can use an ai story creator for school projects, bedtime stories, or fun reading time. This story generator helps children understand how stories begin, grow, and end in a natural way.
-            </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Teachers and parents can also use the ai storytelling tool to encourage creativity and confidence in young learners.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Story Builder for Young Content Creators
+              Unleash Your Imagination Today
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Young creators who enjoy writing can use a story builder to create stories they can share with friends or family. An ai story maker helps kids feel proud of their creativity and builds interest in storytelling.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Why Choose an AI Storytelling Tool for Kids?
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              An ai storytelling tool makes storytelling fun, simple, and stress-free for children. As a friendly story creator, it supports learning, imagination, and creativity in a safe way.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Start Creating Fun Stories With an AI Story Creator
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              If your child loves stories and imagination, an AI Story Creator is the perfect story generator to explore creativity. This easy ai story maker and story builder helps kids turn small ideas into fun stories every day.
+              Writing doesn't have to be an isolating or frustrating process. With an ai story creator, you have an endless source of inspiration right at your fingertips. Take your raw ideas, build captivating worlds with an advanced story creator, and publish or share stories that move your audience—effortlessly.
             </p>
           </section>
         </div>

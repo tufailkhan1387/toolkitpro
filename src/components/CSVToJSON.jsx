@@ -1,8 +1,18 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this CSV to JSON converter free?', a: 'Yes, our CSV to JSON online tool is 100% free to use with no hidden charges or limits.' },
+  { q: 'Can I convert large CSV files?', a: 'Absolutely. The tool is optimized to process large datasets directly in your browser efficiently.' },
+  { q: 'Does it support comma and semi-colon delimiters?', a: 'Currently, it primarily supports standard comma-delimited CSV, but it handles most common formats automatically.' },
+  { q: 'Is my data secure?', a: 'Yes, processing happens locally in your browser. Your data is never uploaded to our servers, ensuring total privacy.' }
+];
 
 const CSVToJSON = () => {
+  const faqs = useToolFaqs('/csv-to-json', DEFAULT_FAQS);
   const [csv, setCsv] = useState('');
   const [json, setJson] = useState('');
   const [error, setError] = useState('');
@@ -296,12 +306,7 @@ const CSVToJSON = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this CSV to JSON converter free?', a: 'Yes, our CSV to JSON online tool is 100% free to use with no hidden charges or limits.' },
-                { q: 'Can I convert large CSV files?', a: 'Absolutely. The tool is optimized to process large datasets directly in your browser efficiently.' },
-                { q: 'Does it support comma and semi-colon delimiters?', a: 'Currently, it primarily supports standard comma-delimited CSV, but it handles most common formats automatically.' },
-                { q: 'Is my data secure?', a: 'Yes, processing happens locally in your browser. Your data is never uploaded to our servers, ensuring total privacy.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

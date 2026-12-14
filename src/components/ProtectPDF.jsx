@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this protection really free?', a: 'Yes. We provide elite-grade PDF security tools completely free as part of our professional toolkit suite.' },
+  { q: 'What happens if I forget my password?', a: 'Because we use zero-knowledge local encryption, we do not store your passwords. This means NO ONE can recover the file if the password is lost. Please store it safely.' },
+  { q: 'Does encryption change the document layout?', a: 'Not at all. Our engine only modifies the security envelope of the PDF. All internal formatting, images, and text remain 100% pixel-perfect.' },
+  { q: 'Is my data uploaded to any servers?', a: 'Absolutely not. The protection process happens entirely within your web browser. Your sensitive files never travel over the network.' }
+];
 
 const ProtectPDF = () => {
+  const faqs = useToolFaqs('/protect-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [password, setPassword] = useState('');
@@ -502,12 +512,7 @@ const ProtectPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-12 shadow-lg px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
             <h2 className="text-3xl sm:text-4xl font-black text-[var(--fg)] mb-12 text-center text-[#b21f1f] uppercase">Security Knowledge</h2>
             <div className="max-w-[900px] mx-auto space-y-8">
-              {[
-                { q: 'Is this protection really free?', a: 'Yes. We provide elite-grade PDF security tools completely free as part of our professional toolkit suite.' },
-                { q: 'What happens if I forget my password?', a: 'Because we use zero-knowledge local encryption, we do not store your passwords. This means NO ONE can recover the file if the password is lost. Please store it safely.' },
-                { q: 'Does encryption change the document layout?', a: 'Not at all. Our engine only modifies the security envelope of the PDF. All internal formatting, images, and text remain 100% pixel-perfect.' },
-                { q: 'Is my data uploaded to any servers?', a: 'Absolutely not. The protection process happens entirely within your web browser. Your sensitive files never travel over the network.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl hover:border-[#b21f1f] transition-all hover:shadow-xl group">
                   <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#b21f1f] transition-colors leading-tight">
                     <span className="text-[#b21f1f] opacity-50">Q:</span> {faq.q}

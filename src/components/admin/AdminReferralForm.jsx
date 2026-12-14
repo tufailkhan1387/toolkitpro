@@ -63,14 +63,14 @@ export default function AdminReferralForm() {
     }
   };
 
-  if (loading) return <p className="text-[var(--muted)]">Loading referral...</p>;
+  if (loading) return <p className="text-slate-500">Loading referral...</p>;
 
   return (
-    <section className="mx-auto max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow">
+    <section className="mx-auto max-w-3xl rounded-lg border border-slate-200 bg-white p-6 shadow">
       <div className="mb-6">
-        <Link to="/admin/referrals" className="font-semibold text-[#667eea]">Back to referrals</Link>
-        <h2 className="mt-2 text-2xl font-black">{isEdit ? 'Edit Referral' : 'Create Referral'}</h2>
-        <p className="text-[var(--muted)]">Codes may be entered manually or left blank for auto-generation.</p>
+        <Link to="/admin/referrals" className="font-semibold text-indigo-600">Back to referrals</Link>
+        <h2 className="mt-2 text-xl font-semibold">{isEdit ? 'Edit Referral' : 'Create Referral'}</h2>
+        <p className="text-slate-500">Codes may be entered manually or left blank for auto-generation.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -78,7 +78,7 @@ export default function AdminReferralForm() {
           value={form.name}
           onChange={(event) => updateField('name', event.target.value)}
           placeholder="Referral name"
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
           required
         />
         <input
@@ -86,7 +86,7 @@ export default function AdminReferralForm() {
           value={form.email}
           onChange={(event) => updateField('email', event.target.value)}
           placeholder="Email"
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
           required
         />
         <input
@@ -94,25 +94,25 @@ export default function AdminReferralForm() {
           value={form.password}
           onChange={(event) => updateField('password', event.target.value)}
           placeholder={isEdit ? 'New password (leave blank to keep current)' : 'Password'}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
           required={!isEdit}
         />
         <input
           value={form.code}
           onChange={(event) => updateField('code', event.target.value.toUpperCase())}
           placeholder="Referral code, for example ABC123"
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
         />
         <select
           value={form.status}
           onChange={(event) => updateField('status', event.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
         >
           <option value="active">Active</option>
           <option value="inactive">Inactive</option>
         </select>
         {error && <p className="rounded-lg bg-red-50 p-3 text-red-600">{error}</p>}
-        <button disabled={saving} className="rounded-xl bg-[#667eea] px-5 py-3 font-bold text-white disabled:opacity-60">
+        <button disabled={saving} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">
           {saving ? 'Saving...' : 'Save Referral'}
         </button>
       </form>

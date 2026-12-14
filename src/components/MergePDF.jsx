@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Merge PDF tool truly free?', a: 'Yes, you can merge PDF online free without any hidden subscriptions, charges, or quotas. Combine and download instantly.' },
+  { q: 'Will my PDF have a watermark?', a: 'Absolutey not. Our tool generates clean, professional-grade documents without adding any watermarks or branding.' },
+  { q: 'Is it safe to merge confidential files?', a: 'Yes. We use enterprise-level encryption and secure file handling protocols. Files are never stored and are purged after use.' },
+  { q: 'Does merging affect file formatting?', a: 'Our engine is designed to preserve original resolution and formatting perfectly, ensuring a seamless final document.' }
+];
 
 const MergePDF = () => {
+  const faqs = useToolFaqs('/merge-pdf', DEFAULT_FAQS);
   const [pdfFiles, setPdfFiles] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [mergedPdfUrl, setMergedPdfUrl] = useState(null);
@@ -531,12 +541,7 @@ const MergePDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-12 shadow-lg px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
             <h2 className="text-3xl sm:text-4xl font-black text-[var(--fg)] mb-12 text-center text-[#667eea] uppercase">Common Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-8">
-              {[
-                { q: 'Is this Merge PDF tool truly free?', a: 'Yes, you can merge PDF online free without any hidden subscriptions, charges, or quotas. Combine and download instantly.' },
-                { q: 'Will my PDF have a watermark?', a: 'Absolutey not. Our tool generates clean, professional-grade documents without adding any watermarks or branding.' },
-                { q: 'Is it safe to merge confidential files?', a: 'Yes. We use enterprise-level encryption and secure file handling protocols. Files are never stored and are purged after use.' },
-                { q: 'Does merging affect file formatting?', a: 'Our engine is designed to preserve original resolution and formatting perfectly, ensuring a seamless final document.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl hover:border-[#667eea] transition-all hover:shadow-xl group">
                   <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#667eea] transition-colors leading-tight">
                     <span className="text-[#667eea] opacity-50">Q:</span> {faq.q}

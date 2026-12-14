@@ -2,6 +2,12 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, BrowserRouter as Router, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import SeoOverrides from './components/SeoOverrides';
+import SeoRedirect from './components/SeoRedirect';
+import { useSiteNavigation } from './context/siteNavigation';
+import SiteNavigationProvider from './context/SiteNavigationProvider';
+import { useSiteSeo } from './context/siteSeo';
+import SiteSeoProvider from './context/SiteSeoProvider';
 
 // Lazy loaded components
 const Home = lazy(() => import('./components/Home'));
@@ -117,6 +123,16 @@ const AdminReferrals = lazy(() => import('./components/admin/AdminReferrals'));
 const AdminReferralForm = lazy(() => import('./components/admin/AdminReferralForm'));
 const AdminReferralDetail = lazy(() => import('./components/admin/AdminReferralDetail'));
 const AdminLeads = lazy(() => import('./components/admin/AdminLeads'));
+const AdminRoleGate = lazy(() => import('./components/admin/AdminRoleGate'));
+const AdminUsers = lazy(() => import('./components/admin/AdminUsers'));
+const AdminAuditLogs = lazy(() => import('./components/admin/AdminAuditLogs'));
+const AdminTools = lazy(() => import('./components/admin/AdminTools'));
+const AdminSeo = lazy(() => import('./components/admin/AdminSeo'));
+const AdminBlog = lazy(() => import('./components/admin/AdminBlog'));
+const AdminBlogEditor = lazy(() => import('./components/admin/AdminBlogEditor'));
+const AdminFaqs = lazy(() => import('./components/admin/AdminFaqs'));
+const AdminPages = lazy(() => import('./components/admin/AdminPages'));
+const AdminPageEditor = lazy(() => import('./components/admin/AdminPageEditor'));
 const ReferralLogin = lazy(() => import('./components/referral/ReferralLogin'));
 const ReferralLogout = lazy(() => import('./components/referral/ReferralLogout'));
 const ReferralProtectedRoute = lazy(() => import('./components/referral/ReferralProtectedRoute'));
@@ -163,11 +179,15 @@ const CatchAllRoute = () => {
 
 function AppContent() {
   const { pathname } = useLocation();
+  const { disabledHrefs } = useSiteNavigation();
+  const { redirects } = useSiteSeo();
+  const redirect = redirects[pathname];
   const isReferralModuleRoute = pathname.startsWith('/admin') || pathname.startsWith('/referral') || pathname.startsWith('/lead-form');
 
   return (
     <>
       <ScrollToTop />
+      <SeoOverrides />
       {!isReferralModuleRoute && <Navbar />}
       <Suspense fallback={
         <div className="min-h-screen flex items-center justify-center bg-[var(--bg)]">
@@ -177,6 +197,8 @@ function AppContent() {
           </div>
         </div>
       }>
+        {/* Redirects from the admin panel win; tools disabled there show the 404 page. */}
+        {redirect ? <SeoRedirect to={redirect.to} /> : disabledHrefs.has(pathname) ? <NotFound /> : (
         <Routes>
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/logout" element={<AdminLogout />} />
@@ -190,11 +212,29 @@ function AppContent() {
           >
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="referrals" element={<AdminReferrals />} />
-            <Route path="referrals/create" element={<AdminReferralForm />} />
-            <Route path="referrals/edit/:id" element={<AdminReferralForm />} />
-            <Route path="referrals/:id" element={<AdminReferralDetail />} />
-            <Route path="leads" element={<AdminLeads />} />
+            <Route path="pages" element={<AdminPages />} />
+            <Route path="pages/edit" element={<AdminPageEditor />} />
+            <Route element={<AdminRoleGate roles={['super_admin', 'admin']} />}>
+              <Route path="referrals" element={<AdminReferrals />} />
+              <Route path="referrals/create" element={<AdminReferralForm />} />
+              <Route path="referrals/edit/:id" element={<AdminReferralForm />} />
+              <Route path="referrals/:id" element={<AdminReferralDetail />} />
+              <Route path="leads" element={<AdminLeads />} />
+            </Route>
+            <Route element={<AdminRoleGate roles={['super_admin', 'admin', 'editor']} />}>
+              <Route path="tools" element={<AdminTools />} />
+              <Route path="blog" element={<AdminBlog />} />
+              <Route path="blog/new" element={<AdminBlogEditor />} />
+              <Route path="blog/:id" element={<AdminBlogEditor />} />
+              <Route path="faqs" element={<AdminFaqs />} />
+            </Route>
+            <Route element={<AdminRoleGate roles={['super_admin', 'admin', 'seo_manager']} />}>
+              <Route path="seo" element={<AdminSeo />} />
+            </Route>
+            <Route element={<AdminRoleGate roles={['super_admin']} />}>
+              <Route path="users" element={<AdminUsers />} />
+              <Route path="audit-logs" element={<AdminAuditLogs />} />
+            </Route>
           </Route>
           <Route path="/referral/login" element={<ReferralLogin />} />
           <Route path="/referral/logout" element={<ReferralLogout />} />
@@ -327,6 +367,7 @@ function AppContent() {
           <Route path="/contract-analyzer" element={<ContractAnalyzer />} />
           <Route path="*" element={<CatchAllRoute />} />
         </Routes>
+        )}
       </Suspense>
       {!isReferralModuleRoute && <Footer />}
     </>
@@ -335,9 +376,13 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <SiteNavigationProvider>
+      <SiteSeoProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </SiteSeoProvider>
+    </SiteNavigationProvider>
   );
 }
 

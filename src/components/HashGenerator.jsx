@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is hashing the same as encryption?', a: 'No. Hashing is a one-way process that creates a fixed-length secure hash, while encryption can be reversed using a key.' },
+  { q: 'Can I decrypt a hash value?', a: 'No. Hash functions are designed to be irreversible.' },
+  { q: 'Is this online hash generator secure?', a: 'Yes, it generates hash values instantly and does not store your input data.' },
+  { q: 'Is it free to use?', a: 'Yes, this hash generator tool is completely free.' }
+];
 
 const HashGenerator = () => {
+  const faqs = useToolFaqs('/hash-generator', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [algorithm, setAlgorithm] = useState('SHA-256');
   const [hash, setHash] = useState('');
@@ -372,12 +382,7 @@ const HashGenerator = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#764ba2] pb-2 inline-block">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is hashing the same as encryption?', a: 'No. Hashing is a one-way process that creates a fixed-length secure hash, while encryption can be reversed using a key.' },
-                { q: 'Can I decrypt a hash value?', a: 'No. Hash functions are designed to be irreversible.' },
-                { q: 'Is this online hash generator secure?', a: 'Yes, it generates hash values instantly and does not store your input data.' },
-                { q: 'Is it free to use?', a: 'Yes, this hash generator tool is completely free.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#764ba2] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

@@ -2,8 +2,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I split PDF into multiple separate files?', a: 'Yes, our PDF split tool allows you to divide one large PDF into multiple smaller documents effortlessly.' },
+  { q: 'Can I split PDF into individual pages?', a: 'Yes, you can choose to split PDF into pages so that every single page becomes its own standalone PDF file.' },
+  { q: 'Does splitting affect document quality?', a: 'No, our engine ensures that original text, formatting, and high-resolution images remain unchanged.' },
+  { q: 'Is it free to use for large documents?', a: 'Yes, this split PDF free tool is completely accessible without hidden costs, software installs, or registration.' },
+  { q: 'How secure is the split PDF process?', a: 'We prioritize your privacy. All processing is encrypted and files are automatically purged from our servers.' }
+];
 
 const SplitPDF = () => {
+  const faqs = useToolFaqs('/split-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [splitMode, setSplitMode] = useState('range'); // 'range', 'extract', 'size'
@@ -736,13 +747,7 @@ const SplitPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-12 shadow-lg px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--fg)] mb-12 text-center text-[#667eea]">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-8">
-              {[
-                { q: 'Can I split PDF into multiple separate files?', a: 'Yes, our PDF split tool allows you to divide one large PDF into multiple smaller documents effortlessly.' },
-                { q: 'Can I split PDF into individual pages?', a: 'Yes, you can choose to split PDF into pages so that every single page becomes its own standalone PDF file.' },
-                { q: 'Does splitting affect document quality?', a: 'No, our engine ensures that original text, formatting, and high-resolution images remain unchanged.' },
-                { q: 'Is it free to use for large documents?', a: 'Yes, this split PDF free tool is completely accessible without hidden costs, software installs, or registration.' },
-                { q: 'How secure is the split PDF process?', a: 'We prioritize your privacy. All processing is encrypted and files are automatically purged from our servers.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl hover:border-[#667eea] transition-all hover:shadow-xl group">
                   <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#667eea] transition-colors leading-tight">
                     <span className="text-[#667eea] opacity-50">Q:</span> {faq.q}

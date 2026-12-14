@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Difference Checker free?', a: 'Yes, our online text comparison tool is 100% free for all users.' },
+  { q: 'Can it compare code files?', a: 'Absolutely. It is excellent for comparing scripts, HTML, CSS, or any other code snippets accurately.' },
+  { q: 'How many lines can I compare?', a: 'There are no hard limits. The tool can efficiently process a large number of lines directly in your browser.' },
+  { q: 'Is my data safe with this comparator?', a: 'Yes. All comparison logic happens locally on your computer. We never store or transmit your text data.' }
+];
 
 const DifferenceChecker = () => {
+  const faqs = useToolFaqs('/difference-checker', DEFAULT_FAQS);
   const [text1, setText1] = useState('');
   const [text2, setText2] = useState('');
   const [result, setResult] = useState('');
@@ -249,12 +259,7 @@ const DifferenceChecker = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this Difference Checker free?', a: 'Yes, our online text comparison tool is 100% free for all users.' },
-                { q: 'Can it compare code files?', a: 'Absolutely. It is excellent for comparing scripts, HTML, CSS, or any other code snippets accurately.' },
-                { q: 'How many lines can I compare?', a: 'There are no hard limits. The tool can efficiently process a large number of lines directly in your browser.' },
-                { q: 'Is my data safe with this comparator?', a: 'Yes. All comparison logic happens locally on your computer. We never store or transmit your text data.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

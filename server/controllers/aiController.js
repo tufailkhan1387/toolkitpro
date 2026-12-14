@@ -1,21 +1,6 @@
-import OpenAI from 'openai';
+import { getOpenAI, requireOpenAIKey } from '../services/openaiClient.js';
 
-// Lazy-initialize so the server doesn't crash at startup if key is missing
-let _openai = null;
-const getOpenAI = () => {
-    if (!_openai) {
-        _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    }
-    return _openai;
-};
-
-const requireKey = (res) => {
-    if (!process.env.OPENAI_API_KEY) {
-        res.status(500).json({ error: 'OpenAI API key is not configured on the server.' });
-        return false;
-    }
-    return true;
-};
+const requireKey = requireOpenAIKey;
 
 // Helper for safe JSON parsing from AI responses
 const extractJSON = (text) => {

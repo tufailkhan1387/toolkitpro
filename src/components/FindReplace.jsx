@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Find and Replace tool free?', a: 'Yes, our tool is completely free with no limits on the amount of text you can edit in one session.' },
+  { q: 'Can I replace multiple words at once?', a: 'Currently, the tool replaces all instances of a single "Find" term with your specified "Replace" term at once.' },
+  { q: 'Does it work with code snippets?', a: 'Yes, it is excellent for updating variable names or repeating lines of code accurately.' },
+  { q: 'Is my text safe during processing?', a: 'Absolutely. All editing happens locally in your browser session. Your content is never stored on our servers.' }
+];
 
 const FindReplace = () => {
+  const faqs = useToolFaqs('/find-replace', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [find, setFind] = useState('');
   const [replace, setReplace] = useState('');
@@ -268,12 +278,7 @@ const FindReplace = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this Find and Replace tool free?', a: 'Yes, our tool is completely free with no limits on the amount of text you can edit in one session.' },
-                { q: 'Can I replace multiple words at once?', a: 'Currently, the tool replaces all instances of a single "Find" term with your specified "Replace" term at once.' },
-                { q: 'Does it work with code snippets?', a: 'Yes, it is excellent for updating variable names or repeating lines of code accurately.' },
-                { q: 'Is my text safe during processing?', a: 'Absolutely. All editing happens locally in your browser session. Your content is never stored on our servers.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

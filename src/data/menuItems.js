@@ -2,14 +2,19 @@ export const DROPDOWN_TOOL_LIMIT = 5;
 /** Fewer tools per category inside the "More" mega-menu */
 export const MORE_DROPDOWN_TOOL_LIMIT = 3;
 
-/** Top-level navbar tabs (remaining categories appear under "More") */
-export const MAIN_NAV_SLUGS = ['ai', 'ai-tools', 'kids-education', 'dev', 'text'];
+/**
+ * Static fallback for the tool catalog. The live catalog comes from the admin panel
+ * (GET /api/site/navigation) and is seeded from this list by `npm run seed:tools`.
+ * Categories are listed in display order; `inMainNav` categories are top-level navbar
+ * tabs and the rest appear under "More".
+ */
 
 export const menuItems = [
   {
     category: 'ai',
     label: 'Toolkit Pro AI',
     shortLabel: 'PRO AI',
+    inMainNav: true,
     description:
       'Access our advanced AI Tools Kit with powerful AI solutions designed to automate workflows, boost productivity, and simplify everyday tasks.',
     accentColor: '#8b5cf6',
@@ -19,12 +24,15 @@ export const menuItems = [
       { name: 'AI Quiz Maker', href: '/quiz-maker' }
     ]
   },
+
   {
     category: 'ai-tools',
     label: 'AI Tools',
     shortLabel: 'AI Tools',
+    inMainNav: true,
+    metaTitle: 'AI Tools for Free Online | Powerful AI Tools Collection',
     description:
-      'Discover intelligent AI Tools for writing, coding, image creation, research, and automation, all in one easy-to-use platform.',
+      'Explore powerful AI tools to help you write, study, create, analyze, and work smarter. Use free AI tools online for everyday tasks and productivity.',
     accentColor: '#3b82f6',
     items: [
       { name: 'AI Contract Analyzer', href: '/contract-analyzer' },
@@ -49,10 +57,12 @@ export const menuItems = [
       { name: 'Kids Safe Chat Mode', href: '/safe-chat' }
     ]
   },
+
   {
     category: 'kids-education',
     label: 'Kids & Education Tools',
     shortLabel: 'Kids & Education',
+    inMainNav: true,
     description:
       'Explore interactive Education Tools and Student Tools that support learning, homework, quizzes, and classroom success.',
     accentColor: '#f97316',
@@ -67,31 +77,12 @@ export const menuItems = [
       { name: 'Time Duration Calculator', href: '/time-duration-calculator' }
     ]
   },
-  {
-    category: 'text',
-    label: 'Text Tools',
-    shortLabel: 'Text',
-    description:
-      'Improve your content with powerful Text Tools and Text Editing Tools for formatting, cleaning, converting, and optimizing text.',
-    accentColor: '#14b8a6',
-    items: [
-      { name: 'Case Converter', href: '/case-converter' },
-      { name: 'Find & Replace', href: '/find-replace' },
-      { name: 'Text Cleaner', href: '/text-cleaner' },
-      { name: 'Remove Duplicate', href: '/remove-duplicates' },
-      { name: 'Sort Lines', href: '/sort-lines' },
-      { name: 'Difference Checker', href: '/difference-checker' },
-      { name: 'Remove Space', href: '/remove-space' },
-      { name: 'Text Case Inspector', href: '/text-case-inspector' },
-      { name: 'Word Counter', href: '/word-counter' },
-      { name: 'Lorem Ipsum', href: '/lorem-ipsum' },
-      { name: 'Readability Test', href: '/readability-test' }
-    ]
-  },
+
   {
     category: 'dev',
     label: 'Developer Tools',
     shortLabel: 'Developer',
+    inMainNav: true,
     description:
       'Build faster with professional Development Tools for coding, debugging, formatting, API testing, and data conversion.',
     accentColor: '#6366f1',
@@ -111,6 +102,30 @@ export const menuItems = [
       { name: 'Hash Generator', href: '/hash-generator' }
     ]
   },
+
+  {
+    category: 'text',
+    label: 'Text Tools',
+    shortLabel: 'Text',
+    inMainNav: true,
+    description:
+      'Improve your content with powerful Text Tools and Text Editing Tools for formatting, cleaning, converting, and optimizing text.',
+    accentColor: '#14b8a6',
+    items: [
+      { name: 'Case Converter', href: '/case-converter' },
+      { name: 'Find & Replace', href: '/find-replace' },
+      { name: 'Text Cleaner', href: '/text-cleaner' },
+      { name: 'Remove Duplicate', href: '/remove-duplicates' },
+      { name: 'Sort Lines', href: '/sort-lines' },
+      { name: 'Difference Checker', href: '/difference-checker' },
+      { name: 'Remove Space', href: '/remove-space' },
+      { name: 'Text Case Inspector', href: '/text-case-inspector' },
+      { name: 'Word Counter', href: '/word-counter' },
+      { name: 'Lorem Ipsum', href: '/lorem-ipsum' },
+      { name: 'Readability Test', href: '/readability-test' }
+    ]
+  },
+
   {
     category: 'pdf',
     label: 'PDF Tools',
@@ -142,58 +157,7 @@ export const menuItems = [
       { name: 'Word To PDF', href: '/word-to-pdf' }
     ]
   },
-  {
-    category: 'seo',
-    label: 'SEO Tools',
-    shortLabel: 'SEO',
-    description:
-      'Grow your website with our Free SEO Tool collection, including an All in One SEO Tool for optimization, analysis, and content improvement.',
-    accentColor: '#0d9488',
-    items: [
-      { name: 'Slug Generator', href: '/slug-generator' },
-      { name: 'SEO Analyzer', href: '/seo-analyzer' },
-      { name: 'Robots TXT', href: '/robots-txt' },
-      { name: 'UTM Builder', href: '/utm-builder' },
-      { name: 'SEO Content', href: '/seo-content' }
-    ]
-  },
-  {
-    category: 'website-legal',
-    label: 'Website & Legal Tools',
-    shortLabel: 'Legal',
-    description:
-      'Create professional documents using our Legal Tools and Legal AI Tools for policies, contracts, disclaimers, and agreements.',
-    accentColor: '#64748b',
-    items: [
-      { name: 'Privacy Policy Generator', href: '/privacy-policy' },
-      { name: 'Terms of Service Generator', href: '/terms-of-service' }
-    ]
-  },
-  {
-    category: 'security',
-    label: 'Security Tools',
-    shortLabel: 'Security',
-    description:
-      'Protect your data with reliable Online Security Tools for password generation, encryption, hashing, and privacy management.',
-    accentColor: '#dc2626',
-    items: [
-      { name: 'Password Generator', href: '/password-generator' },
-      { name: 'Secure Text Encryptor', href: '/secure-text-encryptor' }
-    ]
-  },
-  {
-    category: 'utility',
-    label: 'Utility Tools',
-    shortLabel: 'Utility',
-    description:
-      'Complete everyday tasks faster with practical Utility Tools for calculations, conversions, generators, and productivity.',
-    accentColor: '#22c55e',
-    items: [
-      { name: 'Extract Emails', href: '/extract-emails' },
-      { name: 'Typing Speed Test', href: '/typing-speed-test' },
-      { name: 'QR Code Generator', href: '/qr-code-generator' }
-    ]
-  },
+
   {
     category: 'image',
     label: 'Image Tools',
@@ -210,6 +174,62 @@ export const menuItems = [
       { name: 'Sticker Maker', href: '/sticker-maker' },
       { name: 'Color Converter', href: '/color-converter' }
     ]
+  },
+
+  {
+    category: 'seo',
+    label: 'SEO Tools',
+    shortLabel: 'SEO',
+    description:
+      'Grow your website with our Free SEO Tool collection, including an All in One SEO Tool for optimization, analysis, and content improvement.',
+    accentColor: '#0d9488',
+    items: [
+      { name: 'Slug Generator', href: '/slug-generator' },
+      { name: 'SEO Analyzer', href: '/seo-analyzer' },
+      { name: 'Robots TXT', href: '/robots-txt' },
+      { name: 'UTM Builder', href: '/utm-builder' },
+      { name: 'SEO Content', href: '/seo-content' }
+    ]
+  },
+
+  {
+    category: 'utility',
+    label: 'Utility Tools',
+    shortLabel: 'Utility',
+    description:
+      'Complete everyday tasks faster with practical Utility Tools for calculations, conversions, generators, and productivity.',
+    accentColor: '#22c55e',
+    items: [
+      { name: 'Extract Emails', href: '/extract-emails' },
+      { name: 'Typing Speed Test', href: '/typing-speed-test' },
+      { name: 'QR Code Generator', href: '/qr-code-generator' }
+    ]
+  },
+
+  {
+    category: 'website-legal',
+    label: 'Website & Legal Tools',
+    shortLabel: 'Legal',
+    description:
+      'Create professional documents using our Legal Tools and Legal AI Tools for policies, contracts, disclaimers, and agreements.',
+    accentColor: '#64748b',
+    items: [
+      { name: 'Privacy Policy Generator', href: '/privacy-policy' },
+      { name: 'Terms of Service Generator', href: '/terms-of-service' }
+    ]
+  },
+
+  {
+    category: 'security',
+    label: 'Security Tools',
+    shortLabel: 'Security',
+    description:
+      'Protect your data with reliable Online Security Tools for password generation, encryption, hashing, and privacy management.',
+    accentColor: '#dc2626',
+    items: [
+      { name: 'Password Generator', href: '/password-generator' },
+      { name: 'Secure Text Encryptor', href: '/secure-text-encryptor' }
+    ]
   }
 ];
 
@@ -217,16 +237,16 @@ export function getCategoryToolsPath(category) {
   return `/tools/${category}`;
 }
 
-export function getMainNavbarItems() {
-  return MAIN_NAV_SLUGS.map((slug) => menuItems.find((m) => m.category === slug)).filter(Boolean);
+export function getMainNavbarItems(menus = menuItems) {
+  return menus.filter((m) => m.inMainNav);
 }
 
-export function getMoreNavbarItems() {
-  return menuItems.filter((m) => !MAIN_NAV_SLUGS.includes(m.category));
+export function getMoreNavbarItems(menus = menuItems) {
+  return menus.filter((m) => !m.inMainNav);
 }
 
-export function getCategoryBySlug(category) {
-  return menuItems.find((menu) => menu.category === category);
+export function getCategoryBySlug(category, menus = menuItems) {
+  return menus.find((menu) => menu.category === category);
 }
 
 export function flattenMenuTools(menu) {
@@ -238,8 +258,8 @@ export function flattenMenuTools(menu) {
   return menu.items.map((item) => ({ ...item }));
 }
 
-export function flattenAllMenuItems() {
-  return menuItems.flatMap((menu) => {
+export function flattenAllMenuItems(menus = menuItems) {
+  return menus.flatMap((menu) => {
     if (menu.sections) {
       return menu.sections.flatMap((section) =>
         section.items.map((item) => ({

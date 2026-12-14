@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Does each PDF page convert to a separate JPG?', a: 'Yes, each page is converted into an individual JPG image file.' },
+  { q: 'Does the tool reduce image quality?', a: 'No, it maintains high resolution and clarity when you convert PDF to JPEG or JPG.' },
+  { q: 'Is it free to use?', a: 'Yes, this PDF to JPG online tool is completely free.' },
+  { q: 'Can I convert large PDF files?', a: 'Yes, the tool supports large documents and multiple page conversions efficiently.' }
+];
 
 const PDFToJPG = () => {
+  const faqs = useToolFaqs('/pdf-to-jpg', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [conversionMode, setConversionMode] = useState('page'); // 'page' or 'extract'
@@ -711,12 +721,7 @@ const PDFToJPG = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">Frequently Asked Questions (FAQs)</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Does each PDF page convert to a separate JPG?', a: 'Yes, each page is converted into an individual JPG image file.' },
-                { q: 'Does the tool reduce image quality?', a: 'No, it maintains high resolution and clarity when you convert PDF to JPEG or JPG.' },
-                { q: 'Is it free to use?', a: 'Yes, this PDF to JPG online tool is completely free.' },
-                { q: 'Can I convert large PDF files?', a: 'Yes, the tool supports large documents and multiple page conversions efficiently.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

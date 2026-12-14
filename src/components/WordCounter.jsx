@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Does the tool count characters with spaces?', a: 'Yes, this character counter tool provides counts both with and without spaces.' },
+  { q: 'Can I use it for long documents?', a: 'Yes, this online word counter supports both short and long text.' },
+  { q: 'Does it save my content?', a: 'No, your text remains private and is not stored.' },
+  { q: 'Is this tool free?', a: 'Yes, it is a completely free word count tool available online.' }
+];
 
 const WordCounter = () => {
+  const faqs = useToolFaqs('/word-counter', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [stats, setStats] = useState({
     words: 0,
@@ -256,12 +266,7 @@ const WordCounter = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-10 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-10 text-center">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-4">
-              {[
-                { q: 'Does the tool count characters with spaces?', a: 'Yes, this character counter tool provides counts both with and without spaces.' },
-                { q: 'Can I use it for long documents?', a: 'Yes, this online word counter supports both short and long text.' },
-                { q: 'Does it save my content?', a: 'No, your text remains private and is not stored.' },
-                { q: 'Is this tool free?', a: 'Yes, it is a completely free word count tool available online.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
                   <h3 className="font-bold text-base mb-3 text-[var(--fg)]">
                     Q: {faq.q}

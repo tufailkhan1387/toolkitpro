@@ -2,9 +2,19 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
 import { apiUrl } from '../lib/api';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Are AI flashcards effective for exam preparation?', a: 'Yes, visual flashcards improve memory recall and make quick revision easier.' },
+  { q: 'Can I create flashcards for any subject?', a: 'Yes, you can create flashcards automatically for multiple subjects and topics.' },
+  { q: 'Do the flashcards include images automatically?', a: 'Yes, the system generates flashcards with images to enhance visual learning.' },
+  { q: 'Is it suitable for kids?', a: 'Yes, the tool supports kids flashcards and works well for different age groups.' }
+];
 
 
 const KidsFlashcards = () => {
+  const faqs = useToolFaqs('/flashcards', DEFAULT_FAQS);
   const [topic, setTopic] = useState('animals');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -354,22 +364,12 @@ const KidsFlashcards = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Are AI flashcards effective for exam preparation?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, visual flashcards improve memory recall and make quick revision easier.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I create flashcards for any subject?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, you can create flashcards automatically for multiple subjects and topics.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Do the flashcards include images automatically?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, the system generates flashcards with images to enhance visual learning.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is it suitable for kids?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, the tool supports kids flashcards and works well for different age groups.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
 

@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is the QR code permanent?', a: 'Yes, static QR codes remain functional as long as the linked content is active.' },
+  { q: 'Can I use it for business purposes?', a: 'Yes, QR codes are widely used for professional marketing and commercial use.' },
+  { q: 'Is this free qr code generator completely free?', a: 'Yes, the tool is fully free to use online.' },
+  { q: 'Do I need technical knowledge to create qr code images?', a: 'No, this qr code maker is designed to be simple and user-friendly for everyone.' }
+];
 
 const QRCodeGenerator = () => {
+  const faqs = useToolFaqs('/qr-code-generator', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [size, setSize] = useState(200);
   const [qrUrl, setQrUrl] = useState('');
@@ -362,12 +372,7 @@ const QRCodeGenerator = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#667eea] pb-2 inline-block">Frequently Asked Questions</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is the QR code permanent?', a: 'Yes, static QR codes remain functional as long as the linked content is active.' },
-                { q: 'Can I use it for business purposes?', a: 'Yes, QR codes are widely used for professional marketing and commercial use.' },
-                { q: 'Is this free qr code generator completely free?', a: 'Yes, the tool is fully free to use online.' },
-                { q: 'Do I need technical knowledge to create qr code images?', a: 'No, this qr code maker is designed to be simple and user-friendly for everyone.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#667eea] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

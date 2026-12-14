@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument, degrees } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I rotate a single page in a PDF file?', a: 'Yes, you can rotate specific pages in PDF without affecting the rest of the document.' },
+  { q: 'Does PDF rotate affect document quality?', a: 'No, rotating a PDF file does not reduce text clarity or image quality.' },
+  { q: 'Can I rotate the entire PDF document at once?', a: 'Yes, you can rotate all pages in your PDF document using the "Rotate All" buttons.' },
+  { q: 'Is the rotate PDF tool free?', a: 'Yes, you can rotate PDF online free without any cost or hidden charges.' }
+];
 
 const RotatePDF = () => {
+  const faqs = useToolFaqs('/rotate-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -739,12 +749,7 @@ const RotatePDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-10 text-center">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I rotate a single page in a PDF file?', a: 'Yes, you can rotate specific pages in PDF without affecting the rest of the document.' },
-                { q: 'Does PDF rotate affect document quality?', a: 'No, rotating a PDF file does not reduce text clarity or image quality.' },
-                { q: 'Can I rotate the entire PDF document at once?', a: 'Yes, you can rotate all pages in your PDF document using the "Rotate All" buttons.' },
-                { q: 'Is the rotate PDF tool free?', a: 'Yes, you can rotate PDF online free without any cost or hidden charges.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

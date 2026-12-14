@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'How many case patterns does it detect?', a: 'The tool detects camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, COBOL-CASE, dot.case, Title Case, Sentence case, UPPERCASE, lowercase, and mixed patterns.' },
+  { q: 'Can I inspect multiple lines at once?', a: 'Yes, you can paste multiple lines and the tool will analyze each one separately, providing both line-level and token-level results.' },
+  { q: 'Is this useful for code reviews?', a: 'Absolutely. It helps quickly identify naming convention violations across variable names, function names, class names, and more.' },
+  { q: 'Is the tool free?', a: 'Yes, the Text Case Inspector is completely free with no usage limits or sign-up required.' }
+];
 
 const TextCaseInspector = () => {
+    const faqs = useToolFaqs('/text-case-inspector', DEFAULT_FAQS);
     const [text, setText] = useState('');
     const [results, setResults] = useState([]);
     const [summary, setSummary] = useState(null);
@@ -556,12 +566,7 @@ const TextCaseInspector = () => {
                             Frequently Asked Questions (FAQs)
                         </h2>
                         <div className="space-y-8">
-                            {[
-                                { q: 'How many case patterns does it detect?', a: 'The tool detects camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, COBOL-CASE, dot.case, Title Case, Sentence case, UPPERCASE, lowercase, and mixed patterns.' },
-                                { q: 'Can I inspect multiple lines at once?', a: 'Yes, you can paste multiple lines and the tool will analyze each one separately, providing both line-level and token-level results.' },
-                                { q: 'Is this useful for code reviews?', a: 'Absolutely. It helps quickly identify naming convention violations across variable names, function names, class names, and more.' },
-                                { q: 'Is the tool free?', a: 'Yes, the Text Case Inspector is completely free with no usage limits or sign-up required.' }
-                            ].map((faq, i) => (
+                            {faqs.map((faq, i) => (
                                 <div key={i}>
                                     <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                                         <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

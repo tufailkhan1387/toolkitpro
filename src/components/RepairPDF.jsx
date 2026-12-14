@@ -2,8 +2,30 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Can I repair severely corrupted PDF files?',
+    a: 'The tool attempts to recover as much content as possible depending on the level of damage.'
+  },
+  {
+    q: 'Will the formatting remain the same after PDF repair?',
+    a: 'In most cases, the original layout and formatting are preserved.'
+  },
+  {
+    q: 'Is this repair PDF free to use?',
+    a: 'Yes, you can repair PDF free without hidden charges.'
+  },
+  {
+    q: 'Is my file secure during PDF repair online?',
+    a: 'Yes, files are processed securely to ensure privacy and protection.'
+  }
+];
 
 const RepairPDF = () => {
+  const faqs = useToolFaqs('/repair-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [repairedPdfUrl, setRepairedPdfUrl] = useState(null);
@@ -641,24 +663,7 @@ const RepairPDF = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Can I repair severely corrupted PDF files?',
-                  a: 'The tool attempts to recover as much content as possible depending on the level of damage.'
-                },
-                {
-                  q: 'Will the formatting remain the same after PDF repair?',
-                  a: 'In most cases, the original layout and formatting are preserved.'
-                },
-                {
-                  q: 'Is this repair PDF free to use?',
-                  a: 'Yes, you can repair PDF free without hidden charges.'
-                },
-                {
-                  q: 'Is my file secure during PDF repair online?',
-                  a: 'Yes, files are processed securely to ensure privacy and protection.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

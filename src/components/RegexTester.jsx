@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What is a regular expression?', a: 'A regular expression, or regex, is a pattern used to match, search, and manipulate text efficiently.' },
+  { q: 'Can I test multiple regex patterns?', a: 'Yes, this regex test tool allows you to modify and test different patterns instantly.' },
+  { q: 'Does it highlight matched text?', a: 'Yes, matching parts are clearly highlighted for easy understanding and analysis.' },
+  { q: 'Is this regex tester online useful for beginners?', a: 'Yes, it helps beginners learn, experiment, and understand regex behavior quickly with real-time results.' }
+];
 
 const RegexTester = () => {
+  const faqs = useToolFaqs('/regex-tester', DEFAULT_FAQS);
   const [pattern, setPattern] = useState('');
   const [text, setText] = useState('');
   const [flags, setFlags] = useState('g');
@@ -398,22 +408,12 @@ const RegexTester = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">What is a regular expression?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">A regular expression, or regex, is a pattern used to match, search, and manipulate text efficiently.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I test multiple regex patterns?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, this regex test tool allows you to modify and test different patterns instantly.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Does it highlight matched text?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, matching parts are clearly highlighted for easy understanding and analysis.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is this regex tester online useful for beginners?</h3>
-                <p className="text-[var(--fg)] text-base leading-relaxed">Yes, it helps beginners learn, experiment, and understand regex behavior quickly with real-time results.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
         </div>

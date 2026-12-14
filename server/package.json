@@ -6,7 +6,13 @@
     "start": "node index.js",
     "predev": "npx -y kill-port 5000 5001 5002 5003 5004 2>nul || exit 0",
     "dev": "node --watch index.js",
-    "migrate:mysql": "node db/mysql/migrate.js"
+    "migrate:mysql": "node db/mysql/migrate.js",
+    "create:super-admin": "node scripts/create-super-admin.js",
+    "seed:tools": "node scripts/seed-tools.js",
+    "seed:blog": "node scripts/seed-blog.js",
+    "rotate:openai-key": "node scripts/rotate-openai-key.js",
+    "test": "node --test --experimental-test-module-mocks tests/**/*.test.js",
+    "test:openai-rotation": "node --test tests/openaiKeyRotation.test.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.6.0",

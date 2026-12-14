@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PDFDocument, rgb, StandardFonts, degrees } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I add a logo as a watermark?', a: 'Yes, you can easily add image watermark to PDF by uploading your logo or any image file.' },
+  { q: 'Does the watermark affect file quality?', a: 'No, this PDF watermark creator maintains the original document quality and formatting.' },
+  { q: 'Can I adjust watermark transparency and position?', a: 'Yes, you can fully control opacity, size, and placement using this watermark PDF online tool.' },
+  { q: 'Is this PDF watermark tool free?', a: 'Yes, you can add watermark to PDF online free without any hidden charges.' }
+];
 
 const AddWatermark = () => {
+  const faqs = useToolFaqs('/add-watermark', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [watermarkType, setWatermarkType] = useState('text'); // 'text' or 'image'
@@ -1061,12 +1071,7 @@ const AddWatermark = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">Frequently Asked Questions (FAQs)</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I add a logo as a watermark?', a: 'Yes, you can easily add image watermark to PDF by uploading your logo or any image file.' },
-                { q: 'Does the watermark affect file quality?', a: 'No, this PDF watermark creator maintains the original document quality and formatting.' },
-                { q: 'Can I adjust watermark transparency and position?', a: 'Yes, you can fully control opacity, size, and placement using this watermark PDF online tool.' },
-                { q: 'Is this PDF watermark tool free?', a: 'Yes, you can add watermark to PDF online free without any hidden charges.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

@@ -1,10 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this AI Exam Analyzer completely free to use?', a: 'Yes! Our AI Education Tool is 100% free. You can scan test sheets, review explanations, and generate Student Performance Analysis reports without paying subscription fees.' },
+  { q: 'How do Learning Analytics help improve test scores?', a: 'Learning Analytics process your test history to highlight specific cognitive skills and topic areas where you consistently make mistakes, allowing your AI Study Assistant to deliver targeted review materials.' },
+  { q: 'Can the exam analyzer grade handwritten answer sheets?', a: 'Yes. The AI paper analyzer for exams utilizes optical character recognition (OCR) to read legibly written handwriting, uploaded photos, and digital PDFs.' },
+  { q: 'How does the tool identify knowledge gaps?', a: 'The exam analyzer evaluates correct and incorrect responses across specific subjects to generate automated Student Performance Analysis charts that pinpoint exact weak spots.' }
+];
 
 const API_BASE_URL = '';
 
 const ExamAnalyzer = () => {
+  const faqs = useToolFaqs('/exam-analyzer', DEFAULT_FAQS);
   const [file, setFile] = useState(null);
   const [type, setType] = useState('olevel');
   const [subject, setSubject] = useState('');
@@ -348,12 +358,7 @@ const ExamAnalyzer = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is this AI Exam Analyzer completely free to use?', a: 'Yes! Our AI Education Tool is 100% free. You can scan test sheets, review explanations, and generate Student Performance Analysis reports without paying subscription fees.' },
-                { q: 'How do Learning Analytics help improve test scores?', a: 'Learning Analytics process your test history to highlight specific cognitive skills and topic areas where you consistently make mistakes, allowing your AI Study Assistant to deliver targeted review materials.' },
-                { q: 'Can the exam analyzer grade handwritten answer sheets?', a: 'Yes. The AI paper analyzer for exams utilizes optical character recognition (OCR) to read legibly written handwriting, uploaded photos, and digital PDFs.' },
-                { q: 'How does the tool identify knowledge gaps?', a: 'The exam analyzer evaluates correct and incorrect responses across specific subjects to generate automated Student Performance Analysis charts that pinpoint exact weak spots.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
                   <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
                     <span className="text-[#ec4899]">Q:</span> {faq.q}

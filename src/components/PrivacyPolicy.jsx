@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is a privacy policy legally required?', a: 'In many regions, yes. If your website collects user data, publishing a privacy policy is generally required by law.' },
+  { q: 'Can I edit the generated privacy policy?', a: 'Yes, you can fully customize the generated content to match your specific business practices.' },
+  { q: 'Does this tool replace legal advice?', a: 'It provides a structured template, but for complex legal matters, consulting a professional is recommended.' },
+  { q: 'Is this privacy policy generator free?', a: 'Yes, this privacy policy generator online free tool is completely free to use.' }
+];
 
 const PrivacyPolicy = () => {
+  const faqs = useToolFaqs('/privacy-policy', DEFAULT_FAQS);
   const [siteName, setSiteName] = useState('');
   const [siteUrl, setSiteUrl] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -496,12 +506,7 @@ We may update this Privacy Policy from time to time. We will notify you of any c
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is a privacy policy legally required?', a: 'In many regions, yes. If your website collects user data, publishing a privacy policy is generally required by law.' },
-                { q: 'Can I edit the generated privacy policy?', a: 'Yes, you can fully customize the generated content to match your specific business practices.' },
-                { q: 'Does this tool replace legal advice?', a: 'It provides a structured template, but for complex legal matters, consulting a professional is recommended.' },
-                { q: 'Is this privacy policy generator free?', a: 'Yes, this privacy policy generator online free tool is completely free to use.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-extrabold text-[var(--fg)] mb-3 flex gap-4 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

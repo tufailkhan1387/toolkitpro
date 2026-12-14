@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useBlogList } from '../hooks/useBlog';
 
 const Blog = () => {
   useEffect(() => {
@@ -28,89 +29,7 @@ const Blog = () => {
     }
   }, []);
 
-  const blogPosts = [
-    {
-      id: 'education-tool-guide',
-      title: 'Education Tool Guide Page for Work & Tasks',
-      description: 'Visit my Education Tool Guide Page for practical work tools, step-by-step guides, and simple tips to handle tasks faster and more efficiently.',
-      category: 'Education',
-      icon: '📚',
-      readTime: '10 min read',
-      date: '2024-01-14'
-    },
-    {
-      id: 'seo-tool-guide',
-      title: 'SEO Tools Guide | Simple Ranking Tips',
-      description: 'Explore my SEO Tools Guide with easy tips, practical strategies, and step-by-step help to improve rankings and grow traffic naturally.',
-      category: 'SEO Tools',
-      icon: '�',
-      readTime: '8 min read',
-      date: '2024-01-09'
-    },
-    {
-      id: 'development-tool-guide',
-      title: 'Development Tools Guide for Better Workflow',
-      description: 'Visit my Development Tools Guide to discover practical tools, coding tips, and simple ways to improve your daily development work.',
-      category: 'Developer Tools',
-      icon: '💻',
-      readTime: '9 min read',
-      date: '2024-01-11'
-    },
-    {
-      id: 'pdf-tool-guide',
-      title: 'PDF Tools Guide | Edit, Convert & Manage',
-      description: 'Check my PDF Tools Guide for easy ways to edit, convert, compress, and manage PDF files quickly without confusion.',
-      category: 'PDF Tools',
-      icon: '📄',
-      readTime: '12 min read',
-      date: '2024-01-10'
-    },
-    {
-      id: 'writing-tool-guide',
-      title: 'Writing Tools Guide for Better Content',
-      description: 'Explore my Writing Tools Guide to find simple tools and tips that help you write clearly, improve content, and save time.',
-      category: 'Writing',
-      icon: '✍️',
-      readTime: '6 min read',
-      date: '2024-01-06'
-    },
-    {
-      id: 'text-tool-guide',
-      title: 'Enhance Your Writing Efficiency with Text Tools',
-      description: 'Managing text efficiently is essential for writers, editors, students, and professionals alike. Explore powerful utilities designed to simplify text manipulation.',
-      category: 'Text Tools',
-      icon: '📝',
-      readTime: '6 min read',
-      date: '2024-01-12'
-    },
-    {
-      id: 'security-random-tools',
-      title: 'Security & Random Tools Guide Online',
-      description: 'Visit my Security & Random Tools Guide to generate passwords, create random values, and use simple security tools safely.',
-      category: 'Security',
-      icon: '🔒',
-      readTime: '7 min read',
-      date: '2024-01-08'
-    },
-    {
-      id: 'calculators-tool-guide',
-      title: 'Online Calculators Guide for Daily Tasks',
-      description: 'Check my Online Calculators Guide to solve math, finance, and daily calculations quickly with clear and easy tools.',
-      category: 'Calculators',
-      icon: '🧮',
-      readTime: '5 min read',
-      date: '2024-01-07'
-    },
-    {
-      id: 'kids-tool-guide',
-      title: 'Kids Learning Tools Guide | Fun & Easy',
-      description: 'Explore my Kids Learning Tools Guide for simple, fun, and helpful tools designed to support children in daily activities.',
-      category: 'Kids Tools',
-      icon: '🎨',
-      readTime: '7 min read',
-      date: '2024-01-13'
-    }
-  ];
+  const blogPosts = useBlogList();
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)]">
@@ -137,8 +56,8 @@ const Blog = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {blogPosts.map((post) => (
             <Link
-              key={post.id}
-              to={`/blog/${post.id}`}
+              key={post.slug}
+              to={`/blog/${post.slug}`}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="block bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1 no-underline group"
             >
@@ -154,7 +73,7 @@ const Blog = () => {
                 </div>
               </div>
               <p className="text-sm text-[var(--muted)] mb-4 leading-relaxed">
-                {post.description}
+                {post.excerpt}
               </p>
               <div className="flex items-center justify-between text-xs text-[var(--muted)] pt-4 border-t border-[var(--border)]">
                 <span>{post.readTime}</span>

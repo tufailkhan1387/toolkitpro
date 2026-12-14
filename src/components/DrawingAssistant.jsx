@@ -13,14 +13,14 @@ const DrawingAssistant = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'AI Drawing Assistant | Learn to Draw with Step-by-Step Guidance';
+    document.title = 'AI Drawing Assistant | Learn to Draw Step by Step';
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Discover the ultimate AI drawing tool to learn to draw, improve your drawing practice, and create stunning artwork. Use this smart drawing assistant and AI art assistant for step-by-step drawing, sketching, and creative inspiration.');
+      metaDescription.setAttribute('content', 'Learn to draw with an AI Drawing Assistant. Get step-by-step drawing guidance, creative ideas, sketching practice, and helpful AI art support for every skill level.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Discover the ultimate AI drawing tool to learn to draw, improve your drawing practice, and create stunning artwork. Use this smart drawing assistant and AI art assistant for step-by-step drawing, sketching, and creative inspiration.';
+      meta.content = 'Learn to draw with an AI Drawing Assistant. Get step-by-step drawing guidance, creative ideas, sketching practice, and helpful AI art support for every skill level.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -186,35 +186,202 @@ const DrawingAssistant = () => {
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              AI Drawing Assistant: Transform Your Creative Vision
+              Create, Explore, and Improve Your Ideas With an AI Drawing Assistant
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Unlock your artistic potential with an AI drawing assistant, a smart drawing helper that guides artists, designers, and hobbyists to bring their ideas to life effortlessly. Whether you want to learn to draw, practice your skills, or experiment with digital art, this AI art assistant provides real-time suggestions and endless creative possibilities.
+              Create, explore, and improve your ideas with an AI Drawing Assistant that makes learning and practicing drawing easier. Whether you are a beginner, student, artist, or creative learner, this ai drawing tool can help you develop ideas, understand techniques, and follow a clear drawing guide without needing advanced skills.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Enhance Your Creativity Instantly
+              Learn to Draw Step by Step
             </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Complex drawings can feel overwhelming when you do not know where to begin. With step-by-step drawing guidance, you can break an idea into simple stages, starting with basic shapes before adding proportions, details, shading, and finishing touches.
+            </p>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              With this AI drawing tool, you don't need to struggle with blank canvases or complex techniques. It serves as a drawing guide, helping you refine your sketches, suggest color palettes, and even generate complete artwork based on your ideas. Perfect for beginners and professionals alike, it makes drawing practice smoother and more enjoyable.
+              This approach makes it easier to learn to draw while building confidence through regular practice.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Features That Make Art Easy
+              Get Ideas for Drawing Practice
             </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Not sure what to sketch today? Use the AI to discover new ideas for drawing practice based on your interests and skill level. You can explore simple exercises, creative prompts, character ideas, nature subjects, objects, and imaginative scenes.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Regular practice can help you become more comfortable with shapes, proportions, composition, and visual details.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Use an AI Drawing Tool for Creative Ideas
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              An ai drawing tool can be useful when you experience creative blocks. Describe what you want to create and use AI to explore possible concepts, subjects, poses, scenes, and drawing exercises.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Instead of starting with a blank page, you can use these suggestions as a foundation for your next sketch.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Follow a Simple Drawing Guide
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              A good drawing guide should make difficult concepts easier to understand. AI can explain how to approach a drawing, identify the major shapes, organize the composition, and gradually add details.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              You can also ask for simpler explanations or additional steps when a technique feels difficult.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Your Personal Drawing Helper
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Think of an AI drawing helper as a creative companion that supports your learning process. It can help you brainstorm ideas, explain drawing techniques, suggest exercises, and provide direction when you are unsure what to do next.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Practice Characters and Figures
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Character drawing involves proportions, poses, expressions, clothing, and other details. AI can help you break these elements into manageable drawing exercises so you can practice each part individually.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Explore Sketching Ideas
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              A sketching tool can help you explore quick concepts before developing a finished drawing. Experiment with different subjects, compositions, poses, and creative ideas without worrying about making every sketch perfect.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Improve Your Creative Process
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Planning is an important part of creating artwork. Use AI to organize your ideas, develop concepts, and decide which elements to include before beginning your final piece.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              AI Art Assistant for Creative Exploration
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              An ai art assistant can support more than basic drawing practice. It can help you brainstorm artwork concepts, explore visual ideas, develop characters, and plan creative projects.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Whether you are working on an illustration, comic, school project, personal artwork, or simple sketch, AI can help you move from an initial idea toward something you can create.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Drawing Support for Every Skill Level
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-6">
+              You do not need to be an experienced artist to use an AI drawing assistant. Beginners can learn fundamental concepts, while experienced artists can use AI to explore new ideas and overcome creative blocks.
+            </p>
+            <div className="space-y-6">
+              {[
+                { title: 'For Beginners', desc: 'Start with basic shapes, simple objects, and easy exercises. Gradually increase the difficulty as your confidence grows.' },
+                { title: 'For Students', desc: 'Use AI guidance to understand art concepts, practice drawing techniques, and explore ideas for creative assignments.' },
+                { title: 'For Artists', desc: 'Use AI as a brainstorming partner for characters, scenes, compositions, and new creative directions.' },
+                { title: 'For Creative Learners', desc: 'Explore different subjects and practice techniques that match your interests. You can request beginner-friendly explanations or more detailed guidance whenever needed.' }
+              ].map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-xl font-bold text-[var(--fg)] mb-2">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Turn Ideas Into Simple Drawing Steps
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Sometimes the hardest part is simply knowing where to start. Describe the subject you want to draw and ask for a practical sequence of steps.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              For example, you can request guidance for drawing a cartoon character, realistic eye, mountain landscape, cute animal, or everyday object. Breaking the subject into smaller parts makes the process easier to understand and practice.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Build Better Drawing Habits
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Drawing skills improve through regular practice. Instead of waiting for inspiration, use AI to create small exercises that encourage consistent learning.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg font-semibold mb-2">Try practicing:</p>
             <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li><strong>Step-by-Step Drawing:</strong> Follow clear instructions to create impressive sketches, even if you're just starting to learn to draw.</li>
-              <li><strong>Smart Sketching Tool:</strong> The sketching tool provides real-time corrections and suggestions while you draw.</li>
-              <li><strong>Style and Color Assistance:</strong> AI recommends harmonious color schemes and artistic styles for your creations.</li>
-              <li><strong>Creative Inspiration:</strong> When facing a block, the drawing assistant offers fresh ideas to keep your creativity flowing.</li>
-              <li><strong>Time-Saving Tools:</strong> Automate repetitive tasks, allowing you to focus on your artistic expression.</li>
+              <li>Basic shapes and forms</li>
+              <li>Facial expressions</li>
+              <li>Character poses</li>
+              <li>Animals and nature</li>
+              <li>Everyday objects</li>
+              <li>Landscapes and scenery</li>
+              <li>Light and shadow</li>
+              <li>Cartoon characters</li>
+              <li>Creative compositions</li>
+              <li>Quick sketching exercises</li>
             </ul>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              By integrating advanced AI, this drawing helper bridges the gap between imagination and execution, making digital art accessible to everyone. Whether you're using it as a drawing guide, step-by-step drawing tool, or full AI art assistant, your creative journey becomes easier, faster, and more fun.
+              The goal is to practice consistently, experiment with different subjects, and gradually improve your skills.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Why Use an AI Drawing Assistant?
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-6">
+              An AI drawing assistant combines creative brainstorming with practical learning support. It can help you find ideas, understand techniques, and approach difficult drawings with greater confidence.
+            </p>
+            <div className="space-y-6">
+              {[
+                { title: 'Get Creative Ideas Quickly', desc: 'When you need inspiration, AI can suggest subjects, prompts, and exercises based on what you want to practice.' },
+                { title: 'Learn at Your Own Pace', desc: 'Ask questions whenever you need help and request simpler or more detailed explanations depending on your experience.' },
+                { title: 'Practice With Clear Guidance', desc: 'Step-by-step drawing instructions can make complicated artwork easier to approach by dividing it into manageable stages.' },
+                { title: 'Overcome Creative Blocks', desc: 'When you do not know what to draw, an AI drawing helper can provide fresh ideas and creative challenges to keep you moving.' }
+              ].map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-xl font-bold text-[var(--fg)] mb-2">{item.title}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              From Sketching to Finished Artwork
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Every artwork starts with an idea. The right guidance can make it easier to turn that idea into a practical sketch. An AI Drawing Assistant helps you explore concepts, understand drawing steps, and develop your creative skills through regular practice.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Whether you want to learn to draw, improve your drawing practice, explore new sketching ideas, or use an ai art assistant for creative brainstorming, AI can become a useful companion throughout your artistic journey.
+            </p>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Start with an idea, follow the steps, and keep practicing to bring your next drawing to life.
             </p>
           </section>
         </div>

@@ -15,14 +15,14 @@ const FlashcardBuilder = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'AI Flashcard Generator – Create Smart Study Flashcards';
+    document.title = 'AI Flashcards with Pictures | Fun Visual Learning';
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Create AI-powered flashcards for faster learning and better retention. Generate study cards from any topic, notes, or text to prepare for exams and improve memorization.');
+      metaDescription.setAttribute('content', 'Create AI flashcards with pictures for vocabulary, kids, words, and more. Make flashcard learning fun, visual, and easier to remember.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Create AI-powered flashcards for faster learning and better retention. Generate study cards from any topic, notes, or text to prepare for exams and improve memorization.';
+      meta.content = 'Create AI flashcards with pictures for vocabulary, kids, words, and more. Make flashcard learning fun, visual, and easier to remember.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -243,135 +243,91 @@ const FlashcardBuilder = () => {
         {/* Content Sections */}
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Learn Faster With Visual, AI-Powered Flashcards
+            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Struggling to prepare for exams, memorize vocabulary, or retain dense study materials? The free AI Flashcard Builder transforms lecture notes, PDFs, articles, and textbooks into interactive AI Study Flashcards in seconds. Powered by natural language processing and active recall methodology, this browser-based AI Flashcard Generator helps students, medical candidates, and language learners study smarter, retain more, and pass tests faster.
+              Learn faster with visual, AI-powered flashcards that make studying more engaging and easier to remember. Create personalized AI flashcards with clear explanations and helpful pictures for better learning and recall.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              What is an AI Flashcard Creator?
+              Learn with Visual Flashcards
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              An AI Flashcard Creator is an automated study tool that extracts key concepts, definitions, and questions from raw text or documents to build formatted study decks instantly. Instead of spending hours writing cards by hand, you can use a powerful Flashcard Maker AI to convert complex materials into bite-sized Q&amp;A pairs, cloze deletion cards, and summary prompts.
+              AI Flashcards with Pictures combines smart flashcard creation with visual learning to make studying easier and more memorable. Create picture flashcards with key terms, definitions, facts, and concepts to support better understanding.
             </p>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Whether you need a pdf to flashcards AI tool for medical board prep, an AI Flashcard Tool for language vocabulary, or an AI Flashcard Generator Free for final exams, this platform eliminates manual prep work so you can focus on active studying.
+              Whether you are studying vocabulary, science, history, or new concepts, flashcard learning makes it easier to review important information. You can also create vocabulary flashcards, word flashcards, and engaging visual flashcards for different learning needs.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Key Features of Our Free AI Flashcard Generator
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Create Flashcards in Seconds
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[
-                { title: 'Instant PDF to Flashcards AI', desc: 'Upload lecture slides, PDF textbooks, or Word documents and convert entire chapters into interactive AI Flashcards.' },
-                { title: 'Active Recall & Spaced Repetition Ready', desc: 'Generate AI Study Flashcards structured around proven cognitive science principles to boost long-term memory retention.' },
-                { title: 'Customizable Card Formats', desc: 'Create standard Q&A cards, multiple-choice options, fill-in-the-blanks (cloze tests), and key definition cards with a flexible Flashcard Maker AI.' },
-                { title: 'One-Click Anki & Digital Export', desc: 'Easily export your generated decks from the AI Flashcard Tool to popular study apps like Anki, Quizlet, or print them for off-screen review.' },
-                { title: '100% Free & Online', desc: 'Enjoy an unrestricted AI Flashcard Generator Free of paid subscriptions, software downloads, or hidden limits.' }
-              ].map((f, i) => (
-                <div key={i} className="p-4 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-all">
-                  <h3 className="font-bold text-[var(--fg)] mb-2 text-base sm:text-lg">{f.title}</h3>
-                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
-            </div>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Enter a topic, question, lesson, or study material and let AI organize it into useful flashcards. Each card can include a question, answer, explanation, and picture to make learning more interactive.
+            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4 text-center">
-              How to Use the AI Flashcard Tool
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Visual Learning Made Simple
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
-              {[
-                { step: '1', title: 'Upload or Paste Your Content', desc: 'Drop your lecture slides, PDF chapters, or raw text into the AI Flashcard Creator input field.' },
-                { step: '2', title: 'Set Your Parameters', desc: 'Select your desired deck size, difficulty level, or specific card format (e.g., Q&A, Multiple Choice, Cloze).' },
-                { step: '3', title: 'Generate & Study', desc: 'Let the AI Flashcard Generator extract essential facts instantly. Review your AI Flashcards online, test your knowledge, or export the cards to your favorite study app.' }
-              ].map((s, i) => (
-                <div key={i} className="relative group">
-                  <div className="w-14 h-14 bg-gradient-to-br from-[#ec4899] to-[#8b5cf6] text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4 transform transition-transform group-hover:scale-110 shadow-lg">
-                    {s.step}
-                  </div>
-                  <h3 className="font-bold text-[var(--fg)] mb-2 text-center text-lg">{s.title}</h3>
-                  <p className="text-[var(--fg)] text-sm opacity-70 text-center leading-relaxed">{s.desc}</p>
-                </div>
-              ))}
-            </div>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Pictures provide useful visual context and help connect new information with something learners can recognize. Fun flashcards can make practice more enjoyable while helping learners remember key concepts.
+            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Who Benefits from a Free Flashcard Maker AI?
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Study Any Subject
             </h2>
-            <div className="space-y-6">
-              {[
-                { title: '1. Medical & STEM Students', desc: 'Medical school, biology, and engineering courses require memorizing thousands of complex terms, diagrams, and formulas. Generating AI Study Flashcards helps students quickly turn 100-page syllabi into manageable study decks.' },
-                { title: '2. Language Learners', desc: 'Building foreign language vocabulary requires frequent review. Using an AI Flashcard Creator allows language learners to input native articles or vocabulary lists and instantly receive translated front-and-back study cards.' },
-                { title: '3. Teachers & Test Prep Instructors', desc: 'Instructors can save hours of lesson preparation by converting lecture outlines or textbook chapters into shareable AI Flashcards for students preparing for midterms and standardized tests.' }
-              ].map((item, i) => (
-                <div key={i} className="p-5 bg-[var(--bg)] border border-[var(--border)] rounded-xl">
-                  <h3 className="font-bold text-[var(--fg)] mb-2 text-lg sm:text-xl">{item.title}</h3>
-                  <p className="text-[var(--fg)] text-sm sm:text-base opacity-80 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Use AI flashcards for vocabulary, science, history, geography, mathematics, languages, and more. Kids flashcards can also help younger learners practice letters, words, numbers, animals, and basic concepts through simple visual learning.
+            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Manual Flashcards vs. AI Flashcards
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Improve Memory and Recall
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-              <table className="w-full text-left border-collapse min-w-[600px]">
-                <thead>
-                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
-                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Feature</th>
-                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Manual Flashcards</th>
-                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Study with an AI Flashcard Tool</th>
-                  </tr>
-                </thead>
-                <tbody className="text-[var(--fg)]">
-                  {[
-                    ['Creation Time', '2–3 hours per 50 cards', '50+ AI Flashcards generated in seconds'],
-                    ['Document Processing', 'Requires reading and typing line-by-line', 'Instant PDF, DOCX, and slide parsing'],
-                    ['Card Variety', 'Mostly standard Q&A', 'Q&A, Cloze deletion, & AI Study Flashcards'],
-                    ['Export Compatibility', 'Paper only', 'Export to Anki, PDF, or study online'],
-                    ['Cost & Effort', 'High manual labor', '100% free via AI Flashcard Generator Free']
-                  ].map((row, i) => (
-                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
-                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
-                      <td className="py-3 px-4 sm:px-6 opacity-70 text-sm sm:text-base">{row[1]}</td>
-                      <td className="py-3 px-4 sm:px-6 font-semibold text-[#ec4899] text-sm sm:text-base">{row[2]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Review important information with visual cues that make key concepts easier to remember. Combining words and pictures can make flashcard learning more engaging and useful for regular study sessions.
+            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8 text-center">
-              Frequently Asked Questions
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Personalized Study Practice
             </h2>
-            <div className="space-y-6">
-              {[
-                { q: 'Is this AI Flashcard Generator Free to use?', a: 'Yes! Our AI Flashcard Generator Free tool allows you to upload text or files and build study decks without paying subscription fees or creating paid accounts.' },
-                { q: 'Can I convert PDFs and lecture slides directly into AI Flashcards?', a: 'Yes. Our Flashcard Maker AI engine supports drag-and-drop file uploads for PDFs, PowerPoint slides, Word documents, and text files.' },
-                { q: 'Can I export my cards to Anki or Quizlet?', a: 'Yes! Once your AI Flashcard Creator finishes parsing your material, you can export your AI Study Flashcards into standard file formats compatible with Anki and other popular study platforms.' },
-                { q: 'How does the AI Flashcard Tool decide what to include on a card?', a: 'The algorithm analyzes your document using natural language processing to identify central concepts, crucial definitions, key formulas, and cause-and-effect relationships.' }
-              ].map((faq, i) => (
-                <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
-                    <span className="text-[#ec4899]">Q:</span> {faq.q}
-                  </h3>
-                  <p className="text-[var(--fg)] text-sm sm:text-base leading-relaxed pl-7 opacity-80 border-l-2 border-[#ec4899]/20">
-                    <span className="font-bold text-[#ec4899] mr-2">A:</span>{faq.a}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Create flashcards around the topics you actually need to learn. Build a custom set of vocabulary flashcards, word flashcards, or picture flashcards and focus your practice on areas that need more attention.
+            </p>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Why Use AI Flashcards with Pictures?
+            </h2>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Learn visually:</strong> Use visual flashcards with helpful pictures.</li>
+              <li><strong>Save study time:</strong> Generate AI flashcards quickly.</li>
+              <li><strong>Build vocabulary:</strong> Create vocabulary flashcards for words and definitions.</li>
+              <li><strong>Support kids' learning:</strong> Make simple and engaging kids flashcards.</li>
+              <li><strong>Make studying fun:</strong> Use fun flashcards to turn revision into interactive practice.</li>
+            </ul>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Start Learning with Visual Flashcards
+            </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Make studying easier with AI-powered flashcards that combine useful information and pictures. Create personalized AI flashcards, practice with picture flashcards, and strengthen your learning through engaging visual review.
+            </p>
           </section>
         </div>
       </div>

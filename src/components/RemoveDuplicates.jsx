@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I remove duplicate lines only?', a: 'Yes, the tool can detect and remove repeated lines from your text automatically.' },
+  { q: 'Does it change the original formatting?', a: 'No, it keeps the structure and spacing intact while removing duplicate entries.' },
+  { q: 'Is it useful for SEO content?', a: 'Yes, removing repeated keywords and duplicate lines improves readability and SEO structure significantly.' },
+  { q: 'Can I use it for large data files?', a: 'Yes, the tool supports large text inputs efficiently without slowing down your browser.' }
+];
 
 const RemoveDuplicates = () => {
+  const faqs = useToolFaqs('/remove-duplicates', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [result, setResult] = useState('');
   const [caseSensitive, setCaseSensitive] = useState(false);
@@ -303,12 +313,7 @@ const RemoveDuplicates = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Can I remove duplicate lines only?', a: 'Yes, the tool can detect and remove repeated lines from your text automatically.' },
-                { q: 'Does it change the original formatting?', a: 'No, it keeps the structure and spacing intact while removing duplicate entries.' },
-                { q: 'Is it useful for SEO content?', a: 'Yes, removing repeated keywords and duplicate lines improves readability and SEO structure significantly.' },
-                { q: 'Can I use it for large data files?', a: 'Yes, the tool supports large text inputs efficiently without slowing down your browser.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

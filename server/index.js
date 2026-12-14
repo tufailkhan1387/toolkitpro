@@ -15,6 +15,10 @@ import epsRoutes from './routes/epsRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import referralRoutes from './routes/referralRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
+import siteRoutes from './routes/siteRoutes.js';
+import { getRobotsTxt, getSitemap } from './controllers/seoController.js';
+import { startOpenAIKeyRotationReminder } from './services/openaiKeyRotationService.js';
+import { mountFrontend } from './services/frontendServer.js';
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -51,10 +55,25 @@ app.use('/api/eps', epsRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/referral', referralRoutes);
 app.use('/api/leads', leadRoutes);
+app.use('/api/site', siteRoutes);
+// Root-level SEO files; the web server must send these two paths to this backend.
+app.get('/sitemap.xml', getSitemap);
+app.get('/robots.txt', getRobotsTxt);
 
 app.get('/health', (req, res) => {
   res.json({ ok: true });
 });
+
+startOpenAIKeyRotationReminder(console);
+
+// Optional: serve the built website from this server too, with SEO tags and real
+// redirects in the first HTML response (see services/frontendServer.js).
+if (process.env.SERVE_FRONTEND === 'true') {
+  mountFrontend(app, {
+    distDir: process.env.FRONTEND_DIST || path.join(__dirname, '..', 'dist'),
+    siteUrl: (process.env.SITE_URL || process.env.APP_URL || 'https://toolkitpro.cloud').replace(/\/+$/, ''),
+  });
+}
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });

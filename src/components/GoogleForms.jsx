@@ -90,9 +90,9 @@ const GoogleForms = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'Free Online Form Builder: Create Forms Easily';
+    document.title = 'AI Google Form Generator: Create Smart Forms & Surveys Instantly';
     const metaDescription = document.querySelector('meta[name="description"]');
-    const description = 'Use a free online form builder to create surveys, contact forms, and polls in minutes. Simple, fast, and easy to customize.';
+    const description = 'Transform plain prompts, PDFs, or docs into dynamic Google Forms with AI. Automate question generation, dynamic logic, and survey analysis in seconds.';
     if (metaDescription) {
       metaDescription.setAttribute('content', description);
     } else {
@@ -919,244 +919,102 @@ const GoogleForms = () => {
         {/* Informational Content Sections */}
         <div className="mt-12 space-y-10">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Free Online Form Builder – Create Online Forms Quickly and Easily
-            </h1>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
+              Build Smart Forms in Seconds: How an AI Google Form Generator Transforms Data Collection
+            </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Collecting information online has become essential for businesses, websites, and organizations. A free online form builder is a simple tool that allows you to create online forms quickly for surveys, registrations, feedback, and data collection.
-            </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Whether you need a contact online form, registration form, or feedback form, this simple form builder helps you build professional forms without any coding knowledge.
+              Collecting feedback, conducting surveys, and gathering data are essential for businesses, educators, and event planners alike. However, manually building forms—writing questions, choosing response types, configuring conditional logic, and organizing sections—can consume valuable time.
             </p>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              If you are looking for an easy form maker or form generator to build forms online, this online form generator provides a fast and convenient solution.
+              Whether you need a simple form builder or a full-featured online form generator, relying on traditional manual tools can slow down your workflow. An AI Google Form Generator completely changes this process. By combining natural language processing and smart automation with Google Forms, this modern form creator allows you to create fully functional, professionally structured forms and quizzes in just a few clicks.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              What is a Form Builder?
+              What Is an AI Google Form Generator?
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              A form builder is an online tool that allows users to design and create digital forms for collecting information from users. It works as a form creator that helps individuals and businesses create structured forms for different purposes.
+              An AI Google Form Generator is an intelligent assistant designed to automate form creation within the Google Workspace ecosystem. Acting as an all-in-one form maker and survey form creator, it removes the hassle of manual layout design.
             </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              These forms can be used to gather:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Contact details</li>
-              <li>Customer feedback</li>
-              <li>Survey responses using a survey form creator</li>
-              <li>Event registrations</li>
-              <li>Business inquiries</li>
-            </ul>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              With an online form generator, you can easily design forms and collect responses efficiently.
+              Instead of manually building questions and setting up fields line-by-line, you simply provide a text prompt, topic, document, or outline. The AI instantly generates context-aware questions, assigns appropriate field formats (multiple-choice, linear scales, short answers, checkboxes), and sets up logical flows. It functions as a flexible free online form builder solution that adapts directly to your requirements.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Why Use an Online Form Builder?
+              How It Works in 4 Simple Steps
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Using a simple form builder offers several advantages for businesses and individuals who want to create online forms quickly and efficiently.
-            </p>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              It helps you:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              <li>Collect data quickly</li>
-              <li>Automate information gathering</li>
-              <li>Improve communication with users</li>
-              <li>Save time compared to manual data collection</li>
-              <li>Organize responses in one place</li>
-            </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              Instead of managing paper forms or emails, an online form allows everything to be handled digitally and more efficiently.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How to Use the Form Builder
-            </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Using an online form generator or form maker is simple and requires only a few steps:
-            </p>
-            <ol className="list-decimal list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>Open the form builder tool</li>
-              <li>Choose the type of online form you want to create</li>
-              <li>Add fields such as name, email, or message</li>
-              <li>Customize the layout using the form creator</li>
-              <li>Publish or share the form link</li>
+            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Input Your Prompt or Source Content:</strong> Enter a topic (e.g., "Customer Satisfaction Survey for an E-commerce Store") or upload source material like a syllabus, meeting notes, or PDF.</li>
+              <li><strong>AI-Powered Generation:</strong> The AI analyzes the content and instantly drafts relevant questions, options, section breaks, and conditional logic.</li>
+              <li><strong>Review &amp; Customize:</strong> Tweak the draft in real time, add custom branding, or refine questions using the built-in form generator tools.</li>
+              <li><strong>Export Directly to Google Forms:</strong> Click to send the structure directly into your Google Forms account, ready to share as a live online form or survey form.</li>
             </ol>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-4">
-              Once created, users can easily fill out the survey form or contact form and submit their responses online.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Key Features of Form Builder
-            </h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Easy Form Creation</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Build forms quickly using a simple form builder without any technical knowledge.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Multiple Field Options</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Add text fields, dropdowns, checkboxes, and more to your online form.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Customizable Design</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Adjust the form layout and structure easily with the form creator.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Fast Data Collection</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Collect responses instantly using an online form generator.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[var(--fg)] mb-2">Online Accessibility</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-                  Create and manage your form maker from any device with internet access.
-                </p>
-              </div>
-            </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Who Should Use This Tool?
+              Key Benefits of Using AI for Google Forms
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              A form builder is useful for many users who need to create online forms, including:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>Business owners</li>
-              <li>Website administrators</li>
-              <li>Event organizers</li>
-              <li>Marketing teams</li>
-              <li>Teachers and educators</li>
-              <li>Freelancers and consultants</li>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Massive Time Savings:</strong> Build comprehensive 20-question surveys or multi-section feedback forms in seconds rather than hours.</li>
+              <li><strong>Higher Response Quality:</strong> AI-driven form creators generate clear, unbiased, and well-structured questions that reduce respondent drop-off.</li>
+              <li><strong>Instant Quiz &amp; Test Creation:</strong> Educators and trainers can convert lecture notes or textbook chapters into graded quizzes with automated answer keys.</li>
+              <li><strong>Smart Field Selection:</strong> Automatically assigns the best format for each input (e.g., dates for scheduling, linear rating scales for feedback, or multi-select checkboxes).</li>
+              <li><strong>Seamless Google Workspace Integration:</strong> Integrates effortlessly with Google Sheets for real-time response tracking and automated analytics.</li>
             </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-4">
-              Anyone who needs to collect information through an online form can benefit from this tool.
-            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Common Use Cases
+              Core Features to Look For
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              A form generator or survey form creator can be used in many situations, such as:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>Contact forms for websites</li>
-              <li>Customer feedback forms</li>
-              <li>Online surveys using a survey form</li>
-              <li>Event registration forms</li>
-              <li>Job application forms</li>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Prompt-to-Form Generation:</strong> Easily create online forms and targeted feedback sheets using simple natural language instructions.</li>
+              <li><strong>Document Ingestion:</strong> Import Word documents, PDFs, or text notes to auto-generate assessments and detailed forms.</li>
+              <li><strong>Dynamic Logic &amp; Branching:</strong> Automatically route users through different question sections based on their answers.</li>
+              <li><strong>Automated Scoring &amp; Grading:</strong> Set correct answers and feedback points instantly for educational quizzes.</li>
+              <li><strong>Multi-Language Support:</strong> Generate and translate forms across multiple languages for global audiences.</li>
             </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-4">
-              Using a form maker makes collecting information simple and efficient.
-            </p>
           </section>
 
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg overflow-hidden">
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
-              Online Form Builder vs Traditional Forms
+              Who Benefits from an AI Google Form Builder?
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 px-4 text-[var(--fg)] font-bold bg-[var(--bg)]">Traditional Forms</th>
-                    <th className="py-3 px-4 text-[var(--fg)] font-bold bg-[var(--bg)]">Online Form Builder</th>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">User Group</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Primary Benefit</th>
                   </tr>
                 </thead>
                 <tbody className="text-[var(--fg)]">
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Paper-based collection</td>
-                    <td className="py-3 px-4">Digital online form submissions</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Time-consuming processing</td>
-                    <td className="py-3 px-4">Instant responses with a form generator</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Hard to organize data</td>
-                    <td className="py-3 px-4">Easy data management</td>
-                  </tr>
-                  <tr className="border-b border-[var(--border)]">
-                    <td className="py-3 px-4">Limited accessibility</td>
-                    <td className="py-3 px-4">Accessible anywhere</td>
-                  </tr>
+                  {[
+                    ['Educators & Trainers', 'Transform lesson plans and study materials into self-grading quizzes and tests in seconds.'],
+                    ['Marketers & Researchers', 'Use a dynamic survey form creator to build customer feedback surveys, lead generation forms, and market research questionnaires with optimal phrasing.'],
+                    ['HR & Operations', 'Streamline employee onboarding, exit interviews, event RSVPs, and internal feedback loops using a fast online form generator.'],
+                    ['Event Planners', 'Instantly create registration forms, speaker proposals, and post-event survey questionnaires.']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base whitespace-nowrap">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-80 text-sm sm:text-base">{row[1]}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-6">
-              Using a free online form builder simplifies data collection and improves efficiency.
-            </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Benefits of Using a Form Builder
+              Streamline Your Data Collection Today
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              Using an online form generator or form creator offers several benefits:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              <li>Faster information collection</li>
-              <li>Better organization of responses</li>
-              <li>Easy form customization</li>
-              <li>Improved user experience</li>
-              <li>Ability to create online forms from anywhere</li>
-            </ul>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mt-4">
-              A simple form builder helps businesses and individuals streamline their data collection process.
-            </p>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-8">
-              Frequently Asked Questions (FAQs)
-            </h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is the form builder free to use?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, the free online form builder is available online and can be used without cost.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Do I need coding skills to create forms?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">No, this form creator allows you to build forms easily without coding.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can I customize the form fields?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, the form maker allows you to add and customize different types of form fields.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can users submit responses online?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, users can fill out and submit responses through the online form directly on the internet.</p>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">Conclusion</h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
-              A free online form builder is a powerful and easy-to-use tool that allows you to create online forms quickly for collecting information. Whether you need surveys, registrations, or feedback forms, this form generator, form maker, and survey form creator simplifies the process and helps you manage responses efficiently.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Creating forms no longer needs to be a tedious administrative burden. With an AI-powered form builder, you can convert ideas and documents into polished, interactive forms almost instantly. Eliminate manual setup, capture accurate data, and focus on analyzing insights rather than building questionnaires from scratch.
             </p>
           </section>
         </div>

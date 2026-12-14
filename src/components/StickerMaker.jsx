@@ -1,7 +1,27 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
 
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  {
+    q: 'Is the sticker maker free to use?',
+    a: 'Yes, a free sticker maker online allows users to create and download stickers without paying.'
+  },
+  {
+    q: 'Can I create stickers from my photos?',
+    a: 'Yes, you can upload photos and convert them using a photo sticker maker or sticker generator.'
+  },
+  {
+    q: 'Do I need design skills to use this tool?',
+    a: 'No, the sticker creator online interface is simple and beginner-friendly.'
+  },
+  {
+    q: 'Can I download the stickers?',
+    a: 'Yes, once your design is ready, you can download the sticker instantly.'
+  }
+];
 
 const STORAGE_KEY = 'tt_sticker_saves';
 const CANVAS_SIZES = [
@@ -212,6 +232,7 @@ function drawStickerShapePath(ctx, w, h, shapeId) {
 }
 
 export default function StickerMaker() {
+  const faqs = useToolFaqs('/sticker-maker', DEFAULT_FAQS);
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
   const containerRef = useRef(null);
@@ -1455,24 +1476,7 @@ export default function StickerMaker() {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              {[
-                {
-                  q: 'Is the sticker maker free to use?',
-                  a: 'Yes, a free sticker maker online allows users to create and download stickers without paying.'
-                },
-                {
-                  q: 'Can I create stickers from my photos?',
-                  a: 'Yes, you can upload photos and convert them using a photo sticker maker or sticker generator.'
-                },
-                {
-                  q: 'Do I need design skills to use this tool?',
-                  a: 'No, the sticker creator online interface is simple and beginner-friendly.'
-                },
-                {
-                  q: 'Can I download the stickers?',
-                  a: 'Yes, once your design is ready, you can download the sticker instantly.'
-                }
-              ].map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div key={index} className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex items-start gap-2">
                     <span className="text-[var(--accent)]">Q:</span> {faq.q}

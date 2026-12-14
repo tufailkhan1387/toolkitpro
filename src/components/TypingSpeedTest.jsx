@@ -1,8 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What is a good typing speed?', a: 'An average typing speed is around 40 words per minute. Professionals often achieve 60+ words per minute in a WPM test.' },
+  { q: 'How can I improve my typing speed?', a: 'Practice regularly with a typing practice routine, focus on accuracy first, and maintain proper finger placement while taking a speed typing test.' },
+  { q: 'Is this typing speed test free?', a: 'Yes, this online typing test is completely free to use.' },
+  { q: 'Does the typing checker track progress?', a: 'It provides instant performance results after each WPM test to help you monitor improvement.' }
+];
 
 const TypingSpeedTest = () => {
+  const faqs = useToolFaqs('/typing-speed-test', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [userInput, setUserInput] = useState('');
   const [startTime, setStartTime] = useState(null);
@@ -422,12 +432,7 @@ const TypingSpeedTest = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#667eea] pb-2 inline-block">Frequently Asked Questions</h2>
             <div className="space-y-6">
-              {[
-                { q: 'What is a good typing speed?', a: 'An average typing speed is around 40 words per minute. Professionals often achieve 60+ words per minute in a WPM test.' },
-                { q: 'How can I improve my typing speed?', a: 'Practice regularly with a typing practice routine, focus on accuracy first, and maintain proper finger placement while taking a speed typing test.' },
-                { q: 'Is this typing speed test free?', a: 'Yes, this online typing test is completely free to use.' },
-                { q: 'Does the typing checker track progress?', a: 'It provides instant performance results after each WPM test to help you monitor improvement.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#667eea] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

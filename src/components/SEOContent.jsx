@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Does this tool guarantee higher rankings?', a: 'It improves content optimization, but rankings also depend on competition, backlinks, and overall SEO strategy.' },
+  { q: 'Can I edit the generated content?', a: 'Yes, you can fully customize and refine the content before publishing.' },
+  { q: 'Is the content plagiarism-free?', a: 'The AI SEO content generator creates unique content, but reviewing before publishing is always recommended.' },
+  { q: 'Is this tool free?', a: 'Yes, this is a completely free SEO content generator available online.' }
+];
 
 const SEOContent = () => {
+  const faqs = useToolFaqs('/seo-content', DEFAULT_FAQS);
   const [topic, setTopic] = useState('');
   const [keyword, setKeyword] = useState('');
   const [contentType, setContentType] = useState('blog');
@@ -405,12 +415,7 @@ const SEOContent = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-4">
-              {[
-                { q: 'Does this tool guarantee higher rankings?', a: 'It improves content optimization, but rankings also depend on competition, backlinks, and overall SEO strategy.' },
-                { q: 'Can I edit the generated content?', a: 'Yes, you can fully customize and refine the content before publishing.' },
-                { q: 'Is the content plagiarism-free?', a: 'The AI SEO content generator creates unique content, but reviewing before publishing is always recommended.' },
-                { q: 'Is this tool free?', a: 'Yes, this is a completely free SEO content generator available online.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-2xl hover:border-[var(--accent)] transition-all group">
                   <h3 className="font-black text-lg mb-3 tracking-tight group-hover:text-[var(--accent)] flex items-center gap-3">
                     <span className="text-[var(--accent)]">Q.</span> {faq.q}

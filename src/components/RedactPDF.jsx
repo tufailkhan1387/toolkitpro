@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument, rgb } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I redact both text and images in a PDF?', a: 'Yes, this PDF redact tool allows you to permanently remove both text and images.' },
+  { q: 'Is PDF redaction permanent?', a: 'Yes, once you redact a PDF file, the removed content cannot be recovered.' },
+  { q: 'Is this redact PDF free tool completely free?', a: 'Yes, you can redact PDF online free without any cost.' },
+  { q: 'Does redaction affect other parts of the PDF document?', a: 'No, only the selected content is removed. The rest of the PDF remains unchanged.' }
+];
 
 const RedactPDF = () => {
+  const faqs = useToolFaqs('/redact-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -1037,12 +1047,7 @@ const RedactPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-lg px-4 sm:px-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-10 text-center uppercase tracking-tighter">Frequently Asked Questions</h2>
             <div className="max-w-[900px] mx-auto space-y-6">
-              {[
-                { q: 'Can I redact both text and images in a PDF?', a: 'Yes, this PDF redact tool allows you to permanently remove both text and images.' },
-                { q: 'Is PDF redaction permanent?', a: 'Yes, once you redact a PDF file, the removed content cannot be recovered.' },
-                { q: 'Is this redact PDF free tool completely free?', a: 'Yes, you can redact PDF online free without any cost.' },
-                { q: 'Does redaction affect other parts of the PDF document?', a: 'No, only the selected content is removed. The rest of the PDF remains unchanged.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#667eea] transition-colors group">
                   <h3 className="text-lg font-extrabold text-[var(--fg)] mb-3 flex gap-4 group-hover:text-[#667eea] transition-colors">
                     <span className="text-[#667eea]">Q:</span> {faq.q}

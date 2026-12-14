@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'What makes a password strong?', a: 'A strong password includes a mix of uppercase letters, lowercase letters, numbers, and special characters. It should be at least 12 characters long and completely random.' },
+  { q: 'Can I use the same password for multiple accounts?', a: 'No, it is not recommended. Always generate a unique and secure password for each account using a strong password generator.' },
+  { q: 'Is this online password generator free?', a: 'Yes, this online password generator is completely free to use.' },
+  { q: 'Does the password generator store my passwords?', a: 'No, passwords are generated instantly in your browser and are not stored.' }
+];
 
 const PasswordGenerator = () => {
+  const faqs = useToolFaqs('/password-generator', DEFAULT_FAQS);
   const [length, setLength] = useState(16);
   const [uppercase, setUppercase] = useState(true);
   const [lowercase, setLowercase] = useState(true);
@@ -398,12 +408,7 @@ const PasswordGenerator = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#764ba2] pb-2 inline-block">Frequently Asked Questions</h2>
             <div className="space-y-6">
-              {[
-                { q: 'What makes a password strong?', a: 'A strong password includes a mix of uppercase letters, lowercase letters, numbers, and special characters. It should be at least 12 characters long and completely random.' },
-                { q: 'Can I use the same password for multiple accounts?', a: 'No, it is not recommended. Always generate a unique and secure password for each account using a strong password generator.' },
-                { q: 'Is this online password generator free?', a: 'Yes, this online password generator is completely free to use.' },
-                { q: 'Does the password generator store my passwords?', a: 'No, passwords are generated instantly in your browser and are not stored.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#764ba2] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

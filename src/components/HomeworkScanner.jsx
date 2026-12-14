@@ -2,9 +2,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
 import { apiUrl } from '../lib/api';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is the homework scanner safe for kids?', a: 'Yes, it is designed specifically for children and provides simplified, age appropriate explanations.' },
+  { q: 'Does it only give answers?', a: 'No, it provides step by step homework guidance and homework hints to help children understand the concept.' },
+  { q: 'Can it solve math word problems?', a: 'Yes, the homework photo solver can scan and explain math problems, including word based questions.' },
+  { q: 'Is it useful for daily homework?', a: 'Yes, it helps with daily assignments and improves learning efficiency.' }
+];
 
 
 const HomeworkScanner = () => {
+  const faqs = useToolFaqs('/homework-scanner', DEFAULT_FAQS);
   const [file, setFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -429,22 +439,12 @@ const HomeworkScanner = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is the homework scanner safe for kids?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, it is designed specifically for children and provides simplified, age appropriate explanations.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Does it only give answers?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">No, it provides step by step homework guidance and homework hints to help children understand the concept.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Can it solve math word problems?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, the homework photo solver can scan and explain math problems, including word based questions.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[var(--fg)] mb-2">Is it useful for daily homework?</h3>
-                <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">Yes, it helps with daily assignments and improves learning efficiency.</p>
-              </div>
+              {faqs.map((faq) => (
+                <div key={faq.q}>
+                  <h3 className="text-lg font-bold text-[var(--fg)] mb-2">{faq.q}</h3>
+                  <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
           </section>
 

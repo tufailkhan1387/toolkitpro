@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is encryption reversible?', a: 'Yes, encrypted text can be decrypted using the correct method or key.' },
+  { q: 'Is this tool safe to use?', a: 'Yes, this online encrypt tool processes text quickly and securely.' },
+  { q: 'Can I use it for business data?', a: 'Yes, it is suitable for password encryption and securing confidential business information.' },
+  { q: 'Is it free?', a: 'Yes, this secure text encryptor is completely free to use.' }
+];
 
 const SecureTextEncryptor = () => {
+  const faqs = useToolFaqs('/secure-text-encryptor', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [password, setPassword] = useState('');
   const [encrypted, setEncrypted] = useState('');
@@ -432,12 +442,7 @@ const SecureTextEncryptor = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-lg">
             <h2 className="text-3xl font-bold text-[var(--fg)] mb-8 border-b-4 border-[#667eea] pb-2 inline-block">Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is encryption reversible?', a: 'Yes, encrypted text can be decrypted using the correct method or key.' },
-                { q: 'Is this tool safe to use?', a: 'Yes, this online encrypt tool processes text quickly and securely.' },
-                { q: 'Can I use it for business data?', a: 'Yes, it is suitable for password encryption and securing confidential business information.' },
-                { q: 'Is it free?', a: 'Yes, this secure text encryptor is completely free to use.' }
-              ].map((item, i) => (
+              {faqs.map((item, i) => (
                 <div key={i} className="bg-[var(--bg)] rounded-2xl p-6 border border-[var(--border)] shadow-sm">
                   <h4 className="font-bold text-lg text-[#667eea] mb-2">{item.q}</h4>
                   <p className="opacity-80 leading-relaxed text-lg">{item.a}</p>

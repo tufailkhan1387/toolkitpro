@@ -18,14 +18,14 @@ const ReadingBuddy = () => {
 
   // Set meta tags
   useEffect(() => {
-    document.title = 'AI Reading Assistant: Read Faster, Understand Better';
+    document.title = 'AI Reading Buddy: Interactive Reading Companion & Comprehension Assistant';
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'An AI reading assistant helps you understand content quickly, highlight key points, and save time while studying or researching.');
+      metaDescription.setAttribute('content', 'Enhance literacy skills and reading comprehension with an AI Reading Buddy. Discover how real-time guidance, vocabulary support, and interactive quizzes build confident readers.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'An AI reading assistant helps you understand content quickly, highlight key points, and save time while studying or researching.';
+      meta.content = 'Enhance literacy skills and reading comprehension with an AI Reading Buddy. Discover how real-time guidance, vocabulary support, and interactive quizzes build confident readers.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -193,44 +193,84 @@ const ReadingBuddy = () => {
         <div className="mt-12 space-y-8">
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Why Choose an AI Reading Tool?
+              Build Reading Confidence and Deepen Comprehension: How an AI Reading Buddy Transforms the Reading Experience
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              An advanced AI reading tool combines the benefits of a reading helper and word explainer in one smart platform. It turns traditional reading into a guided experience, helping users read faster, understand better, and retain more information. This AI reading assistant is the perfect companion for modern, stress free learning.
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed mb-4">
+              Reading is the gateway to all learning, yet mastering text comprehension, vocabulary, and active engagement can often feel overwhelming. Whether it's a student tackling academic textbooks, a young reader developing foundational literacy, a non-native speaker mastering a new language, or an avid reader navigating dense non-fiction, having personalized support makes all the difference. Using a dedicated AI reading tool like an AI Reading Buddy transforms reading from a passive chore into an interactive, engaging dialogue. By leveraging Natural Language Processing (NLP) and adaptive learning algorithms, an AI reading assistant acts as a 24/7 personal tutor—guiding readers before, during, and after they read to ensure maximum comprehension and retentiveness.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              Key Benefits of an Online Reading Buddy
+              What Is an AI Reading Buddy?
             </h2>
             <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              As an online reading buddy, this AI reading assistant makes reading more interactive and engaging. It improves focus, boosts vocabulary, and enhances overall understanding. The reading assistant adapts to different learning levels, making it suitable for kids, students, and lifelong learners.
+              An AI Reading Buddy is an intelligent, conversational learning assistant designed to support readers across every stage of the reading process. Acting as both a comprehensive reading assistant and an engaging AI story assistant, it adaptively serves as an online reading buddy for learners of all ages. Unlike standard reading apps or static text-to-speech tools, an AI reading partner actively interacts with the reader. It asks thought-provoking questions, serves as an instant word explainer by offering contextual vocabulary definitions, provides real-time explanations, and adapts its scaffolding to match the reader's proficiency level.
             </p>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              How an AI Story Assistant Improves Reading Skills
+              How It Works in 4 Simple Steps
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              An AI Story Assistant works as a reliable reading helper by breaking down complex stories and passages into simple, easy to understand insights. It highlights key ideas, explains difficult words, and supports smoother reading flow. With built in word explainer features, readers can learn new vocabulary without leaving the page.
-            </p>
+            <ol className="list-decimal list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>Select or Upload Your Material:</strong> Choose a book, chapter, academic article, or text passage, or scan/upload your document directly into the tool.</li>
+              <li><strong>Set Your Reading Goals &amp; Level:</strong> Customize the assistant's tone, difficulty level, and primary focus—such as vocabulary building, deep analysis, or read-aloud practice.</li>
+              <li><strong>Engage in Real-Time Reading:</strong> As you read, activate your reading helper to ask questions, clarify confusing passages, or hear words pronounced in context.</li>
+              <li><strong>Reflect &amp; Assess:</strong> Conclude your session with automated recaps, interactive comprehension quizzes, and custom flashcards based on missed vocabulary.</li>
+            </ol>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              What Is an AI Reading Assistant?
+              Key Features of an AI Reading Buddy
             </h2>
-            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
-              An AI Reading Assistant is a powerful AI reading tool designed to help users understand text more easily. Acting as an online reading buddy, it supports readers with instant summaries, clear explanations, and context based help. This reading assistant is useful for students, teachers, and anyone who wants to improve reading comprehension.
-            </p>
+            <ul className="list-disc list-inside space-y-3 text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              <li><strong>3-Stage Reading Support:</strong> Guides readers through before-reading prep (predictions &amp; context), during-reading checks (clarification &amp; vocabulary), and after-reading reflection (summaries &amp; quizzes).</li>
+              <li><strong>In-Context Vocabulary Assistant:</strong> Click or highlight any unfamiliar word to receive instant, age-appropriate definitions, synonyms, and contextual examples with the built-in word explainer.</li>
+              <li><strong>Adaptive Scaffolding:</strong> Dynamically adjusts prompt complexity and hint depth depending on the reader's performance and confidence level.</li>
+              <li><strong>Read-Aloud &amp; Fluency Tracking:</strong> Speech-recognition capabilities monitor pronunciation, reading speed, and fluency, providing real-time feedback.</li>
+              <li><strong>Personalized Progress Recaps:</strong> Tracks vocabulary growth, comprehension trends, and session history to build steady habits and long-term retention.</li>
+            </ul>
+          </section>
+
+          <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-6">
+              Who Benefits from an AI Reading Buddy?
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table className="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr className="bg-[var(--bg)] text-[var(--fg)]">
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">User Group</th>
+                    <th className="py-4 px-4 sm:px-6 font-bold border-b border-[var(--border)]">Primary Benefit</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[var(--fg)]">
+                  {[
+                    ['K–12 Students & Young Readers', 'Builds early literacy skills, reading fluency, and independent reading habits through fun, interactive feedback with an online reading buddy.'],
+                    ['Language Learners (ESL/EFL)', 'Provides contextual vocabulary explanations, pronunciation guidance, and stress-free conversational practice using a supportive AI reading assistant.'],
+                    ['Students with Dyslexia & Neurodivergent Learners', 'Offers customizable text pacing, step-by-step scaffolding, and interactive engagement as a gentle reading helper to reduce reading fatigue.'],
+                    ['Parents & Educators', 'Delivers detailed insight reports, automated comprehension quizzes, and progress analytics without requiring constant supervision.'],
+                    ['Lifelong Learners & Researchers', 'Accelerates non-fiction reading comprehension using an advanced AI reading tool, helping break down dense topics and complex arguments effortlessly.']
+                  ].map((row, i) => (
+                    <tr key={i} className="border-b border-[var(--border)] hover:bg-[var(--accent-soft)] transition-colors">
+                      <td className="py-3 px-4 sm:px-6 font-semibold text-sm sm:text-base">{row[0]}</td>
+                      <td className="py-3 px-4 sm:px-6 opacity-80 text-sm sm:text-base">{row[1]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 sm:p-8 shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--fg)] mb-4">
-              AI Reading Assistant for Smarter and Faster Learning
+              Elevate Literacy and Unlock Potential Today
             </h2>
+            <p className="text-[var(--fg)] text-base sm:text-lg leading-relaxed">
+              Reading comprehension isn't just about sounding out words on a page—it's about understanding, connecting, and retaining ideas. An AI Reading Buddy removes the frustration from challenging texts, turning reading into a supportive, interactive conversation that builds confidence and inspires a lifelong love of learning.
+            </p>
           </section>
         </div>
       </div>

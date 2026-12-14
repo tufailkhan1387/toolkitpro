@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this JSON formatter and validator free?', a: 'Yes, our JSON formatter online is 100% free to use with no limits on data size.' },
+  { q: 'Can it detect invalid JSON syntax?', a: 'Yes, the tool automatically performs a JSON format check and highlights errors instantly.' },
+  { q: 'Does it support large JSON files?', a: 'Absolutely. It is optimized to process large datasets efficiently directly in your browser.' },
+  { q: 'Is my data safe with this tool?', a: 'Yes. All data processing is done locally on your machine. We never store or transmit your JSON content to any server.' }
+];
 
 const JSONFormatter = () => {
+  const faqs = useToolFaqs('/json-formatter', DEFAULT_FAQS);
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
@@ -323,12 +333,7 @@ const JSONFormatter = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this JSON formatter and validator free?', a: 'Yes, our JSON formatter online is 100% free to use with no limits on data size.' },
-                { q: 'Can it detect invalid JSON syntax?', a: 'Yes, the tool automatically performs a JSON format check and highlights errors instantly.' },
-                { q: 'Does it support large JSON files?', a: 'Absolutely. It is optimized to process large datasets efficiently directly in your browser.' },
-                { q: 'Is my data safe with this tool?', a: 'Yes. All data processing is done locally on your machine. We never store or transmit your JSON content to any server.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}

@@ -1,10 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this AI Essay Writing Tool completely free?', a: 'Yes! Our online AI Essay Generator is 100% free to use. You can create essay outlines, draft papers, and refine arguments without subscription fees.' },
+  { q: 'Can an AI essay writer replace my own writing?', a: 'No. An essay generator AI is designed to inspire ideas, eliminate writer\'s block, and structure your papers. You should always review, edit, and add your own personal insights before submitting academic work.' },
+  { q: 'What types of essays can I create with this AI essay creator?', a: 'The AI Essay Maker supports all major format types, including Argumentative, Narrative, Descriptive, Analytical, Expository, and Research Essays.' },
+  { q: 'How does an AI Essay Assistant work?', a: 'Simply paste your topic into the AI Essay Tool. The algorithm analyzes the prompt\'s intent and uses an advanced essay writer AI to generate a logical structure featuring an introduction, thesis statement, body paragraphs, and a conclusion.' }
+];
 
 const API_BASE_URL = '';
 
 const EssayHelper = () => {
+  const faqs = useToolFaqs('/essay-helper', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [mode, setMode] = useState('structure');
   const [isLoading, setIsLoading] = useState(false);
@@ -323,12 +333,7 @@ const EssayHelper = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is this AI Essay Writing Tool completely free?', a: 'Yes! Our online AI Essay Generator is 100% free to use. You can create essay outlines, draft papers, and refine arguments without subscription fees.' },
-                { q: 'Can an AI essay writer replace my own writing?', a: 'No. An essay generator AI is designed to inspire ideas, eliminate writer\'s block, and structure your papers. You should always review, edit, and add your own personal insights before submitting academic work.' },
-                { q: 'What types of essays can I create with this AI essay creator?', a: 'The AI Essay Maker supports all major format types, including Argumentative, Narrative, Descriptive, Analytical, Expository, and Research Essays.' },
-                { q: 'How does an AI Essay Assistant work?', a: 'Simply paste your topic into the AI Essay Tool. The algorithm analyzes the prompt\'s intent and uses an advanced essay writer AI to generate a logical structure featuring an introduction, thesis statement, body paragraphs, and a conclusion.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
                   <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
                     <span className="text-[#ec4899]">Q:</span> {faq.q}

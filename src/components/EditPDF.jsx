@@ -2,8 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import RelatedTools from './RelatedTools';
 import { Link } from 'react-router-dom';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Can I edit PDF text online in a scanned file?', a: 'Yes, OCR technology can be used to convert scanned PDFs into editable text before making changes.' },
+  { q: 'Can I insert images or logos using this PDF editor?', a: 'Yes, you can easily add or replace images inside your PDF document.' },
+  { q: 'Does editing affect the file quality?', a: 'No, the formatting and layout remain intact after editing.' },
+  { q: 'Is this edit PDF free tool really free?', a: 'Yes, you can edit PDF online free without hidden charges.' }
+];
 
 const EditPDF = () => {
+  const faqs = useToolFaqs('/edit-pdf', DEFAULT_FAQS);
   const [pdfFile, setPdfFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -1395,12 +1405,7 @@ const EditPDF = () => {
           <section className="bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl p-8 sm:p-12 shadow-xl px-4 sm:px-16 bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg)]">
             <h2 className="text-3xl sm:text-4xl font-black text-[var(--fg)] mb-12 text-center uppercase tracking-tighter text-[#667eea]">Frequently Asked Questions (FAQs)</h2>
             <div className="max-w-[900px] mx-auto space-y-8">
-              {[
-                { q: 'Can I edit PDF text online in a scanned file?', a: 'Yes, OCR technology can be used to convert scanned PDFs into editable text before making changes.' },
-                { q: 'Can I insert images or logos using this PDF editor?', a: 'Yes, you can easily add or replace images inside your PDF document.' },
-                { q: 'Does editing affect the file quality?', a: 'No, the formatting and layout remain intact after editing.' },
-                { q: 'Is this edit PDF free tool really free?', a: 'Yes, you can edit PDF online free without hidden charges.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-8 bg-[var(--card-bg)] border border-[var(--border)] rounded-3xl hover:border-[#667eea] transition-all hover:shadow-xl group">
                   <h3 className="text-xl font-black text-[var(--fg)] mb-4 flex gap-4 group-hover:text-[#667eea] transition-colors leading-tight">
                     <span className="text-[#667eea] opacity-50">Q:</span> {faq.q}

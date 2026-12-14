@@ -1,10 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this AI Lesson Plan Generator Free to use?', a: 'Yes! Our online AI Lesson Generator and Lesson Planning Tool is 100% free. You can create lesson frameworks, lecture summaries, and study guides without subscription costs or sign-up fees.' },
+  { q: 'Can I align plans built with the AI Lesson Planner to specific educational standards?', a: 'Yes. You can specify educational standards (such as Common Core, NGSS, or regional curricula) in your prompt, and the AI Lesson Maker will structure objectives and activities accordingly.' },
+  { q: 'Can I upload lecture PDFs or transcripts to make study notes?', a: 'Yes! The AI Lesson Creator accepts text inputs, transcripts, and document uploads to extract central key points, vocabulary definitions, and executive summaries.' },
+  { q: 'How does the AI Lesson Generator differentiate instructions for students?', a: 'The AI Lesson Plan Generator allows you to request specific modifications—such as scaffolded activities for struggling readers or extension tasks for advanced learners—directly inside the lesson creation panel.' }
+];
 
 const API_BASE_URL = '';
 
 const LessonMaker = () => {
+  const faqs = useToolFaqs('/lesson-maker', DEFAULT_FAQS);
   const [chapter, setChapter] = useState('');
   const [level, setLevel] = useState('middle');
   const [subject, setSubject] = useState('');
@@ -348,12 +358,7 @@ const LessonMaker = () => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {[
-                { q: 'Is this AI Lesson Plan Generator Free to use?', a: 'Yes! Our online AI Lesson Generator and Lesson Planning Tool is 100% free. You can create lesson frameworks, lecture summaries, and study guides without subscription costs or sign-up fees.' },
-                { q: 'Can I align plans built with the AI Lesson Planner to specific educational standards?', a: 'Yes. You can specify educational standards (such as Common Core, NGSS, or regional curricula) in your prompt, and the AI Lesson Maker will structure objectives and activities accordingly.' },
-                { q: 'Can I upload lecture PDFs or transcripts to make study notes?', a: 'Yes! The AI Lesson Creator accepts text inputs, transcripts, and document uploads to extract central key points, vocabulary definitions, and executive summaries.' },
-                { q: 'How does the AI Lesson Generator differentiate instructions for students?', a: 'The AI Lesson Plan Generator allows you to request specific modifications—such as scaffolded activities for struggling readers or extension tasks for advanced learners—directly inside the lesson creation panel.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i} className="p-5 sm:p-6 bg-[var(--bg)] border border-[var(--border)] rounded-xl hover:border-[#ec4899] transition-colors group">
                   <h3 className="text-base sm:text-lg font-bold text-[var(--fg)] mb-3 flex gap-3 group-hover:text-[#ec4899] transition-colors">
                     <span className="text-[#ec4899]">Q:</span> {faq.q}

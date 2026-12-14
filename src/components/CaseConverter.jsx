@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import RelatedTools from './RelatedTools';
+import { useToolFaqs } from '../hooks/useToolFaqs';
+
+// Shown unless the FAQs are edited in the admin panel (Admin → FAQs).
+const DEFAULT_FAQS = [
+  { q: 'Is this Case Converter free to use?', a: 'Yes, our tool is 100% free with no limits on the number of conversions or text length.' },
+  { q: 'Does it support special characters?', a: 'Yes, the tool handles numbers and symbols while focusing on changing the case of alphabet letters.' },
+  { q: 'What is Sentence Case?', a: 'Sentence case capitalizes only the first letter of each sentence and proper nouns, similar to standard prose.' },
+  { q: 'Is my text secure?', a: 'Absolutely. All conversions happen within your browser; your text is never uploaded to any server.' }
+];
 
 const CaseConverter = () => {
+  const faqs = useToolFaqs('/case-converter', DEFAULT_FAQS);
   const [text, setText] = useState('');
   const [result, setResult] = useState('');
 
@@ -163,12 +173,7 @@ const CaseConverter = () => {
               Frequently Asked Questions (FAQs)
             </h2>
             <div className="space-y-8">
-              {[
-                { q: 'Is this Case Converter free to use?', a: 'Yes, our tool is 100% free with no limits on the number of conversions or text length.' },
-                { q: 'Does it support special characters?', a: 'Yes, the tool handles numbers and symbols while focusing on changing the case of alphabet letters.' },
-                { q: 'What is Sentence Case?', a: 'Sentence case capitalizes only the first letter of each sentence and proper nouns, similar to standard prose.' },
-                { q: 'Is my text secure?', a: 'Absolutely. All conversions happen within your browser; your text is never uploaded to any server.' }
-              ].map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <div key={i}>
                   <h3 className="text-lg font-bold text-[var(--fg)] mb-2 flex gap-3">
                     <span className="text-[#667eea]">{i + 1}.</span> {faq.q}
