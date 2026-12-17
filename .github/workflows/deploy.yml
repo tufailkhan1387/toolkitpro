@@ -107,7 +107,8 @@ jobs:
           cd "$DEPLOY_PATH/backend"
           if ! tr -d '\r' < package-lock.json | sha256sum | cmp -s - ~/deploy-backups/lock-before; then
             echo "Dependencies changed, installing"
-            npm install --omit=dev --no-audit --no-fund
+            # PM2 runs this backend on Node 20, so native packages must be built for it.
+            PATH="/usr/local/apps/nodejs20/bin:$PATH" npm install --omit=dev --no-audit --no-fund
           fi
           # Find this backend by its folder, so no other app on the server is restarted.
           ids=$(pm2 jlist | BACKEND_DIR="$(pwd -P)" node -e '
