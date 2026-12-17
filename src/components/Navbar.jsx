@@ -488,6 +488,7 @@ const Navbar = () => {
             <Link
               to="/"
               onClick={closeAllMenus}
+              aria-label="ToolKit Pro home"
               className="flex shrink-0 items-center gap-2 no-underline text-inherit"
             >
               <LogoIcon />

@@ -198,7 +198,7 @@ const Home = () => {
         {!showSearchResults && (
           <div className="hidden sm:block absolute -bottom-[60px] sm:-bottom-[70px] md:-bottom-[80px] lg:-bottom-[90px] xl:-bottom-[100px] left-1/2 -translate-x-1/2 w-[calc(100%-0.75rem)] sm:w-[calc(100%-1rem)] md:w-[calc(100%-1.5rem)] lg:w-[calc(100%-2rem)] xl:w-[calc(100%-4rem)] max-w-[900px] bg-gradient-to-br from-[#0ea5e9] via-[#38bdf8] to-[#7dd3fc] rounded-xl sm:rounded-2xl md:rounded-[20px] p-3 sm:p-4 md:p-5 lg:p-6 xl:p-8 shadow-[0_15px_40px_rgba(14,165,233,0.3)] sm:shadow-[0_20px_60px_rgba(14,165,233,0.4),0_0_40px_rgba(56,189,248,0.3)] z-10 text-left transition-all duration-300 hover:-translate-y-1 hover:translate-x-[-50%] hover:shadow-[0_25px_60px_rgba(14,165,233,0.4)] sm:hover:shadow-[0_30px_80px_rgba(14,165,233,0.5),0_0_60px_rgba(56,189,248,0.4)] animate-floatingCardGlow">
             <div className="text-center">
-              <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-[1.75rem] font-bold text-white mb-1.5 sm:mb-2 md:mb-3 lg:mb-4 drop-shadow-sm leading-tight">All-in-One Tools Kit for Free Online Tools</h3>
+              <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-[1.75rem] font-bold text-white mb-1.5 sm:mb-2 md:mb-3 lg:mb-4 drop-shadow-sm leading-tight">All-in-One Tools Kit for Free Online Tools</h2>
               <p className="max-w- mx-auto text-xs sm:text-sm md:text-base leading-5 sm:leading-6 md:leading-7 text-white/95 drop-shadow-sm px-1 sm:px-2">
               Get everything you need in one place with our All in One Tool platform. Explore a complete Online Toolkit featuring powerful Free Online Tools and Digital Tools for PDF editing, SEO, text, images, calculators, developers, and more. Our fast, secure, and easy-to-use Online Tools help you save time, boost productivity, and complete everyday tasks without downloads or sign-ups.
               </p>
@@ -249,7 +249,8 @@ const Home = () => {
                   <Link
                     to={categoryPath}
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold no-underline mt-auto"
-                    style={{ color: accent }}
+                    // Mixed with the text color so every category color is readable in light and dark mode.
+                    style={{ color: `color-mix(in srgb, ${accent} 60%, var(--fg))` }}
                   >
                     View all {title}
                     <span aria-hidden="true">→</span>
