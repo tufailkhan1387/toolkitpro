@@ -1,0 +1,144 @@
+# Builds, tests and deploys toolkitpro.cloud on every push to main.
+#
+#   dist/    -> $DEPLOY_PATH/           (the website)
+#   server/  -> $DEPLOY_PATH/backend/   (the Node API)
+#
+# Files are only added or replaced, never deleted. The live .env, uploads, data,
+# databases, the root .htaccess and the api-backend folder are not touched.
+# The old backend code is saved in ~/deploy-backups (last 5) before each deploy.
+# Database changes are not run here: run server/db/mysql/schema.sql by hand.
+#
+# Repository secrets:  SSH_HOST, SSH_USER, SSH_KNOWN_HOSTS, DEPLOY_PATH, SSH_PRIVATE_KEY
+# Repository variable: BACKEND_RESTART_COMMAND  (e.g. "pm2 restart toolkit-backend")
+# Until SSH_PRIVATE_KEY is set, only the build and tests run.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+
+      - name: Build the website
+        run: |
+          npm ci
+          npm run build
+        env:
+          VITE_API_BASE_URL: https://toolkitpro.cloud
+          VITE_DISQUS_SHORTNAME: toolkit-4
+
+      - name: Test the backend
+        working-directory: server
+        run: |
+          npm ci
+          npm test
+
+      - name: Check deploy settings
+        id: settings
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -n "$SSH_PRIVATE_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SSH_PRIVATE_KEY is not set, so nothing was deployed."
+          fi
+
+      - name: Set up SSH
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          printf 'Host live\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' "$SSH_HOST" "$SSH_USER" > ~/.ssh/config
+          chmod 600 ~/.ssh/*
+
+      - name: Deploy the backend
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          RESTART: ${{ vars.BACKEND_RESTART_COMMAND }}
+        run: |
+          TARGET=$(printf '%q' "$DEPLOY_PATH")
+          tar -C server -czf backend.tgz \
+            --exclude=./node_modules --exclude='./.env*' --exclude=./uploads --exclude=./data \
+            --exclude=./tests --exclude=./server --exclude='*.db' --exclude='*.db-*' --exclude='*.zip' .
+
+          ssh live "DEPLOY_PATH=$TARGET bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$DEPLOY_PATH/backend"
+          test -f .env || { echo "backend/.env is missing on the server"; exit 1; }
+          install -m 700 -d ~/deploy-backups
+          tar -czf ~/deploy-backups/backend-$(date +%Y%m%d-%H%M%S).tgz \
+            --exclude=./node_modules --exclude=./uploads --exclude=./data --exclude='*.zip' .
+          ls -1t ~/deploy-backups/backend-*.tgz | tail -n +6 | xargs -r rm --
+          tr -d '\r' < package-lock.json 2>/dev/null | sha256sum > ~/deploy-backups/lock-before || true
+          REMOTE
+
+          ssh live "tar -xzf - --no-same-owner --no-overwrite-dir -C $TARGET/backend" < backend.tgz
+
+          ssh live "DEPLOY_PATH=$TARGET RESTART=$(printf '%q' "$RESTART") bash -ls" <<'REMOTE'
+          set -eo pipefail
+          cd "$DEPLOY_PATH/backend"
+          if ! tr -d '\r' < package-lock.json | sha256sum | cmp -s - ~/deploy-backups/lock-before; then
+            echo "Dependencies changed, installing"
+            npm install --omit=dev --no-audit --no-fund
+          fi
+          if [ -n "$RESTART" ]; then
+            eval "$RESTART"
+          else
+            echo "::warning::BACKEND_RESTART_COMMAND is not set. Restart the backend by hand."
+          fi
+          REMOTE
+
+      - name: Deploy the website
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          TARGET=$(printf '%q' "$DEPLOY_PATH")
+          # New assets first, so the new index.html never points to missing files.
+          tar -C dist -czf - --exclude=./index.html . | ssh live "tar -xzf - --no-same-owner --no-overwrite-dir -C $TARGET"
+          tar -C dist -czf - index.html | ssh live "tar -xzf - --no-same-owner --no-overwrite-dir -C $TARGET"
+
+      - name: Check the live site
+        if: steps.settings.outputs.ready == 'true'
+        run: |
+          curl -fsS -o /dev/null https://toolkitpro.cloud/
+          for attempt in 1 2 3 4 5 6; do
+            sleep 5
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://toolkitpro.cloud/api/site/navigation || true)
+            [ "$code" = 200 ] && echo "Website and backend are live." && exit 0
+          done
+          case "$code" in
+            404) echo "::error::Files are uploaded but the old backend is still running. Restart it (check BACKEND_RESTART_COMMAND)." ;;
+            503) echo "::error::The new backend runs but its database tables are missing. Run server/db/mysql/schema.sql." ;;
+            *)   echo "::error::The backend answered with HTTP $code." ;;
+          esac
+          exit 1

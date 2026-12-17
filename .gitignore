@@ -36,3 +36,6 @@ server/data/openai-rotation.lock
 server/data/openai-key-rotation-state.json
 server/.env
 
+
+# Upload archives
+*.zip

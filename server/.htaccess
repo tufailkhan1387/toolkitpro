@@ -1,0 +1,2 @@
+# This folder holds the Node backend (code, .env). Nothing in it may be opened in a browser.
+Require all denied
