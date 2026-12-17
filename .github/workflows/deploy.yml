@@ -9,7 +9,7 @@
 # Database changes are not run here: run server/db/mysql/schema.sql by hand.
 #
 # Repository secrets:  SSH_HOST, SSH_USER, SSH_KNOWN_HOSTS, DEPLOY_PATH, SSH_PRIVATE_KEY
-# Repository variable: BACKEND_RESTART_COMMAND  (e.g. "pm2 restart toolkit-backend")
+# The backend is restarted with PM2: only the process that runs from backend/.
 # Until SSH_PRIVATE_KEY is set, only the build and tests run.
 name: Deploy
 
@@ -83,7 +83,6 @@ jobs:
         if: steps.settings.outputs.ready == 'true'
         env:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          RESTART: ${{ vars.BACKEND_RESTART_COMMAND }}
         run: |
           TARGET=$(printf '%q' "$DEPLOY_PATH")
           tar -C server -czf backend.tgz \
@@ -103,18 +102,28 @@ jobs:
 
           ssh live "tar -xzf - --no-same-owner --no-overwrite-dir -C $TARGET/backend" < backend.tgz
 
-          ssh live "DEPLOY_PATH=$TARGET RESTART=$(printf '%q' "$RESTART") bash -ls" <<'REMOTE'
+          ssh live "DEPLOY_PATH=$TARGET bash -ls" <<'REMOTE'
           set -eo pipefail
           cd "$DEPLOY_PATH/backend"
           if ! tr -d '\r' < package-lock.json | sha256sum | cmp -s - ~/deploy-backups/lock-before; then
             echo "Dependencies changed, installing"
             npm install --omit=dev --no-audit --no-fund
           fi
-          if [ -n "$RESTART" ]; then
-            eval "$RESTART"
-          else
-            echo "::warning::BACKEND_RESTART_COMMAND is not set. Restart the backend by hand."
+          # Find this backend by its folder, so no other app on the server is restarted.
+          ids=$(pm2 jlist | BACKEND_DIR="$(pwd -P)" node -e '
+            const out = require("fs").readFileSync(0, "utf8");
+            const dir = process.env.BACKEND_DIR;
+            const inside = (p) => p === dir || String(p || "").startsWith(dir + "/");
+            const real = (p) => { try { return require("fs").realpathSync(p); } catch { return p; } };
+            const apps = JSON.parse(out.slice(out.search(/\[\s*(\{|\])/)));
+            const mine = apps.filter(({ pm2_env: e }) => inside(real(e.pm_cwd)) || inside(real(e.pm_exec_path)));
+            console.log(mine.map((app) => app.pm_id).join(" "));
+          ')
+          if [ -z "$ids" ]; then
+            echo "::error::No PM2 process runs from $(pwd -P), so the backend was not restarted."
+            exit 1
           fi
+          pm2 restart $ids
           REMOTE
 
       - name: Deploy the website
@@ -137,7 +146,7 @@ jobs:
             [ "$code" = 200 ] && echo "Website and backend are live." && exit 0
           done
           case "$code" in
-            404) echo "::error::Files are uploaded but the old backend is still running. Restart it (check BACKEND_RESTART_COMMAND)." ;;
+            404) echo "::error::Files are uploaded but the old backend is still running. Check which PM2 process serves /api." ;;
             503) echo "::error::The new backend runs but its database tables are missing. Run server/db/mysql/schema.sql." ;;
             *)   echo "::error::The backend answered with HTTP $code." ;;
           esac
