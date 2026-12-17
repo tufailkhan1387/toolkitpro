@@ -3,7 +3,7 @@
  *
  * Reads src/App.jsx and the page components at build (and dev) time and returns,
  * for every public route, the title and meta description the page sets in its
- * own code, plus the FAQs each tool page passes to useToolFaqs(path, DEFAULT_FAQS).
+ * own code and the path it passes to <RelatedTools>, plus the FAQs each tool page passes to useToolFaqs(path, DEFAULT_FAQS).
  * The admin SEO and FAQ screens use this to show current values, run the SEO
  * audit and spot duplicate URLs. Only this small JSON ships, not the source.
  */
@@ -24,6 +24,12 @@ function unescape(value) {
 function extractTitle(source) {
   const match = source.match(new RegExp(String.raw`document\.title\s*=\s*` + STRING));
   return match ? unescape(match[2]) : null;
+}
+
+// The path whose related tools the page shows (alternate URLs of a tool share one).
+function extractRelatedPath(source) {
+  const match = source.match(/<RelatedTools\s+currentToolHref="([^"]+)"/);
+  return match ? match[1] : null;
 }
 
 function extractDescription(source) {
@@ -97,7 +103,13 @@ export function buildSeoDefaults(root) {
     const file = components.get(name);
     if (!file) continue;
     const source = readComponent(file);
-    routes.push({ path, component: name, title: extractTitle(source), description: extractDescription(source) });
+    routes.push({
+      path,
+      component: name,
+      title: extractTitle(source),
+      description: extractDescription(source),
+      relatedPath: extractRelatedPath(source),
+    });
   }
   const faqPages = [];
   for (const [name, file] of components) {

@@ -20,6 +20,7 @@ import {
   updatePost,
 } from '../controllers/blogController.js';
 import { listAdminFaqs, resetFaqs, saveFaqs } from '../controllers/faqController.js';
+import { listAdminRelatedTools, saveRelatedTools } from '../controllers/relatedToolsController.js';
 import {
   getAdminCatalog,
   reorderCategories,
@@ -66,6 +67,8 @@ router.put('/catalog/categories/order', catalogManagers, reorderCategories);
 router.put('/catalog/categories/:id', catalogManagers, updateCategory);
 router.put('/catalog/categories/:id/tools/order', catalogManagers, reorderTools);
 router.put('/catalog/tools/:id', catalogManagers, updateTool);
+router.get('/related-tools', catalogManagers, listAdminRelatedTools);
+router.put('/related-tools', catalogManagers, saveRelatedTools);
 
 const contentManagers = requireAdminRole(...CONTENT_MANAGER_ROLES);
 router.get('/blog', contentManagers, listAdminPosts);

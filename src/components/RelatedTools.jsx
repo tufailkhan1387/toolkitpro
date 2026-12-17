@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { flattenAllMenuItems } from '../data/menuItems';
 import { useSiteNavigation } from '../context/siteNavigation';
+import { useRelatedTools } from '../hooks/useRelatedTools';
 
 // Menu data structure (same as Navbar and Home)
 const menuItems = [
@@ -372,6 +373,17 @@ const RelatedTools = ({ currentToolHref, currentCategory, currentSection }) => {
     .map((tool) => (liveNames.has(tool.href) ? { ...tool, name: liveNames.get(tool.href) } : tool));
   const currentPath = currentToolHref || window.location.pathname;
 
+  // Tools chosen for this page in the admin panel, in that order; empty lists stay automatic.
+  const chosen = useRelatedTools(currentPath);
+  const toolByHref = new Map([...flattenAllMenuItems(menus), ...allTools].map((tool) => [tool.href, tool]));
+  const toChosenTools = (hrefs) =>
+    hrefs
+      .filter((href) => href !== currentPath && !hiddenHrefs.has(href) && !disabledHrefs.has(href))
+      .map((href) => toolByHref.get(href))
+      .filter(Boolean);
+  const chosenRelevant = toChosenTools(chosen.relevant);
+  const chosenMore = toChosenTools(chosen.more);
+
   // Auto-detect category and section if not provided
   const detectCategoryAndSection = () => {
     if (currentCategory && currentSection) {
@@ -395,6 +407,7 @@ const RelatedTools = ({ currentToolHref, currentCategory, currentSection }) => {
   const getRelevantTools = () => {
     const relevant = allTools.filter(tool => {
       if (tool.href === currentPath) return false; // Exclude current tool
+      if (chosenMore.some((item) => item.href === tool.href)) return false;
 
       if (section) {
         return tool.section === section;
@@ -410,7 +423,7 @@ const RelatedTools = ({ currentToolHref, currentCategory, currentSection }) => {
 
   // Get more tools (popular/general tools, excluding current and relevant)
   const getMoreTools = () => {
-    const relevantHrefs = getRelevantTools().map(t => t.href);
+    const relevantHrefs = relevantTools.map(t => t.href);
     const more = allTools.filter(tool => {
       return tool.href !== currentPath && !relevantHrefs.includes(tool.href);
     });
@@ -419,8 +432,8 @@ const RelatedTools = ({ currentToolHref, currentCategory, currentSection }) => {
     return more.sort(() => Math.random() - 0.5).slice(0, 8);
   };
 
-  const relevantTools = getRelevantTools();
-  const moreTools = getMoreTools();
+  const relevantTools = chosenRelevant.length > 0 ? chosenRelevant : getRelevantTools();
+  const moreTools = chosenMore.length > 0 ? chosenMore : getMoreTools();
 
   const ToolCard = ({ tool, index }) => {
     const isReactRoute = tool.href.startsWith('/') && !tool.href.endsWith('.html');

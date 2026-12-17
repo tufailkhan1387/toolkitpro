@@ -31,6 +31,7 @@ const EMPTY_SEO = {
   schema_json: '',
 };
 const MAX_FAQS = 30;
+const MAX_RELATED = 12;
 
 function Counter({ value, range }) {
   const length = value.length;
@@ -72,6 +73,65 @@ function Metabox({ title, badge, children, defaultOpen = true }) {
   );
 }
 
+/** Ordered tool list for one related-tools section. An empty list means the site picks tools itself. */
+function ToolPicker({ title, automatic, hrefs, onChange, exclude, categories, tools }) {
+  const toolByHref = new Map(tools.map((tool) => [tool.href, tool]));
+  const activeCategories = categories.filter((category) => category.status === 'active');
+  const isListed = (tool) => tool?.status === 'active' && activeCategories.some((category) => category.id === tool.category_id);
+  const taken = new Set([...hrefs, ...exclude]);
+  const move = (index, direction) => {
+    const next = [...hrefs];
+    [next[index], next[index + direction]] = [next[index + direction], next[index]];
+    onChange(next);
+  };
+
+  return (
+    <div className="space-y-2">
+      <h4 className="text-sm font-semibold">{title}</h4>
+      {hrefs.length === 0 && <p className="text-sm text-slate-500">{automatic}</p>}
+      {hrefs.map((href, index) => {
+        const tool = toolByHref.get(href);
+        const name = tool?.name || href;
+        return (
+          <div key={href} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+            <span className="min-w-0 truncate text-sm">
+              {name}
+              {!isListed(tool) && <span className="ml-2 text-xs font-semibold text-amber-700">Not shown (hidden or disabled)</span>}
+            </span>
+            <span className="flex shrink-0 gap-1">
+              <button type="button" className={iconButton} disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move ${name} up`}>↑</button>
+              <button type="button" className={iconButton} disabled={index === hrefs.length - 1} onClick={() => move(index, 1)} aria-label={`Move ${name} down`}>↓</button>
+              <button type="button" className={`${iconButton} text-red-600`} onClick={() => onChange(hrefs.filter((item) => item !== href))} aria-label={`Remove ${name}`}>✕</button>
+            </span>
+          </div>
+        );
+      })}
+      <select
+        value=""
+        onChange={(event) => onChange([...hrefs, event.target.value])}
+        disabled={hrefs.length >= MAX_RELATED}
+        className={inputClass}
+        aria-label={`Add a tool to ${title}`}
+      >
+        <option value="">{hrefs.length >= MAX_RELATED ? `Maximum ${MAX_RELATED} tools` : '+ Add a tool'}</option>
+        {activeCategories.map((category) => (
+          <optgroup key={category.id} label={category.label}>
+            {tools
+              .filter((tool) => tool.category_id === category.id && isListed(tool) && !taken.has(tool.href))
+              .map((tool) => (
+                <option key={tool.href} value={tool.href}>{tool.name}</option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function initialRelated(page) {
+  return { relevant: page.relatedOverride?.relevant || [], more: page.relatedOverride?.more || [] };
+}
+
 function initialSeo(page) {
   const values = { ...EMPTY_SEO };
   for (const key of Object.keys(EMPTY_SEO)) values[key] = page.override?.[key] || '';
@@ -96,24 +156,28 @@ function initialFaqs(page) {
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function PageForm({ page, data, onSaved }) {
-  const { can, categories, siteUrl } = data;
+  const { can, categories, tools, siteUrl } = data;
   const showTool = can.tool && Boolean(page.tool);
   const showFaqs = can.faqs && Boolean(page.faqDefaults || page.faqOverride);
+  const showRelated = can.tool && Boolean(page.relatedPath);
   const showSeo = can.seo;
 
   const [startTool] = useState(() => initialTool(page.tool));
   const [startFaqs] = useState(() => initialFaqs(page));
+  const [startRelated] = useState(() => initialRelated(page));
   const [startSeo] = useState(() => initialSeo(page));
   const [tool, setTool] = useState(startTool);
   const [faqs, setFaqs] = useState(startFaqs);
+  const [related, setRelated] = useState(startRelated);
   const [seo, setSeo] = useState(startSeo);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const toolDirty = showTool && !same(tool, startTool);
   const faqsDirty = showFaqs && !same(faqs, startFaqs);
+  const relatedDirty = showRelated && !same(related, startRelated);
   const seoDirty = showSeo && !same(seo, startSeo);
-  const dirty = toolDirty || faqsDirty || seoDirty;
+  const dirty = toolDirty || faqsDirty || relatedDirty || seoDirty;
 
   const setToolField = (field) => (event) => setTool((current) => ({ ...current, [field]: event.target.value }));
   const setSeoField = (field) => (event) => setSeo((current) => ({ ...current, [field]: event.target.value }));
@@ -144,6 +208,7 @@ function PageForm({ page, data, onSaved }) {
     run(async () => {
       if (toolDirty) await adminApi.updateTool(page.tool.id, tool);
       if (faqsDirty) await adminApi.saveFaqs({ path: page.path, faqs });
+      if (relatedDirty) await adminApi.saveRelatedTools({ path: page.relatedPath, ...related });
       if (seoDirty) await adminApi.saveSeoPage({ path: page.path, ...seo });
     }, 'Page updated. The live site shows the changes within about a minute.');
   };
@@ -173,7 +238,7 @@ function PageForm({ page, data, onSaved }) {
     }));
 
   return (
-    <form onSubmit={update} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+    <form onSubmit={update} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="space-y-6">
         <div>
           {showTool ? (
@@ -283,6 +348,42 @@ function PageForm({ page, data, onSaved }) {
           </Metabox>
         )}
 
+        {showRelated && (
+          <Metabox
+            title="Related tools"
+            badge={
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${page.relatedOverride ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-500'}`}>
+                {page.relatedOverride ? 'Edited in admin' : 'Automatic'}
+              </span>
+            }
+          >
+            <div className="space-y-6">
+              <p className="text-sm text-slate-500">
+                Choose the tools shown at the bottom of this page, in this order. Remove them all to go back to automatic.
+                {page.relatedPath !== page.path && ` Shared with ${page.relatedPath}.`}
+              </p>
+              <ToolPicker
+                title="Relevant Tools"
+                automatic="Automatic: up to 8 random tools from the same category."
+                hrefs={related.relevant}
+                onChange={(relevant) => setRelated((current) => ({ ...current, relevant }))}
+                exclude={[page.path, page.relatedPath, ...related.more]}
+                categories={categories}
+                tools={tools}
+              />
+              <ToolPicker
+                title="More Tools You Like"
+                automatic="Automatic: up to 8 random tools from the whole site."
+                hrefs={related.more}
+                onChange={(more) => setRelated((current) => ({ ...current, more }))}
+                exclude={[page.path, page.relatedPath, ...related.relevant]}
+                categories={categories}
+                tools={tools}
+              />
+            </div>
+          </Metabox>
+        )}
+
         {showSeo && (
           <Metabox title="SEO">
             <div className="rounded-lg border border-slate-200 p-4">
@@ -360,7 +461,7 @@ function PageForm({ page, data, onSaved }) {
           </Metabox>
         )}
 
-        {!showTool && !showFaqs && !showSeo && (
+        {!showTool && !showFaqs && !showRelated && !showSeo && (
           <p className="rounded-xl border border-slate-200 bg-white p-6 text-slate-500 shadow-sm">There is nothing on this page your role can edit.</p>
         )}
       </div>
@@ -437,7 +538,7 @@ function PageForm({ page, data, onSaved }) {
   );
 }
 
-/** WordPress-style single page editor: tool details, FAQs and SEO for one page, saved with one Update button. */
+/** WordPress-style single page editor: tool details, FAQs, related tools and SEO for one page, saved with one Update button. */
 export default function AdminPageEditor() {
   const { admin } = useOutletContext();
   const [params] = useSearchParams();

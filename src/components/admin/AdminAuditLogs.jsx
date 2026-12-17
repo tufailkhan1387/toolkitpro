@@ -23,6 +23,8 @@ const ACTION_LABELS = {
   'faq.create': 'Edited FAQs',
   'faq.update': 'Updated FAQs',
   'faq.reset': 'Reset FAQs to code',
+  'related_tools.update': 'Updated related tools',
+  'related_tools.reset': 'Reset related tools to automatic',
   'seo.page.create': 'Added page SEO',
   'seo.page.update': 'Updated page SEO',
   'seo.page.reset': 'Reset page SEO',
@@ -38,6 +40,7 @@ const OBJECT_LABELS = {
   category: 'Category',
   tool: 'Tool',
   faq: 'FAQs',
+  related_tools: 'Related tools',
   seo_page: 'SEO',
   redirect: 'Redirect',
 };
@@ -120,7 +123,7 @@ function messageOf(log) {
 function objectLink(log) {
   const d = log.details || {};
   if (eventType(log.action) === 'delete') return null;
-  if (['tool', 'faq', 'seo_page'].includes(log.entity_type) && (d.href || d.path)) return editPageUrl(d.href || d.path);
+  if (['tool', 'faq', 'related_tools', 'seo_page'].includes(log.entity_type) && (d.href || d.path)) return editPageUrl(d.href || d.path);
   if (log.entity_type === 'blog_post' && log.entity_id) return `/admin/blog/${log.entity_id}`;
   if (log.entity_type === 'referral' && log.entity_id) return `/admin/referrals/${log.entity_id}`;
   if (log.entity_type === 'admin') return '/admin/users';
